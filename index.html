@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Titan Stat Book (Claude Edition)</title>
+<meta name="description" content="Path of Titans official-server stat book, solo builds and calculators. Claude Edition.">
+<link rel="manifest" href="titan-claude.webmanifest">
+<meta name="theme-color" content="#d97757">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Titan Claude">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="titan-dino-favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="icons/titan-dino.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/titan-dino-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/titan-dino-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/titan-dino-apple-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Field-manual look: dark slate, amber accent, clipped-corner panels. Sticky two-row header (brand+search, then a horizontally scrolling tab strip). */
+:root{
+  --bg:#0e1316; --bg2:#121a1e; --surface:#172026; --surface2:#1e2a31; --raise:#24333b; --line:#2a3943; --line2:#35505c;
+  --fg:#e6ecee; --muted:#93a4ae; --dim:#6b7d88;
+  --accent:#e9a93a; --accent2:#ffcf7a; --accent-ink:#1b1204; --bleed:#e5604e; --venom:#a98be0; --good:#6cc690; --cool:#5fb6c9;
+  --tS:#e9a93a; --tA:#5fb6c9; --tB:#8ea3b2; --tC:#6c7a84; --tD:#4e5a63;
+  --display:"Chakra Petch","Segoe UI",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --cut:10px; color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#eef1f2; --bg2:#e6ebed; --surface:#ffffff; --surface2:#f1f4f5; --raise:#e7ecee; --line:#d3dbdf; --line2:#b9c6cc;
+  --fg:#121a1f; --muted:#52616b; --dim:#7a8790; --accent:#a1660a; --accent2:#7a4c05; --accent-ink:#fff; --bleed:#b8382a; --venom:#6b4bb0; --good:#2c8a52; --cool:#1f7a8f;
+  --tS:#a1660a; --tA:#1f7a8f; --tB:#4f6575; --tC:#76838c; --tD:#a2acb3; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#eef1f2; --bg2:#e6ebed; --surface:#ffffff; --surface2:#f1f4f5; --raise:#e7ecee; --line:#d3dbdf; --line2:#b9c6cc;
+  --fg:#121a1f; --muted:#52616b; --dim:#7a8790; --accent:#a1660a; --accent2:#7a4c05; --accent-ink:#fff; --bleed:#b8382a; --venom:#6b4bb0; --good:#2c8a52; --cool:#1f7a8f;
+  --tS:#a1660a; --tA:#1f7a8f; --tB:#4f6575; --tC:#76838c; --tD:#a2acb3; color-scheme:light}
+/* Skins: picked on the Theme page, saved per browser. Each one fixes its own palette and fonts. */
+:root[data-skin="blood"]{--bg:#0b0a0a;--bg2:#120f0f;--surface:#171313;--surface2:#211b1b;--raise:#2b2323;--line:#302727;--line2:#4a3b3b;--fg:#f3eeec;--muted:#aa9e9b;--dim:#786c6a;
+ --accent:#e0412f;--accent2:#ff7a68;--accent-ink:#fff;--bleed:#ff6b57;--venom:#b494ea;--good:#7ccf8e;--cool:#e6b34c;--tS:#e0412f;--tA:#e6b34c;--tB:#9c918e;--tC:#6f6664;--tD:#4d4645;
+ --display:"Oswald","Arial Narrow",sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--cut:6px;color-scheme:dark}
+:root[data-skin="jungle"]{--bg:#0c130f;--bg2:#101a14;--surface:#142019;--surface2:#1b2a21;--raise:#233528;--line:#263a2d;--line2:#3a5743;--fg:#ebf1e8;--muted:#a2b5a6;--dim:#6f8374;
+ --accent:#a3d65f;--accent2:#c9ef93;--accent-ink:#13230a;--bleed:#e8694f;--venom:#b494ea;--good:#a3d65f;--cool:#dcc47c;--tS:#a3d65f;--tA:#dcc47c;--tB:#8ea596;--tC:#667a6c;--tD:#4a5a4f;
+ --display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"Barlow",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--cut:10px;color-scheme:dark}
+:root[data-skin="clean"]{--bg:#f5f6f7;--bg2:#eef0f2;--surface:#ffffff;--surface2:#f1f3f5;--raise:#e8ebee;--line:#dde1e5;--line2:#c3cad1;--fg:#14181c;--muted:#58636e;--dim:#88929b;
+ --accent:#1f6feb;--accent2:#0a4fc0;--accent-ink:#fff;--bleed:#c93c2b;--venom:#6b4bb0;--good:#1f8a3e;--cool:#9a6400;--tS:#1f6feb;--tA:#0f8a8a;--tB:#58636e;--tC:#88929b;--tD:#b3bac1;
+ --display:"Inter",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--cut:0px;color-scheme:light}
+:root[data-skin="clean"] h1,:root[data-skin="clean"] h2{letter-spacing:-.01em}
+:root[data-skin="blood"] .tier,:root[data-skin="clean"] .tier{color:#fff}
+.skinbtn{flex:0 0 auto;padding:7px 10px;font-size:.72rem}
+.skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.skin{border:2px solid var(--line);border-radius:10px;padding:0;overflow:hidden;cursor:pointer;text-align:left;background:none;display:flex;flex-direction:column;align-items:stretch;text-transform:none;letter-spacing:0;white-space:normal}
+.skin.on{border-color:var(--accent)}
+.skin .pv{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:120px}
+.skin .pv b{font-size:1.5rem;line-height:1;text-transform:uppercase}
+.skin .pv i{font-style:normal;font-size:.85rem}
+.skin .pv .sw{display:flex;gap:6px}.skin .pv .sw span{width:22px;height:22px;border-radius:4px}
+.skin .nm{padding:8px 14px;font:600 .82rem var(--body);color:var(--fg);background:var(--surface2);display:flex;justify-content:space-between;gap:8px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);background-image:radial-gradient(1200px 500px at 80% -10%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 60%),linear-gradient(var(--bg),var(--bg2));background-attachment:fixed;color:var(--fg);font:15px/1.55 var(--body);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.1;margin:0;letter-spacing:.02em}
+h1{font-size:clamp(1.8rem,6vw,2.8rem);font-weight:700;text-transform:uppercase}
+h2{font-size:1.05rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:4px;height:1em;background:var(--accent);display:inline-block;flex:0 0 auto}
+h3{font-size:.95rem;font-weight:600}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:12px;padding-block:9px 6px}
+.brand{margin-right:auto;font-family:var(--display);font-weight:700;font-size:1.02rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fg);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{width:22px;height:22px;background:var(--accent);clip-path:polygon(50% 0,100% 30%,100% 70%,50% 100%,0 70%,0 30%);display:inline-block;flex:0 0 auto}
+.brand span{color:var(--accent)}
+.search{position:relative;flex:0 1 240px;min-width:0}
+.search input{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:7px 10px;font:inherit;font-size:16px}
+.search .res{position:absolute;right:0;top:110%;background:var(--surface);border:1px solid var(--line);border-radius:10px;width:min(300px,86vw);max-height:60vh;overflow:auto;z-index:40;box-shadow:0 12px 30px rgb(0 0 0/.35)}
+.search .res a{display:flex;align-items:center;gap:10px;padding:6px 10px;color:var(--fg);text-decoration:none;font-size:.9rem}
+.search .res a:hover,.search .res a.sel{background:var(--surface2)}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:7px;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:0 0 auto;font-family:var(--display);font-weight:600;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:6px 11px;border-radius:6px;white-space:nowrap}
+nav.tabs a:hover{color:var(--fg);background:var(--surface2)}
+nav.tabs a.on{color:var(--accent-ink);background:var(--accent)}
+@media (max-width:420px){.brand{font-size:.9rem}.brand b{display:none}}
+main{padding-block:20px 70px}
+.view{display:flex;flex-direction:column;gap:22px;min-width:0}
+.stack{display:flex;flex-direction:column;gap:10px;min-width:0}
+.panel{background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface) 85%,var(--bg)));border:1px solid var(--line);padding:16px;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));min-width:0}
+.muted{color:var(--muted)}.small{font-size:.84rem}.tiny{font-size:.74rem}
+.eyebrow{font-family:var(--display);text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;color:var(--muted);font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:.74rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap;background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.chip.hot{border-color:var(--accent);color:var(--accent)}.chip.bleed{border-color:var(--bleed);color:var(--bleed)}
+.unv{font-size:.66rem;font-family:var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px dashed var(--accent);border-radius:4px;padding:0 4px;white-space:nowrap}
+.tier{display:inline-grid;place-items:center;min-width:26px;height:26px;font-family:var(--display);font-weight:700;color:var(--bg);font-size:.9rem;padding:0 6px;clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px)}
+.tS{background:var(--tS)}.tA{background:var(--tA)}.tB{background:var(--tB)}.tC{background:var(--tC)}.tD{background:var(--tD)}
+/* portraits */
+.pic{position:relative;overflow:hidden;background:radial-gradient(circle at 60% 40%,var(--raise),var(--surface2) 70%);display:grid;place-items:center}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pic.render{background:#e5e5e5}.pic.render img{object-fit:contain;padding:4px}
+.hero>.pic.render img{object-position:center 12%;padding:12px 12px 0}
+.pic .mono{font-family:var(--display);font-weight:700;color:var(--dim);font-size:1.6rem;letter-spacing:.06em}
+/* tier tiles */
+.tiers{display:flex;flex-direction:column;gap:14px}
+.trow{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:start}
+.trow>.tier{height:40px;font-size:1.2rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;min-width:0}
+@media (max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.trow{grid-template-columns:1fr}.trow>.tier{justify-self:start;height:32px;min-width:44px}}
+.tile{position:relative;display:block;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));min-width:0}
+.tile .pic{aspect-ratio:16/10}
+.tile .cap{padding:6px 8px 7px;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.tile .cap b{font-family:var(--display);font-weight:600;font-size:.86rem;letter-spacing:.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.tile .cap small{font-family:var(--mono);font-size:.68rem;color:var(--muted);white-space:nowrap}
+.tile .fav{position:absolute;top:4px;right:8px;color:var(--accent);font-size:.9rem;text-shadow:0 1px 3px #000}
+.tile .tb{position:absolute;top:6px;left:6px;min-width:22px;height:22px;font-size:.78rem}
+.tile:hover,.tile:focus-visible{border-color:var(--accent)}
+.banner{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.banner .k{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-family:var(--display)}
+.banner .v{font-family:var(--mono);font-size:.9rem}
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);background:var(--surface);max-width:100%;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);font-weight:600;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--surface2);position:sticky;top:0;white-space:nowrap}
+th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--fg)}
+th.s.asc::after{content:" \25B2"}th.s.desc::after{content:" \25BC"}
+td.n,th.n{text-align:right;white-space:nowrap;font-family:var(--mono);font-variant-numeric:tabular-nums}
+th.n{font-family:var(--display)}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--surface2) 60%,transparent)}
+td a{text-decoration:none;font-weight:500}
+.up{color:var(--good)}.down{color:var(--bleed)}
+/* forms */
+.controls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px;align-items:end}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-family:var(--display);min-width:0}
+select,input[type=number],input[type=text],input[type=search]{background:var(--bg);color:var(--fg);border:1px solid var(--line2);border-radius:8px;padding:8px 9px;font:16px var(--body);min-width:0;width:100%}
+select:focus,input:focus{border-color:var(--accent);outline:none}
+label.ck{display:flex;gap:8px;align-items:flex-start;font-size:.86rem;cursor:pointer;line-height:1.35;min-width:0}
+label.ck input{accent-color:var(--accent);margin-top:2px;flex:0 0 auto;width:16px;height:16px}
+button,.btn{font:600 .8rem var(--display);letter-spacing:.08em;text-transform:uppercase;background:var(--surface2);color:var(--fg);border:1px solid var(--line2);border-radius:8px;padding:8px 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+button:hover,.btn:hover{border-color:var(--accent)}
+.btn.pri,button.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.star{background:none;border:0;padding:0 4px;font-size:1.3rem;color:var(--muted);cursor:pointer;text-transform:none;vertical-align:middle}
+.star.on{color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;max-width:100%}
+.seg button{border:0;border-radius:0;background:transparent;padding:8px 10px}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+/* creature hero */
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);min-height:250px;display:flex;align-items:flex-end;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));background:var(--surface2)}
+.hero>.pic{position:absolute;inset:0}
+.hero>.pic img{object-position:center 40%}
+.hero>.pic .mono{display:none}
+.hero .chip{white-space:normal}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 6%,color-mix(in srgb,var(--bg) 88%,transparent) 42%,color-mix(in srgb,var(--bg) 35%,transparent) 72%,transparent 100%)}
+.hero .eyebrow{color:var(--fg)}
+.hero .in{position:relative;z-index:1;padding:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;width:100%;flex-wrap:wrap}
+.hero .in .l{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1 1 220px}
+.hero .tierbig{display:flex;flex-direction:column;align-items:center;gap:2px}
+.hero .tierbig .tier{min-width:54px;height:54px;font-size:1.7rem}
+@media (min-width:720px){.hero{min-height:380px}}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+@media (max-width:420px){.statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--surface);padding:10px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.stat .k{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-family:var(--display)}
+.stat .v{font-family:var(--mono);font-size:1.05rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat .v small{color:var(--muted);font-size:.7rem;margin-left:4px}
+.stat .d{font-family:var(--mono);font-size:.72rem}
+.stat.big .v{font-size:1.4rem;color:var(--accent)}
+.bar{height:4px;background:var(--surface2);overflow:hidden;margin-top:2px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.equip{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:.88rem;align-items:baseline;min-width:0}
+.equip .s{font-family:var(--display);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.equip .o{font-weight:500;min-width:0}
+.steps{display:flex;flex-direction:column;gap:10px;font-size:.92rem}
+.steps div b{font-family:var(--display);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:1px}
+.steps div.skip b{color:var(--bleed)}
+.optgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
+.opt{border:1px solid var(--line);padding:9px 11px;background:var(--surface);display:flex;flex-direction:column;gap:3px;min-width:0}
+.opt.eq{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.opt .top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.opt .nm{font-weight:600}.opt .nums{font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+.opt .tip{font-size:.84rem;color:var(--muted)}.opt .x{font-family:var(--mono);font-size:.7rem;color:var(--dim);overflow-wrap:anywhere}
+.tag{font-size:.64rem;font-family:var(--display);letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;border-radius:4px;background:var(--accent);color:var(--accent-ink);white-space:nowrap}
+.tag.dim{background:var(--surface2);color:var(--muted)}
+.acards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;align-items:start}
+.nums2{display:flex;flex-wrap:wrap;gap:5px;margin:3px 0}
+.nc{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:6px;padding:3px 8px;background:var(--surface2);min-width:0;max-width:100%}
+.nc i{font-style:normal;font-family:var(--display);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.nc b{font-family:var(--mono);font-size:.88rem;font-weight:600;overflow-wrap:anywhere}
+.nc.dmg b{color:var(--accent2)}.nc.bleed{border-color:var(--bleed)}.nc.bleed b{color:var(--bleed)}.nc.venom{border-color:var(--venom)}.nc.venom b{color:var(--venom)}.nc.stm b{color:var(--cool)}.nc.none b{color:var(--dim);font-weight:400}
+.opt .desc{font-size:.86rem;white-space:pre-line}
+.fx{margin:2px 0 0;padding:0;list-style:none;font-size:.78rem;display:flex;flex-direction:column;gap:1px}
+.fx li{display:flex;justify-content:space-between;gap:10px;border-top:1px dotted var(--line)}
+.fx li span{color:var(--muted)}.fx li b{font-family:var(--mono);font-weight:500;text-align:right}
+.how{font-size:.78rem;color:var(--muted)}.how summary{cursor:pointer;color:var(--accent)}.how p{margin:4px 0 0}
+.subcall{border-top:1px solid var(--line);padding-top:6px;margin-top:4px;display:flex;flex-direction:column;gap:3px}
+.slotbox .opt{margin-top:2px}
+.cnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.cnav a{text-decoration:none;font-family:var(--display);font-weight:600;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+.result{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+@media (max-width:420px){.result{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.formula{font-family:var(--mono);font-size:.8rem;background:var(--surface2);padding:10px 12px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.ttk td{padding:3px 4px;font-family:var(--mono);font-size:.68rem;text-align:center;min-width:34px;border-bottom:0}
+.ttk th{font-size:.6rem;padding:4px;letter-spacing:0}
+.ttk th.rot{writing-mode:vertical-rl;transform:rotate(180deg);height:110px;text-align:left;vertical-align:bottom}
+.ttk td.rowh,.ttk th.rowh{text-align:left;position:sticky;left:0;background:var(--surface2);white-space:nowrap;font-family:var(--body);font-size:.72rem;z-index:1}
+.prose{max-width:72ch;display:flex;flex-direction:column;gap:10px}.prose p{margin:0}
+ul.clean{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.loading{padding:60px 0;text-align:center;color:var(--muted)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
+@media (max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
+.slotbox{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid var(--line);min-width:0}
+.slotbox:first-child{padding-top:0}.slotbox:last-child{border-bottom:0}
+.modlist{display:flex;flex-direction:column;gap:8px}
+.mod{display:flex;justify-content:space-between;gap:10px;font-size:.84rem;align-items:baseline;min-width:0}
+.mod .val{font-family:var(--mono);white-space:nowrap}
+.cmpcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+@media (max-width:480px){.cmpcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cmpcard{border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;min-width:0;text-decoration:none;color:inherit}
+.cmpcard .pic{aspect-ratio:16/9}
+.cmpcard .b{padding:8px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.note{font-size:.8rem;color:var(--muted);border-left:2px solid var(--accent);padding-left:10px}
+@media (prefers-reduced-motion:no-preference){.tile,.opt,.btn,button{transition:border-color .15s,background .15s}}
+</style>
+<script>try{document.documentElement.dataset.skin=JSON.parse(localStorage.getItem('tsb_skin'))||'blood'}catch(e){document.documentElement.dataset.skin='blood'}</script>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap hrow">
+    <a class="brand" href="#"><img src="icons/titan-dino-48.png" alt="" width="24" height="24" style="border-radius:6px;flex:0 0 auto"><b>Titan</b> <span>Stat Book</span></a>
+    <a class="btn skinbtn" href="#look" aria-label="Change theme">Theme</a><div class="search"><input id="q" type="search" placeholder="Find a creature" aria-label="Find a creature" autocomplete="off"><div class="res" id="qres" hidden></div></div>
+  </div>
+  <nav class="tabs wrap" id="nav">
+    <a href="#" data-r="home">Roster</a><a href="#build" data-r="build">Build lab</a><a href="#compare" data-r="compare">Compare</a>
+    <a href="#calc" data-r="calc">Damage</a><a href="#ability" data-r="ability">Abilities</a><a href="#health" data-r="health">Health</a><a href="#speed" data-r="speed">Speed</a>
+    <a href="#ttk" data-r="ttk">Time to kill</a><a href="#tables" data-r="tables">Tables</a><a href="#mechanics" data-r="mechanics">Mechanics</a>
+    <a href="#status" data-r="status">Status</a><a href="#survival" data-r="survival">Survival</a><a href="#changes" data-r="changes">Changes</a><a href="#sources" data-r="sources">Sources</a>
+  </nav>
+</header>
+<main class="wrap"><div id="app" class="loading">Loading the stat book…</div></main>
+
+<script>
+const PATCH={build:'0.0.0.53835 (Hotfix 22)',name:'Microraptor update',date:'Nov 12, 2026',hotfix:'Live hotfixes through Nov 29, 2026',checked:'Nov 30, 2026'};
+const TIER_NOTE='Solo, official servers, vanilla. Ranked by what each creature can kill and escape alone, weighted toward your style: aggressive, bleed, mobile, nothing that roots you.';
+const ARMORED_HEAD=['Albertaceratops','Eotriceratops','Styracosaurus'];
+let D=[],BY={},LBL={};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const f=(v,d=1)=>v==null||!isFinite(v)?'—':(Math.round(v*10**d)/10**d).toLocaleString('en-US',{maximumFractionDigits:d});
+const pct=v=>(v>0?'+':'')+f(v,1)+'%';
+const mph=k=>k==null?null:k*0.621371;
+const store={get(k,d){try{const v=localStorage.getItem('tsb_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('tsb_'+k,JSON.stringify(v))}catch(e){}}};
+let favs=new Set(store.get('favs',[]));
+function toggleFav(n){favs.has(n)?favs.delete(n):favs.add(n);store.set('favs',[...favs]);route()}
+const TORD={S:0,A:1,B:2,C:3,D:4};
+const date=s=>{if(!s||s==='-')return '—';const m=String(s).match(/(\d{4})-(\d\d)-(\d\d)/);if(!m)return s;return new Date(Date.UTC(+m[1],+m[2]-1,+m[3])).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})};
+const hotfix=c=>{const h=c.meta.live_hotfix;return !h||h==='-'?null:h};
+const opt=(arr,sel)=>arr.map(n=>`<option ${n===sel?'selected':''}>${esc(n)}</option>`).join('');
+const cOpts=sel=>opt(D.map(c=>c.name).sort((a,b)=>a.localeCompare(b)),sel);
+const byName=n=>D.find(x=>x.name===n)||D[0];
+function pic(c,cls=''){if(c.imgsrc&&/_nobg/.test(c.imgsrc))cls+=' render';return `<div class="pic ${cls}"><span class="mono">${esc(c.name.slice(0,2).toUpperCase())}</span>${c.img?`<img src="${esc(c.img)}" alt="${esc(c.name)} in game" loading="lazy" onerror="this.remove()">`:''}</div>`}
+const mmss=s=>{if(!isFinite(s))return '—';const m=Math.floor(s/60),r=Math.round(s%60);return m?`${m}m ${String(r).padStart(2,'0')}s`:`${r}s`};
+
+/* ---------- ABILITY CARDS ---------- */
+const CHIP_ORDER=['damage','stamina_cost','stamina_gain','cooldown','bleed','venom','toxin','fracture','bone_break','knockback','slow','hit_ramp','full_charge','range'];
+const CHIP_CLASS={damage:'dmg',bleed:'bleed',venom:'venom',toxin:'venom',stamina_cost:'stm',stamina_gain:'stm'};
+const CHIP_NAME={'Stamina Cost':'Stamina','Direct Hit Damage':'Direct hit','AoE Damage':'AoE damage','Hit Ramp':'Per swing / hit'};
+const isDrain=n=>/^(drain|.*cost per second)$/i.test(n);
+function mval(r){const [n,v,u,k,disp]=r;if(disp)return disp;if(k==='bone_break'&&v===1)return 'Yes';if(typeof v!=='number')return String(v??'—');const s=f(v,3);return u==='%'?s+'%':u?s+' '+u:s}
+const TECH=/distance|height|max wetness|min wetness|pulling force mult|z offset/i;
+function metricBlock(rows,desc=''){
+  const chip=r=>CHIP_ORDER.includes(r[3])||isDrain(r[0]);
+  const rank=r=>isDrain(r[0])?1.5:CHIP_ORDER.indexOf(r[3]);
+  const top=rows.filter(chip).sort((a,b)=>rank(a)-rank(b)),other=rows.filter(r=>!chip(r)),rest=other.filter(r=>!TECH.test(r[0])),tech=other.filter(r=>TECH.test(r[0]));
+  const li=l=>l.length?`<ul class="fx">${l.map(r=>`<li><span>${esc(r[0])}</span><b>${esc(mval(r))}</b></li>`).join('')}</ul>`:'';
+  const hasDmg=rows.some(r=>r[3]==='damage'),hasSt=rows.some(r=>r[3]==='stamina_cost'||isDrain(r[0])||/stamina cost/i.test(r[0]));
+  let chips=top.map(r=>`<span class="nc ${isDrain(r[0])?'stm':CHIP_CLASS[r[3]]||''}"><i>${esc(CHIP_NAME[r[0]]||r[0])}</i><b>${esc(mval(r))}</b></span>`);
+  if(hasDmg&&!hasSt)chips.splice(1,0,'<span class="nc stm none"><i>Stamina</i><b>none listed</b></span>');
+  const notes=rows.filter(r=>r[5]||r[6]);
+  return `${chips.length?`<div class="nums2">${chips.join('')}</div>`:''}${desc?`<div class="desc">${esc(desc)}</div>`:''}${li(rest)}${notes.length||tech.length?`<details class="how"><summary>More detail</summary>${notes.map(r=>`<p><b>${esc(r[0])}:</b> ${esc([r[6],r[5]].filter(Boolean).join('. '))}</p>`).join('')}${li(tech)}</details>`:''}`}
+function abilityCard(o,{slot='',tag=false,eq=false}={}){
+  const old=!o.k;
+  const rows=old?[o.dmg!=null?['Damage',o.dmg,null,'damage']:null,o.st!=null?['Stamina Cost',o.st,null,'stamina_cost']:null,o.cd!=null?['Cooldown',o.cd,'s','cooldown']:null].filter(Boolean):o.k;
+  return `<div class="opt ${eq?'eq':''}">${slot?`<div class="eyebrow">${esc(slot.toLowerCase())}</div>`:''}
+    <div class="top"><span class="nm">${esc(o.n)}</span>${tag?'<span class="tag">build</span>':''}${old?'<span class="tag dim">no live number</span>':''}</div>
+    ${metricBlock(rows,o.e)}
+    ${old&&o.x?`<div class="x">${esc(o.x)}</div>`:''}
+    ${(o.sa||[]).map(s=>`<div class="subcall"><span class="nm">${esc(s.n)}</span>${metricBlock(s.k,s.e)}</div>`).join('')}</div>`}
+const RAWNOTE='Bleed, venom, toxin, fracture and knockback are the game\'s own values, not percentages (anything that is a percentage shows %). Numbers are before build buffs.';
+function updTable(rows,withName){return `<div class="tw"><table><thead><tr><th>What</th><th class="n">Was → Now</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${withName?`<a href="#c-${slug(r[4])}">${esc(r[4])}</a> · `:''}${esc(r[0])}<div class="tiny muted">${esc(r[1])}</div></td><td class="n" style="white-space:normal"><span class="muted">${esc(r[2])}</span> → <b>${esc(r[3])}</b></td></tr>`).join('')}</tbody></table></div>`}
+
+/* ---------- BUILD MODEL ---------- */
+function defaultBuild(c){const sel={};c.slots.forEach(s=>{if(s.slot==='LIVE ONLY')return;sel[s.slot]=s.opts.filter(o=>o.eq).map(o=>o.n).slice(0,s.count)});return {sub:c.build.sub,sel,on:{}}}
+function savedBuild(c){return store.get('builds',{})[c.name]||null}
+function buildOf(c,useSaved=true){const b=useSaved&&savedBuild(c);const d=defaultBuild(c);if(!b)return d;return {sub:b.sub||d.sub,sel:Object.assign({},d.sel,b.sel||{}),on:Object.assign({},b.on||{})}}
+function saveBuild(c,b){const all=store.get('builds',{});all[c.name]=b;store.set('builds',all)}
+function clearBuild(c){const all=store.get('builds',{});delete all[c.name];store.set('builds',all)}
+const baseName=n=>n.split(' · ')[0];
+function calcBuild(c,b){
+  b=b||buildOf(c);const mods=[];const add=(src,list)=>(list||[]).forEach((m,i)=>{if(m.v==null)return;const id=src+'|'+m.k+'|'+i;mods.push({id,src,k:m.k,v:m.v,c:m.c,on:!m.c||!!b.on[id]})});
+  const sub=c.subs.find(s=>s.n===b.sub);if(sub)add(sub.n+' (subspecies)',sub.m);
+  const picked=new Set();c.slots.forEach(s=>{if(s.slot==='LIVE ONLY')return;const names=s.fixed?s.opts.map(o=>o.n):(b.sel[s.slot]||[]);s.opts.forEach(o=>{if(names.includes(o.n)){picked.add(o.n);add(o.n,o.m)}})});
+  const S={};mods.forEach(m=>{if(m.on&&m.v)S[m.k]=(S[m.k]||0)+m.v});const g=k=>S[k]||0;const s=c.stats;
+  const st={hp:((s.hp||0)+g('hpflat'))*(1+g('hp')/100),cw:s.cw,armor:(s.armor||1)*(1+g('armor')/100),heal:s.heal_rate*(1+g('heal')/100),stam:s.stamina_recovery*(1+g('stam')/100),
+    sprintcost:s.sprint_cost!=null?Math.max(0,s.sprint_cost*(1+g('sprintcost')/100)):null,
+    sprint:s.sprint_kmh*(1+(g('speed')+g('sprint'))/100),trot:s.trot_kmh*(1+(g('speed')+g('trot'))/100),walk:s.walk_kmh!=null?s.walk_kmh*(1+g('speed')/100):null,
+    swim:s.swim_kmh!=null?s.swim_kmh*(1+g('swim')/100):null,swimsprint:s.swim_sprint_kmh!=null?s.swim_sprint_kmh*(1+g('swim')/100):null,fly:s.fly_kmh,
+    dmgMult:Math.max(0,1+g('dmg')/100),cdMult:Math.max(.25,1-g('cdr')/100),statusMult:1+g('status')/100,bvMult:1+(g('status')+g('bvheal'))/100,
+    bleedMult:1+g('bleeddmg')/100,venomMult:1+g('venomdmg')/100,takenMult:Math.max(.1,1+g('taken')/100),earmor:g('earmor'),ebleed:g('ebleedheal'),edmg:g('edmg'),
+    bleedHeal:s.bleed_heal??null,venomHeal:s.venom_heal??null,toxinHeal:s.toxin_heal??null,fracture:s.fracture_heal};
+  st.bvBase=s.bleed_heal==null;
+  const atk=c.attacks.map(a=>{const eq=picked.has(a.n)||picked.has(baseName(a.n));return {...a,eq,bdmg:a.dmg,dmg:a.dmg*st.dmgMult,cd:a.cd?a.cd*st.cdMult:a.cd,status:a.status||{}}});
+  return {b,c,mods,S,st,atk,sub}}
+function eqAtk(B){return B.atk.filter(a=>a.eq&&a.cd>0&&a.dmg>1)}
+function rawDPS(B){const at=eqAtk(B);let dps=0,rate=0;at.forEach(a=>{dps+=a.dmg/a.cd;rate+=1/a.cd});return rate>1?dps/rate:dps}
+let BCACHE={};function B0(c,saved=true){const k=c.name+(saved?'|s':'|d');if(!BCACHE[k])BCACHE[k]=calcBuild(c,buildOf(c,saved));return BCACHE[k]}
+/* hit and fight model */
+function hitDmg(base,A,V,{zone='body',stance=1,extra=0,armor=true}={}){
+  const z=zone==='head'?(ARMORED_HEAD.includes(V.c.name)?1:1.2):zone==='tail'?.25:1;
+  const arm=armor?V.st.armor*(1+A.st.earmor/100):1;
+  return base*(A.st.cw/V.st.cw)*(1+extra/100)/Math.max(.05,arm)*z*stance*V.st.takenMult*(1+V.st.edmg/100)}
+const UNIT={get v(){return store.get('bunit','pct')},set v(x){store.set('bunit',x)}};
+const statusTick=(rate,V,unit)=>unit==='pct'?rate/100*V.st.hp:rate;
+function simulate(A,V,o={}){
+  const opts=Object.assign({gcd:1,zone:'body',stance:1,extra:0,status:true,move:1,unit:UNIT.v,cap:600},o);
+  const at=eqAtk(A);if(!at.length)return {ttk:Infinity,direct:0,dot:0,hits:0};
+  const cds=at.map(()=>0);let t=0,lock=0,hp=V.st.hp,direct=0,dot=0,hits=0;const dt=.1;
+  const rates={bleed:0,venom:0,toxin:0};
+  const heals={bleed:(V.st.bleedHeal??.032)*V.st.bvMult*opts.move*(1+A.st.ebleed/100),venom:(V.st.venomHeal??.016)*V.st.bvMult*opts.move,toxin:(V.st.toxinHeal??.01)*V.st.statusMult*opts.move};
+  const per=at.map(a=>hitDmg(a.dmg,A,V,opts));
+  while(t<opts.cap&&hp>0){
+    if(lock<=0){let best=-1,bv=-1;at.forEach((a,i)=>{if(cds[i]<=0){const v=per[i]+((a.status.bleed||0)+(a.status.venom||0))*20;if(v>bv){bv=v;best=i}}});
+      if(best>=0){const a=at[best];hp-=per[best];direct+=per[best];hits++;cds[best]=a.cd;lock=opts.gcd;
+        if(opts.status){const w=A.st.cw/V.st.cw;if(a.status.bleed)rates.bleed+=a.status.bleed*A.st.bleedMult*w;if(a.status.venom)rates.venom+=a.status.venom*A.st.venomMult*w;if(a.status.toxin)rates.toxin+=a.status.toxin*A.st.venomMult*w}}}
+    if(opts.status)for(const k in rates){if(rates[k]>0){const dd=statusTick(rates[k],V,opts.unit)*dt;hp-=dd;dot+=dd;rates[k]=Math.max(0,rates[k]-heals[k]*dt)}}
+    for(let i=0;i<cds.length;i++)cds[i]-=dt;lock-=dt;t+=dt}
+  return {ttk:hp<=0?t:Infinity,direct,dot,hits,left:Math.max(0,hp)}}
+function bleedTotal(amount,heal,V,unit){if(!(amount>0)||!(heal>0))return 0;return statusTick(amount*amount/(2*heal),V,unit)}
+
+/* ---------- ROUTER ---------- */
+fetch('data.json').then(r=>r.json()).then(d=>{D=d.creatures;LBL=d.labels||{};D.forEach((c,i)=>{c.i=i;BY[slug(c.name)]=c});route()}).catch(()=>{$('#app').innerHTML='<p class="loading">The stat data did not load. Reload the page to try again.</p>'});
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+const V={},A={};
+function route(){
+  const h=location.hash.slice(1);const app=$('#app');BCACHE={};
+  const key=h.startsWith('c-')?'c':h.startsWith('build')?'build':(V[h]?h:'home');
+  $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===key||(key==='c'&&a.dataset.r==='home')));
+  const on=$('#nav a.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'});
+  if(!D.length)return;app.className='view';
+  if(key==='c'&&BY[h.slice(2)]){app.innerHTML=creature(BY[h.slice(2)]);A.c()}
+  else if(key!=='home'&&key!=='c'){app.innerHTML=V[key]();A[key]&&A[key]()}
+  else{app.innerHTML=home();A.home()}
+}
+
+/* ---------- HOME ---------- */
+function tile(c,badge=false){return `<a class="tile" href="#c-${slug(c.name)}">${pic(c)}${badge?`<span class="tier tb t${c.build.tier}">${c.build.tier}</span>`:''}${favs.has(c.name)?'<span class="fav">★</span>':''}<div class="cap"><b>${esc(c.name)}</b><small>${f(c.stats.hp,0)} HP</small></div></a>`}
+function home(){
+  const groups={S:[],A:[],B:[],C:[],D:[]};D.forEach(c=>groups[c.build.tier].push(c));const fav=D.filter(c=>favs.has(c.name));
+  return `
+  <section class="stack" style="gap:8px">
+    <div class="eyebrow">Official servers · vanilla · adult stats</div>
+    <h1>Titan Stat Book</h1><div class="eyebrow" style="color:#d97757">Claude Edition</div>
+    <p class="muted" style="max-width:68ch;margin:0">All 39 creatures on the current official build, each with a solo build. Tap a creature for its stat chart, or open the Build lab to make your own.</p>
+  </section>
+  <section class="panel banner">
+    <div><div class="k">Game build</div><div class="v">${PATCH.build}</div></div>
+    <div><div class="k">Update</div><div class="v">${PATCH.name}, ${PATCH.date}</div></div>
+    <div><div class="k">Balance hotfixes</div><div class="v">${PATCH.hotfix}</div></div>
+    <div><div class="k">Data checked</div><div class="v">${PATCH.checked}</div></div>
+  </section>
+  ${fav.length?`<section class="stack"><h2>Favorites</h2><div class="tiles">${fav.map(c=>tile(c,true)).join('')}</div></section>`:''}
+  <section class="stack"><h2>Solo tier list</h2><p class="muted small" style="margin:0;max-width:75ch">${TIER_NOTE}</p>
+    <div class="tiers">${Object.entries(groups).map(([t,cs])=>`<div class="trow"><span class="tier t${t}">${t}</span><div class="tiles">${cs.sort((a,b)=>b.stats.cw-a.stats.cw).map(c=>tile(c)).join('')}</div></div>`).join('')}</div>
+  </section>
+  <section class="stack"><h2>Full roster</h2>
+    <div class="controls">
+      <label class="f">Filter<input id="flt" type="text" placeholder="Name or role"></label>
+      <label class="f">Diet<select id="fd"><option value="">All</option><option>Carnivore</option><option>Herbivore</option></select></label>
+      <label class="f">Group slots<select id="fg"><option value="">All</option>${[5,4,3,2,1].map(n=>`<option>${n}</option>`).join('')}</select></label>
+      <label class="f">Type<select id="fe"><option value="">All</option><option value="land">Land</option><option value="aq">Aquatic</option><option value="fly">Flyer</option></select></label>
+      <label class="f">Sort<select id="fs"><option value="tier">Tier</option><option value="hp">Health</option><option value="cw">Combat weight</option><option value="ehp">Effective HP</option><option value="spd">Sprint speed</option><option value="ss">Sprint time</option><option value="dps">Build DPS</option><option value="name">Name</option></select></label>
+    </div>
+    <div class="tiles" id="roster"></div>
+  </section>`}
+A.home=function(){
+  const sorts={tier:c=>TORD[c.build.tier]*1e4-c.stats.cw,hp:c=>-c.stats.hp,cw:c=>-c.stats.cw,ehp:c=>-c.stats.hp*c.stats.armor,spd:c=>-c.stats.sprint_kmh,ss:c=>-(100/c.stats.sprint_cost),dps:c=>-rawDPS(B0(c,false)),name:c=>c.name};
+  const fsel=$('#fs');fsel.value=store.get('rsort','tier');
+  const draw=()=>{const q=$('#flt').value.toLowerCase(),fd=$('#fd').value,fg=$('#fg').value,fe=$('#fe').value,k=fsel.value;store.set('rsort',k);
+    const rows=D.filter(c=>(!q||c.name.toLowerCase().includes(q)||c.role.toLowerCase().includes(q))&&(!fd||c.diet===fd)&&(!fg||c.meta.group_slots==fg)&&(!fe||(fe==='aq'?c.meta.aquatic==='true':fe==='fly'?c.meta.flying==='true':c.meta.aquatic!=='true'&&c.meta.flying!=='true')));
+    rows.sort((a,b)=>{const x=sorts[k](a),y=sorts[k](b);return x>y?1:x<y?-1:0});
+    $('#roster').innerHTML=rows.map(c=>tile(c,true)).join('')||'<p class="muted">No creature matches.</p>'};
+  ['flt','fd','fg','fe','fs'].forEach(id=>$('#'+id).oninput=draw);draw()};
+
+/* ---------- CREATURE ---------- */
+const MAX={};function maxOf(k,fn){if(MAX[k]==null)MAX[k]=Math.max(...D.map(fn).filter(isFinite));return MAX[k]}
+function creature(c){
+  const s=c.stats,b=c.build,B=B0(c,false),ss=s.sprint_cost?100/s.sprint_cost:null;
+  const st=(k,v,sub='',bar=null,big=false)=>`<div class="stat ${big?'big':''}"><span class="k">${k}</span><span class="v">${v}${sub?`<small>${sub}</small>`:''}</span>${bar!=null&&isFinite(bar)?`<div class="bar"><i style="width:${Math.max(3,Math.min(100,bar*100))}%"></i></div>`:''}</div>`;
+  const prev=D[(c.i+D.length-1)%D.length],next=D[(c.i+1)%D.length];
+  const picks=c.slots.filter(x=>x.slot!=='LIVE ONLY').flatMap(x=>(x.fixed?x.opts:x.opts.filter(o=>o.eq)).map(o=>({o,slot:x.slot+(x.fixed?' · fixed':'')}))).sort((a,b)=>a.slot.includes('fixed')-b.slot.includes('fixed'));
+  const sub=c.subs.find(x=>x.n===b.sub);const atk=[...B.atk].sort((a,b)=>(b.eq-a.eq)||(b.bdmg/(b.cd||99))-(a.bdmg/(a.cd||99)));
+  return `
+  <div class="cnav"><a href="#c-${slug(prev.name)}">‹ ${esc(prev.name)}</a><a href="#c-${slug(next.name)}">${esc(next.name)} ›</a></div>
+  <section class="hero">${pic(c)}<div class="in"><div class="l">
+    <div class="eyebrow">${esc(c.diet)} · ${c.meta.aquatic==='true'?'Aquatic':c.meta.flying==='true'?'Flyer':'Land'} · ${c.meta.group_slots} group slot${c.meta.group_slots==1?'':'s'}</div>
+    <h1>${esc(c.name)} <button class="star ${favs.has(c.name)?'on':''}" data-fav="${esc(c.name)}" aria-label="Favorite">${favs.has(c.name)?'★':'☆'}</button></h1>
+    <div class="chips"><span class="chip">${esc(c.role)}</span><span class="chip">Stats changed ${date(c.meta.stats_changed_at)}</span>${hotfix(c)?`<span class="chip hot">Hotfix ${esc(date(hotfix(c)))}</span>`:''}${c.upd?'<span class="chip hot">Updated numbers</span>':''}${c.changes.length?'<span class="chip bleed">Changed since v4.8</span>':''}</div>
+  </div><div class="tierbig"><span class="eyebrow">Solo tier</span><span class="tier t${b.tier}">${b.tier}</span></div></div></section>
+
+  ${c.upd?`<section class="stack"><h2>Changed: ${esc(c.upd.date)}</h2>${updTable(c.upd.rows,false)}</section>`:''}
+  <section class="stack"><h2>Stat chart</h2>
+  <div class="statgrid">
+    ${st('Health',f(s.hp,0),'',s.hp/maxOf('hp',x=>x.stats.hp),true)}${st('Combat weight',f(s.cw,0),'',s.cw/maxOf('cw',x=>x.stats.cw),true)}${st('Armor',f(s.armor,2),'',s.armor/maxOf('ar',x=>x.stats.armor),true)}${st('Effective HP',f(s.hp*s.armor,0),'HP × armor',s.hp*s.armor/maxOf('ehp',x=>x.stats.hp*x.stats.armor))}
+    ${st('Build DPS',f(rawDPS(B)),'raw',rawDPS(B)/maxOf('dps',x=>rawDPS(B0(x,false))))}${st('Health regen',f(s.heal_rate,2),'',s.heal_rate/maxOf('hr',x=>x.stats.heal_rate))}${st('Stamina recovery',f(s.stamina_recovery,3),'',s.stamina_recovery/maxOf('sr',x=>x.stats.stamina_recovery))}
+    ${st('Sprint',f(s.sprint_kmh),'km/h · '+f(mph(s.sprint_kmh))+' mph',s.sprint_kmh/maxOf('sp',x=>x.stats.sprint_kmh))}${st('Sprint time',f(ss,0),'s per bar',ss/maxOf('ss',x=>100/x.stats.sprint_cost))}${st('Sprint cost',f(s.sprint_cost,2),'/s')}
+    ${st('Trot',f(s.trot_kmh),'km/h · '+f(mph(s.trot_kmh))+' mph')}${st('Walk',f(s.walk_kmh),'km/h')}${st('Crouch',f(s.crouch_kmh),'km/h')}${st('Swim',f(s.swim_kmh),'km/h')}${st('Swim sprint',f(s.swim_sprint_kmh),'km/h')}${s.fly_kmh?st('Flight',f(s.fly_kmh),'km/h'):''}
+    ${st('Turn radius',f(s.turn_radius,2),'m')}${st('Oxygen drain',f(s.oxygen_drain,2),'/s')}${st('Food / water',f(s.food_min,1)+' / '+f(s.water_min,1),'min')}${st('Carry weight',f(s.carry_weight,0))}${st('Fall death',f(s.fall_death_kmh,0),'km/h')}
+    ${st('Bleed heal',f(s.bleed_heal,3),'/s')}${st('Venom heal',f(s.venom_heal,3),'/s')}${st('Toxin heal',f(s.toxin_heal,3),'/s')}${st('Poison heal',f(s.poison_heal,3),'/s')}${st('Paralysis heal',f(s.paralysis_heal,3),'/s')}${st('Fracture heal',f(s.fracture_heal,2),'/s')}
+  </div>
+  ${s.walk_kmh==null?'<p class="note" style="margin:0">Dashes are fields the live read did not return for this creature.</p>':''}
+  </section>
+
+  <section class="panel stack" style="gap:14px">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2>Solo build</h2><a class="btn pri" href="#build-${slug(c.name)}">Open in Build lab</a></div>
+    <div class="steps"><div><b>Open</b>${esc(b.open)}</div><div><b>Rotation</b>${esc(b.rot)}</div><div class="skip"><b>Skip</b>${esc(b.skip)}</div>
+        <div><b>Why it works</b>${esc(b.why)}</div><div><b>Exit</b>${esc(b.exit)}</div><div><b>Alternate</b>${esc(b.alt)}</div></div>
+    <div class="eyebrow">Subspecies: <span style="color:var(--fg)">${esc(b.sub)}</span>${sub?' · '+esc(sub.e):''}</div>
+    <div class="acards">${picks.map(p=>abilityCard(p.o,{slot:p.slot,eq:true})).join('')}</div>
+    <p class="note" style="margin:0">${RAWNOTE}</p>
+  </section>
+
+  <section class="stack">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:end"><h2>Attacks</h2>
+    <label class="f" style="min-width:200px">Damage against<select id="vs">${cOpts(c.name)}</select></label></div>
+    <div class="tw"><table><thead><tr><th>Attack</th><th class="n">Damage</th><th class="n">Cooldown</th><th class="n">DPS</th><th class="n">vs target</th><th class="n">Hits to kill</th><th>Effects</th></tr></thead>
+    <tbody id="atk">${atk.map(a=>`<tr data-d="${a.bdmg}"><td>${esc(a.n)} ${a.eq?'<span class="tag">build</span>':''}${a.v48?' <span class="tag dim">v4.8</span>':''}<div class="tiny muted">${esc(a.slot.toLowerCase())}</div></td>
+      <td class="n">${f(a.bdmg)}</td><td class="n">${a.cd?f(a.cd,2)+' s':'—'}</td><td class="n">${a.cd?f(a.bdmg/a.cd):'—'}</td><td class="n vs">—</td><td class="n htk">—</td><td class="small muted" style="min-width:200px">${esc(a.x)}</td></tr>`).join('')}</tbody></table></div>
+  </section>
+
+  <section class="stack"><h2>Subspecies</h2><div class="optgrid">${c.subs.map(x=>`<div class="opt ${x.n===b.sub?'eq':''}"><div class="top"><span class="nm">${esc(x.n)}</span>${x.n===b.sub?'<span class="tag">build</span>':''}</div><div class="tip">${esc(x.e)}</div></div>`).join('')}</div></section>
+
+  <section class="stack" style="gap:14px"><h2>Full kit</h2>
+    ${c.slots.filter(x=>x.opts.length).map(x=>`<div class="stack" style="gap:6px"><div class="eyebrow">${esc(x.slot.toLowerCase())} · ${x.slot==='LIVE ONLY'?esc(x.note||'in live data, not in v4.8'):x.fixed?'fixed':`pick ${x.count}`}</div><div class="acards">${x.opts.map(o=>abilityCard(o,{eq:o.eq||x.fixed,tag:o.eq})).join('')}</div></div>`).join('')}
+  </section>
+  ${c.flags&&c.flags.length?`<section class="panel stack"><h2>Patch notes</h2><ul class="clean small">${c.flags.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:''}
+  <p class="muted small" style="margin:0">Live numbers and tooltips: potservers.net game data for ${esc(c.name)}, checked ${PATCH.checked}. Build advice is mine.${c.imgsrc?` Picture: ${c.imgsrc.includes('pathoftitans.com')?'Alderon Games, official Path of Titans blog':'Path of Titans wiki'}${c.imgnote?', '+esc(c.imgnote):''}.`:' No current in-game picture found yet.'}</p>
+  <div class="cnav"><a href="#c-${slug(prev.name)}">‹ ${esc(prev.name)}</a><a href="#c-${slug(next.name)}">${esc(next.name)} ›</a></div>`}
+A.c=function(){
+  $$('[data-fav]').forEach(b=>b.onclick=()=>toggleFav(b.dataset.fav));
+  const c=BY[location.hash.slice(3)];const A1=B0(c,false);const sel=$('#vs');
+  const draw=()=>{const V1=B0(byName(sel.value),false);$$('#atk tr').forEach(tr=>{const d=hitDmg(+tr.dataset.d,A1,V1);tr.querySelector('.vs').textContent=f(d);tr.querySelector('.htk').textContent=d>0?Math.ceil(V1.st.hp/d):'—'})};
+  sel.oninput=draw;draw()};
+
+/* ---------- BUILD LAB ---------- */
+V.build=()=>{const c=BY[location.hash.slice(7)]||BY[slug(store.get('labc','Tyrannotitan'))]||D[0];return `
+ <section class="stack" style="gap:8px"><div class="eyebrow">Build lab</div><h1>Make a build</h1>
+ <p class="muted" style="margin:0;max-width:70ch">Pick a creature, then its subspecies and abilities from its real kit. Every modifier is listed and stacked. Save it, and Compare, Damage, Abilities, Health, Speed and Time to kill all use it.</p></section>
+ <div class="controls"><label class="f">Creature<select id="lc">${cOpts(c.name)}</select></label></div>
+ <div class="lab" id="lab"></div>`};
+A.build=function(){
+  const draw=()=>{const c=byName($('#lc').value);store.set('labc',c.name);let b=buildOf(c);
+    const base=calcBuild(c,{sub:'',sel:{},on:{}});
+    const render=()=>{const B=calcBuild(c,b);
+      const row=(k,bv,v,d=1,unit='')=>{const dl=bv?((v-bv)/bv*100):0;return `<div class="stat"><span class="k">${k}</span><span class="v">${f(v,d)}${unit?`<small>${unit}</small>`:''}</span><span class="d ${dl>0.05?'up':dl<-0.05?'down':'muted'}">${bv==null?'':Math.abs(dl)>0.05?pct(dl)+' vs base':'base'}</span></div>`};
+      const st=B.st,bs=base.st;
+      $('#lab').innerHTML=`
+      <div class="panel stack" style="gap:0">
+        <div class="slotbox"><label class="f">Subspecies<select data-sub>${c.subs.map(s=>`<option value="${esc(s.n)}" ${s.n===b.sub?'selected':''}>${esc(s.n)} · ${esc(s.e)}</option>`).join('')}</select></label><div class="small muted">${esc((c.subs.find(s=>s.n===b.sub)||{}).e||'')}</div><div class="tiny muted">${RAWNOTE}</div></div>
+        ${c.slots.filter(s=>s.slot!=='LIVE ONLY'&&s.opts.length).map(s=>`<div class="slotbox"><div class="eyebrow">${esc(s.slot.toLowerCase())}${s.fixed?' · fixed':s.count>1?' · pick '+s.count:''}</div>
+          ${s.fixed?s.opts.map(o=>abilityCard(o)).join(''):Array.from({length:s.count},(_,i)=>{const pick=b.sel[s.slot]&&b.sel[s.slot][i],po=s.opts.find(o=>o.n===pick);return `<select data-slot="${esc(s.slot)}" data-i="${i}" aria-label="${esc(s.slot)} ${i+1}"><option value="">— none —</option>${s.opts.map(o=>`<option ${pick===o.n?'selected':''}>${esc(o.n)}</option>`).join('')}</select>${po?abilityCard(po,{eq:true}):''}`}).join('')}</div>`).join('')}
+        <div class="slotbox" style="flex-direction:row;gap:8px;flex-wrap:wrap"><button class="pri" id="bsave">Save as my build</button><button id="breset">Reset to recommended</button></div>
+        <p class="tiny muted" id="bmsg" style="margin:6px 0 0">${savedBuild(c)?'Using your saved build.':'Showing the recommended solo build.'}</p>
+      </div>
+      <div class="stack">
+        <div class="statgrid">${row('Health',bs.hp,st.hp,0)}${row('Armor',bs.armor,st.armor,2)}${row('Effective HP',bs.hp*bs.armor,st.hp*st.armor,0)}${row('Attack damage',1,st.dmgMult,2,'×')}
+          ${row('Cooldowns',1,st.cdMult,2,'×')}${row('Health regen',bs.heal,st.heal,2,'/s')}${row('Stamina recovery',bs.stam,st.stam,3,'/s')}${row('Sprint cost',bs.sprintcost,st.sprintcost,2,'/s')}
+          ${row('Sprint time',bs.sprintcost?100/bs.sprintcost:null,st.sprintcost?100/st.sprintcost:Infinity,0,'s')}${row('Sprint',bs.sprint,st.sprint,1,'km/h')}${row('Trot',bs.trot,st.trot,1,'km/h')}${st.swimsprint!=null?row('Swim sprint',bs.swimsprint,st.swimsprint,1,'km/h'):''}
+          ${row('Status healing',1,st.statusMult,2,'×')}${row('Bleed you deal',1,st.bleedMult,2,'×')}${row('Damage taken',1,st.takenMult,2,'×')}${row('Raw DPS',null,rawDPS(B),1)}</div>
+        <div class="panel stack"><h2>Modifiers</h2><div class="modlist">${B.mods.length?B.mods.map(m=>`<div class="mod">${m.c?`<label class="ck"><input type="checkbox" data-on="${esc(m.id)}" ${m.on?'checked':''}><span>${esc(LBL[m.k]||m.k)} <span class="muted">· ${esc(m.src)} · ${esc(m.c)}</span></span></label>`:`<span>${esc(LBL[m.k]||m.k)} <span class="muted">· ${esc(m.src)}</span></span>`}<span class="val ${m.on?'':'muted'}">${m.k==='hpflat'?'+'+f(m.v,0)+' HP':pct(m.v)}</span></div>`).join(''):'<p class="muted small" style="margin:0">No stat modifiers in this build.</p>'}</div>
+          <p class="note" style="margin:0">Always-on modifiers are applied. Tick a conditional one to apply it (night, wet, low HP, call active and so on). Percent bonuses to the same stat are added together, then applied to the base <span class="unv">stacking unconfirmed</span>. Values are the live numbers where the live read lists them, otherwise the in-game tooltip.</p></div>
+        <div class="tw"><table><thead><tr><th>Equipped attack</th><th class="n">Damage</th><th class="n">Cooldown</th><th class="n">DPS</th><th class="n">Bleed/venom per hit</th></tr></thead><tbody>
+          ${eqAtk(B).map(a=>`<tr><td>${esc(a.n)}</td><td class="n">${f(a.dmg)}</td><td class="n">${f(a.cd,2)} s</td><td class="n">${f(a.dmg/a.cd)}</td><td class="n">${a.status.bleed?f(a.status.bleed*st.bleedMult,2)+' bleed':''}${a.status.venom?' '+f(a.status.venom*st.venomMult,2)+' venom':''}${a.status.toxin?' '+f(a.status.toxin*st.venomMult,2)+' toxin':''}${!a.status.bleed&&!a.status.venom&&!a.status.toxin?'—':''}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">No damaging attack equipped.</td></tr>'}</tbody></table></div>
+      </div>`;
+      $('#lab [data-sub]').oninput=e=>{b.sub=e.target.value;render()};
+      $$('#lab [data-slot]').forEach(s=>s.oninput=()=>{const k=s.dataset.slot;const arr=($$(`#lab [data-slot="${k}"]`)).map(x=>x.value);b.sel[k]=arr.filter(Boolean);render()});
+      $$('#lab [data-on]').forEach(x=>x.onchange=()=>{b.on[x.dataset.on]=x.checked;render()});
+      $('#bsave').onclick=()=>{saveBuild(c,b);$('#bmsg').textContent='Saved. Compare, Damage, Abilities, Health, Speed and Time to kill now use this build.'};
+      $('#breset').onclick=()=>{clearBuild(c);b=buildOf(c);render()};
+    };render()};
+  $('#lc').oninput=()=>{history.replaceState(null,'','#build-'+slug($('#lc').value));draw()};draw()};
+
+/* ---------- COMPARE ---------- */
+const COLORS=['var(--accent)','var(--cool)','var(--bleed)','var(--good)'];
+const FX=[['bleed','Bleed',3],['venom','Venom',3],['toxin','Toxin',3],['fracture','Fracture',2],['bone_break','Bone break',0],['slow','Slow %',1],['knockback','Knockback',1],['dazed','Dazed (s)',1],['stunned','Stunned (s)',1],['sliced','Sliced (s)',1],['no_jumping','No jumping',0]];
+function optFx(o){const out={};const rows=o.k||[];rows.forEach(k=>{const nm=String(k[0]||''),cat=k[3];let key=null;
+  if(['bleed','venom','toxin'].includes(cat)&&!/heal/i.test(nm))key=cat;else if(['fracture','bone_break','slow','knockback','no_jumping'].includes(cat))key=cat;
+  else if(/^Dazed Duration$/i.test(nm))key='dazed';else if(/^Stunned Duration$/i.test(nm))key='stunned';else if(/^Sliced Duration$/i.test(nm))key='sliced';
+  if(key&&typeof k[1]==='number'&&k[1]>(out[key]||0))out[key]=k[1]});
+  if(!o.k){const a=o.status||{};['bleed','venom','toxin'].forEach(s=>{if(a[s])out[s]=a[s]})}return out}
+function kitOf(B){const c=B.c,b=B.b,list=[];c.slots.forEach(s=>{if(s.slot==='LIVE ONLY'||!s.opts.length)return;const names=s.fixed?s.opts.map(o=>o.n):(b.sel[s.slot]||[]);
+  s.opts.forEach(o=>{const fx=optFx(o);['bleed','toxin'].forEach(k=>{if(fx[k])fx[k]*=k==='bleed'?B.st.bleedMult:B.st.venomMult});if(fx.venom)fx.venom*=B.st.venomMult;
+    list.push({o,slot:s.slot,on:names.includes(o.n),fx,dmg:o.dmg!=null?o.dmg*B.st.dmgMult:null,cd:o.cd?o.cd*B.st.cdMult:o.cd})})});return list}
+V.compare=()=>{const pick=store.get('cmp4',['Tyrannotitan','Tyrannosaurus','Allosaurus','']);return `<section class="stack" style="gap:8px"><h1>Compare</h1><p class="muted" style="margin:0">Up to four creatures, everything side by side. Each uses your saved build if you made one in the Build lab, otherwise the recommended build.</p></section>
+ <div class="controls">${[0,1,2,3].map(i=>`<label class="f"><span><span class="swatch" style="background:${COLORS[i]}"></span>Creature ${i+1}</span><select id="cp${i}"><option value="">—</option>${cOpts(pick[i])}</select></label>`).join('')}</div>
+ <div class="cmpcards" id="cc"></div>
+ <div class="panel stack"><h2>Status effects</h2><p class="tiny muted" style="margin:0">Strongest of each effect per hit. Top line: on the build (bleed and venom include your build's bonuses). Second line: best of every ability the creature can take. Bleed and venom against a target also scale by combat weight; see Damage.</p><div class="tw"><table id="cst"></table></div></div>
+ <div class="panel stack"><h2>Attacks and abilities</h2><div class="seg" id="cmode"><button data-m="b">On the build</button><button data-m="a">Every ability</button></div><div class="tw"><table id="cab"></table></div></div>
+ <div class="panel stack"><h2>Overlay</h2><svg id="radar" viewBox="0 0 420 380" style="width:100%;max-width:520px;height:auto;align-self:center" role="img" aria-label="Radar chart comparing the selected creatures"></svg><p class="tiny muted" style="margin:0">Each axis is scaled to the best value in the whole roster.</p></div>
+ <div class="panel stack"><h2>Every stat</h2><div class="tw"><table id="ct"></table></div></div>`};
+A.compare=function(){
+  const axes=[['Health',B=>B.st.hp],['Armor',B=>B.st.armor],['Eff. HP',B=>B.st.hp*B.st.armor],['Raw DPS',B=>rawDPS(B)],['Sprint',B=>B.st.sprint],['Sprint time',B=>B.st.sprintcost?100/B.st.sprintcost:0],['Regen',B=>B.st.heal],['Stamina rec.',B=>B.st.stam]];
+  const mx=axes.map(([,fn])=>Math.max(...D.map(c=>fn(B0(c,false))).filter(isFinite)));
+  const S=k=>B=>B.c.stats[k]??null;
+  const maxHit=(B,all)=>{const v=kitOf(B).filter(x=>(all||x.on)&&x.dmg>0).map(x=>x.dmg);return v.length?Math.max(...v):null};
+  const bestFxPS=(B,key)=>{const v=kitOf(B).filter(x=>x.on&&x.fx[key]&&x.cd).map(x=>x.fx[key]/x.cd);return v.length?Math.max(...v):null};
+  const rows=[['Tier',B=>B.c.build.tier,0],['Diet',B=>B.c.diet,0],['Role',B=>B.c.role,0],['Group slots',B=>+B.c.meta.group_slots,0],['Subspecies',B=>B.b.sub,0],
+    ['Health',B=>B.st.hp,1],['Combat weight',B=>B.st.cw,1],['Armor',B=>B.st.armor,1],['Effective HP',B=>B.st.hp*B.st.armor,1],
+    ['Raw DPS',B=>rawDPS(B),1],['Biggest hit (build)',B=>maxHit(B,false),1],['Biggest hit (any ability)',B=>maxHit(B,true),1],['Damage bonus',B=>(B.st.dmgMult-1)*100,1,'%'],['Cooldowns faster',B=>(1-B.st.cdMult)*100,1,'%'],
+    ['Bleed per second (best attack spammed)',B=>bestFxPS(B,'bleed'),1],['Venom per second (best attack spammed)',B=>bestFxPS(B,'venom'),1],['Toxin per second (best attack spammed)',B=>bestFxPS(B,'toxin'),1],
+    ['Bleed you deal bonus',B=>(B.st.bleedMult-1)*100,1,'%'],['Venom/toxin you deal bonus',B=>(B.st.venomMult-1)*100,1,'%'],
+    ['Health regen',B=>B.st.heal,1],['Stamina',S('stamina'),1],['Stamina recovery',B=>B.st.stam,1],
+    ['Bleed heal /s',B=>B.st.bleedHeal==null?null:B.st.bleedHeal*B.st.bvMult,1],['Venom heal /s',B=>B.st.venomHeal==null?null:B.st.venomHeal*B.st.bvMult,1],['Toxin heal /s',B=>B.st.toxinHeal==null?null:B.st.toxinHeal*B.st.statusMult,1],['Poison heal /s',S('poison_heal'),1],['Paralysis heal /s',S('paralysis_heal'),1],['Fracture heal /s',S('fracture_heal'),1],
+    ['Sprint km/h',B=>B.st.sprint,1],['Sprint seconds',B=>B.st.sprintcost?100/B.st.sprintcost:null,1],['Trot km/h',B=>B.st.trot,1],['Walk km/h',B=>B.st.walk,1],['Crouch km/h',S('crouch_kmh'),1],
+    ['Swim km/h',B=>B.st.swim,1],['Swim sprint km/h',B=>B.st.swimsprint,1],['Flight km/h',B=>B.st.fly,1],['Turn radius m',S('turn_radius'),-1],
+    ['Oxygen',S('oxygen'),1],['Oxygen drain',S('oxygen_drain'),-1],['Food (min to starve)',S('food_min'),1],['Water (min to dehydrate)',S('water_min'),1],['Carry weight',S('carry_weight'),1],['Corpse food',S('corpse_food'),1],['Fall death km/h',S('fall_death_kmh'),1]];
+  let mode=store.get('cmode','b');
+  const cell=(v,best,n,u)=>`<td class="${typeof v==='number'?'n':''}" style="${best!=null&&v===best&&n>1?'color:var(--accent);font-weight:600':''}">${typeof v==='number'?f(v,Math.abs(v)<10?2:1)+(u||''):esc(v??'—')}</td>`;
+  const draw=()=>{const names=[0,1,2,3].map(i=>$('#cp'+i).value);store.set('cmp4',names);const Bs=names.map((n,i)=>n?{B:B0(byName(n),true),i}:null).filter(Boolean);
+    $$('#cmode button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+    $('#cc').innerHTML=Bs.map(({B,i})=>`<a class="cmpcard" href="#c-${slug(B.c.name)}" style="border-top:3px solid ${COLORS[i]}">${pic(B.c)}<div class="b"><b style="font-family:var(--display)">${esc(B.c.name)}</b><span class="tiny muted">${savedBuild(B.c)?'Your saved build':'Recommended build'} · ${esc(B.b.sub)}</span></div></a>`).join('');
+    const head=`<thead><tr><th></th>${Bs.map(({B,i})=>`<th style="color:${COLORS[i]}">${esc(B.c.name)}</th>`).join('')}</tr></thead>`;
+    const kits=Bs.map(({B})=>kitOf(B));
+    // status effects
+    $('#cst').innerHTML=head+`<tbody>${FX.map(([key,label,dp])=>{const per=kits.map(k=>{const on=k.filter(x=>x.on&&x.fx[key]).sort((a,b)=>b.fx[key]-a.fx[key])[0],any=k.filter(x=>x.fx[key]).sort((a,b)=>b.fx[key]-a.fx[key])[0];return {on,any}});
+      if(per.every(p=>!p.any))return '';const vals=per.map(p=>p.on?p.on.fx[key]:0),best=Math.max(...vals);
+      return `<tr><td class="muted">${label}</td>${per.map(p=>`<td class="n" style="vertical-align:top"><div style="${p.on&&p.on.fx[key]===best&&Bs.length>1?'color:var(--accent);font-weight:600':''}">${p.on?(dp?f(p.on.fx[key],dp):'Yes')+` <span class="tiny muted">${esc(p.on.o.n)}</span>`:'—'}</div>${p.any&&p.any!==p.on?`<div class="tiny muted">any: ${dp?f(p.any.fx[key],dp):'Yes'} ${esc(p.any.o.n)}</div>`:''}</td>`).join('')}</tr>`}).join('')}</tbody>`;
+    // attacks and abilities, by slot
+    const slots=[];kits.forEach(k=>k.forEach(x=>{if(!slots.includes(x.slot))slots.push(x.slot)}));
+    const fxTxt=x=>FX.filter(([k])=>x.fx[k]).map(([k,l,dp])=>`<span style="color:var(--bleed)">${esc(l.replace(/ \(s\)| %/,''))} ${dp?f(x.fx[k],dp):''}${/\(s\)/.test(l)?' s':/%/.test(l)?'%':''}</span>`).join(' · ');
+    const abl=x=>`<div style="padding:4px 0;border-bottom:1px dashed var(--line)"><b style="font-weight:600">${esc(x.o.n)}</b>${x.on&&mode==='a'?' <span class="tag">build</span>':''}<div class="tiny">${[x.dmg>0?f(x.dmg)+' dmg':'',x.cd?f(x.cd,2)+' s cd':'',x.o.st!=null?f(x.o.st,1)+' stam':'',fxTxt(x)].filter(Boolean).join(' · ')||`<span class="muted">${esc(x.o.e||'')}</span>`}</div></div>`;
+    $('#cab').innerHTML=head+`<tbody>${slots.map(s=>{const cols=kits.map(k=>k.filter(x=>x.slot===s&&(mode==='a'||x.on)));if(cols.every(c=>!c.length))return '';
+      return `<tr><td class="muted" style="vertical-align:top">${esc(s.toLowerCase())}</td>${cols.map(c=>`<td style="vertical-align:top;min-width:150px">${c.map(abl).join('')||'<span class="muted">—</span>'}</td>`).join('')}</tr>`}).join('')}</tbody>`;
+    // radar
+    const cx=210,cy=190,R=140,n=axes.length;const P=(k,r)=>[cx+Math.sin(2*Math.PI*k/n)*r,cy-Math.cos(2*Math.PI*k/n)*r];
+    let svg=[.25,.5,.75,1].map(r=>`<polygon points="${axes.map((_,k)=>P(k,R*r).join(',')).join(' ')}" fill="none" stroke="var(--line)"/>`).join('');
+    svg+=axes.map((a,k)=>{const [x,y]=P(k,R),[lx,ly]=P(k,R+22);return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/><text x="${lx}" y="${ly}" fill="var(--muted)" font-size="12" font-family="Chakra Petch,sans-serif" text-anchor="middle" dominant-baseline="middle">${a[0]}</text>`}).join('');
+    svg+=Bs.map(({B,i})=>`<polygon points="${axes.map((a,k)=>P(k,R*Math.max(.02,Math.min(1,(a[1](B)||0)/mx[k]))).join(',')).join(' ')}" fill="${COLORS[i]}" fill-opacity=".14" stroke="${COLORS[i]}" stroke-width="2"/>`).join('');
+    $('#radar').innerHTML=svg;
+    // every stat
+    $('#ct').innerHTML=head+`<tbody>${rows.map(([k,fn,dir,u])=>{const vals=Bs.map(x=>{const v=fn(x.B);return typeof v==='number'&&!isFinite(v)?null:v});if(vals.every(v=>v==null||v===''))return '';let best=null;const nums=vals.filter(v=>typeof v==='number');if(dir&&nums.length)best=dir>0?Math.max(...nums):Math.min(...nums);
+      return `<tr><td class="muted">${k}</td>${vals.map(v=>cell(v,best,Bs.length,u)).join('')}</tr>`}).join('')}</tbody>`};
+  [0,1,2,3].forEach(i=>$('#cp'+i).oninput=draw);$$('#cmode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;store.set('cmode',mode);draw()});draw()};
+
+/* ---------- DAMAGE CALC ---------- */
+function unitSeg(){const u=UNIT.v;return `<div class="stack" style="gap:4px"><span class="eyebrow">Bleed/venom unit <span class="unv">unconfirmed</span></span><div class="seg" id="unit"><button data-u="pct" class="${u==='pct'?'on':''}">% max HP/s</button><button data-u="flat" class="${u==='flat'?'on':''}">HP/s</button></div></div>`}
+function bindUnit(cb){$$('#unit button').forEach(b=>b.onclick=()=>{UNIT.v=b.dataset.u;$$('#unit button').forEach(x=>x.classList.toggle('on',x===b));cb()})}
+V.calc=()=>`<section class="stack" style="gap:8px"><h1>Damage calculator</h1><p class="muted" style="margin:0;max-width:72ch">One hit, and the whole fight. Both sides use your saved Build lab builds (or the recommended ones), so subspecies, hides and buffs you ticked are included.</p></section>
+ <div class="panel controls">
+  <label class="f">Attacker<select id="ca">${cOpts(store.get('ca','Tyrannotitan'))}</select></label><label class="f">Attack<select id="cat"></select></label>
+  <label class="f">Target<select id="cv">${cOpts(store.get('cv','Tyrannosaurus'))}</select></label>
+  <label class="f">Hit zone<select id="cz"><option value="head">Head ×1.2</option><option value="body" selected>Body ×1.0</option><option value="tail">Tail ×0.25</option></select></label>
+  <label class="f">Target stance<select id="cs"><option value="1">Standing ×1</option><option value="2">Sitting ×2</option><option value="4">Sleeping ×4</option></select></label>
+  <label class="f">Extra buff %<input id="cb" type="number" value="0" step="1"></label>
+  <label class="f">Armor<select id="carm"><option value="1">Divide by armor</option><option value="0">Armor-piercing</option></select></label>
+  ${unitSeg()}
+ </div>
+ <div class="result" id="cres"></div><div class="formula" id="cf"></div>`;
+A.calc=function(){let list=[];const fill=()=>{const B=B0(byName($('#ca').value));list=[...B.atk].filter(a=>a.bdmg>0).sort((a,b)=>b.eq-a.eq||b.dmg-a.dmg);$('#cat').innerHTML=list.map((a,i)=>`<option value="${i}">${esc(a.n)} (${f(a.dmg)})${a.eq?' · equipped':''}</option>`).join('')};
+ const draw=()=>{store.set('ca',$('#ca').value);store.set('cv',$('#cv').value);const A1=B0(byName($('#ca').value)),V1=B0(byName($('#cv').value)),at=list[+$('#cat').value];if(!at)return;
+  const o={extra:+$('#cb').value||0,zone:$('#cz').value,stance:+$('#cs').value,armor:$('#carm').value==='1'};const d=hitDmg(at.dmg,A1,V1,o);const hk=Math.ceil(V1.st.hp/d);
+  const s1=simulate(A1,V1,{...o,status:false}),s2=simulate(A1,V1,o);
+  $('#cres').innerHTML=[['Damage per hit',f(d)],['Hits to kill',isFinite(hk)?hk:'—'],['This attack only',at.cd&&isFinite(hk)?f((hk-1)*at.cd,1)+' s':'—'],['Full build, hits only',f(s1.ttk,1)+' s'],['Full build + bleed/venom',f(s2.ttk,1)+' s'],['Status share',s2.direct+s2.dot>0?f(s2.dot/(s2.direct+s2.dot)*100,0)+'%':'—'],['Target HP',f(V1.st.hp,0)],['Target armor',f(V1.st.armor,2)]].map(([k,x],i)=>`<div class="stat ${i===0||i===4?'big':''}"><span class="k">${k}</span><span class="v">${x}</span></div>`).join('');
+  const z=o.zone==='head'?(ARMORED_HEAD.includes(V1.c.name)?1:1.2):o.zone==='tail'?.25:1;
+  $('#cf').textContent=`${f(at.bdmg)} base × ${f(A1.st.dmgMult,2)} build damage × (${A1.st.cw} ÷ ${V1.st.cw} CW) × ${f(1+o.extra/100,2)} extra ÷ ${o.armor?f(V1.st.armor*(1+A1.st.earmor/100),2)+' armor':'1 (piercing)'} × ${z} zone × ${o.stance} stance${V1.st.takenMult!==1?' × '+f(V1.st.takenMult,2)+' target damage taken':''} = ${f(d,2)}\nFull-build fight: uses equipped attacks whenever off cooldown, at most one attack per second, no regen. Bleed/venom per hit stacks and heals off at the target's rate. Armor division and status model are unconfirmed.`};
+ $('#ca').oninput=()=>{fill();draw()};['cat','cv','cz','cs','cb','carm'].forEach(id=>$('#'+id).oninput=draw);bindUnit(draw);fill();draw()};
+
+/* ---------- ABILITY CALC ---------- */
+V.ability=()=>`<section class="stack" style="gap:8px"><h1>Ability calculator</h1><p class="muted" style="margin:0;max-width:72ch">Every attack in the creature's kit with your build applied: damage, cooldown, DPS, stamina, and the bleed or venom each hit adds.</p></section>
+ <div class="panel controls"><label class="f">Creature<select id="ac">${cOpts(store.get('ac','Tyrannotitan'))}</select></label><label class="f">Target<select id="av">${cOpts(store.get('av','Tyrannosaurus'))}</select></label>
+  <label class="f">Target is<select id="am"><option value="1">Standing / fighting</option><option value=".5">Trotting (status heal ×0.5)</option><option value=".25">Sprinting (status heal ×0.25)</option></select></label>${unitSeg()}</div>
+ <div class="result" id="ares"></div><div class="tw"><table id="at"></table></div><p class="note" style="margin:0" id="anote"></p>`;
+A.ability=function(){const draw=()=>{store.set('ac',$('#ac').value);store.set('av',$('#av').value);const A1=B0(byName($('#ac').value)),V1=B0(byName($('#av').value));const mv=+$('#am').value;const u=UNIT.v;
+  const bh=(V1.st.bleedHeal??.032)*V1.st.bvMult*mv*(1+A1.st.ebleed/100),vh=(V1.st.venomHeal??.016)*V1.st.bvMult*mv;
+  const rows=[...A1.atk].filter(a=>a.bdmg>0||a.status.bleed||a.status.venom).sort((a,b)=>b.eq-a.eq||b.dmg-a.dmg).map(a=>{const d=hitDmg(a.dmg,A1,V1);const w=A1.st.cw/V1.st.cw,bl=(a.status.bleed||0)*A1.st.bleedMult*w,vn=((a.status.venom||0)+(a.status.toxin||0))*A1.st.venomMult*w;
+    const sd=bleedTotal(bl,bh,V1,u)+bleedTotal(vn,vh,V1,u);return {a,d,bl,vn,sd}});
+  $('#at').innerHTML=`<thead><tr><th>Attack</th><th class="n">Damage</th><th class="n">vs target</th><th class="n">Cooldown</th><th class="n">DPS vs target</th><th class="n">Stamina</th><th class="n">Bleed/venom added</th><th class="n">Status dmg per hit</th><th class="n">Hit + status</th></tr></thead><tbody>${rows.map(({a,d,bl,vn,sd})=>`<tr><td>${esc(a.n)} ${a.eq?'<span class="tag">build</span>':''}</td><td class="n">${f(a.dmg)}</td><td class="n">${f(d)}</td><td class="n">${a.cd?f(a.cd,2)+' s':'—'}</td><td class="n">${a.cd?f(d/a.cd):'—'}</td><td class="n">${a.st==null?'—':f(a.st,2)}</td><td class="n">${bl?f(bl,2)+' bleed':''}${vn?' '+f(vn,2)+' venom':''}${!bl&&!vn?'—':''}</td><td class="n">${sd?f(sd):'—'}</td><td class="n">${f(d+sd)}</td></tr>`).join('')}</tbody>`;
+  const s1=simulate(A1,V1,{status:false,move:mv}),s2=simulate(A1,V1,{move:mv});
+  $('#ares').innerHTML=[['Raw DPS',f(rawDPS(A1))],['Kill, hits only',f(s1.ttk,1)+' s'],['Kill with bleed/venom',f(s2.ttk,1)+' s'],['Hits needed',s2.hits||'—'],['Status damage',f(s2.dot,0)],['Target status heal',f(bh,3)+'/s']].map(([k,x],i)=>`<div class="stat ${i===2?'big':''}"><span class="k">${k}</span><span class="v">${x}</span></div>`).join('');
+  $('#anote').innerHTML=`"Status dmg per hit" is one hit's bleed or venom left to heal off on its own. The kill times stack every hit. ${V1.st.bvBase?'This target has no live bleed-heal number, so the common 0.032/s base is used. ':''}Unit and decay model <span class="unv">unconfirmed</span>.`};
+ ['ac','av','am'].forEach(id=>$('#'+id).oninput=draw);bindUnit(draw);draw()};
+
+/* ---------- HEALTH CALC ---------- */
+V.health=()=>`<section class="stack" style="gap:8px"><h1>Health calculator</h1><p class="muted" style="margin:0;max-width:72ch">How long to heal, how much punishment you can take, and how fast bleed or venom wears off. Uses your saved builds.</p></section>
+ <div class="panel controls"><label class="f">Your creature<select id="hc">${cOpts(store.get('hc','Tyrannotitan'))}</select></label><label class="f">Current HP %<input id="hp" type="number" value="40" min="0" max="100"></label>
+  <label class="f">Attacker<select id="ha">${cOpts(store.get('ha','Tyrannosaurus'))}</select></label>
+  <label class="f">You are<select id="hm"><option value="1">Standing</option><option value=".5">Trotting (status heal ×0.5)</option><option value=".25">Sprinting (status heal ×0.25)</option></select></label>
+  <label class="f">Bleed on you<input id="hb" type="number" value="1.2" step=".1" min="0"></label><label class="f">Venom on you<input id="hv" type="number" value="0" step=".1" min="0"></label>${unitSeg()}</div>
+ <div class="result" id="hres"></div><p class="note" style="margin:0">Regen reads the live health-regen value as HP per second while not bleeding; resting heals faster in game. Bleed and venom stop health regen until cleared. Units <span class="unv">unconfirmed</span>.</p>`;
+A.health=function(){const draw=()=>{store.set('hc',$('#hc').value);store.set('ha',$('#ha').value);const Y=B0(byName($('#hc').value)),X=B0(byName($('#ha').value));const u=UNIT.v;
+  const hpP=Math.max(0,Math.min(100,+$('#hp').value||0)),mv=+$('#hm').value,bl=+$('#hb').value||0,vn=+$('#hv').value||0;
+  const bh=(Y.st.bleedHeal??.032)*Y.st.bvMult*mv,vh=(Y.st.venomHeal??.016)*Y.st.bvMult*mv;
+  const missing=Y.st.hp*(1-hpP/100);const regen=Y.st.heal>0?missing/Y.st.heal:Infinity;const clearB=bl>0?bl/bh:0,clearV=vn>0?vn/vh:0;
+  const dmgB=bleedTotal(bl,bh,Y,u),dmgV=bleedTotal(vn,vh,Y,u);
+  const at=eqAtk(X);const big=at.length?at.reduce((m,a)=>a.dmg>m.dmg?a:m,at[0]):null;const per=big?hitDmg(big.dmg,X,Y):0;const sim=simulate(X,Y);const nowHP=Y.st.hp*hpP/100;
+  const missingAfter=Math.min(Y.st.hp,missing+dmgB+dmgV);
+  $('#hres').innerHTML=[['Max HP (build)',f(Y.st.hp,0)],['HP now',f(nowHP,0)],['Back to full',Y.st.heal>0?mmss(Math.max(clearB,clearV)+missingAfter/Y.st.heal):'—'],['Regen rate',f(Y.st.heal,2)+' HP/s'],
+    ['Bleed clears in',clearB?f(clearB,0)+' s':'—'],['Bleed damage left',f(dmgB,0)],['Venom clears in',clearV?f(clearV,0)+' s':'—'],['Venom damage left',f(dmgV,0)],
+    [`Their biggest hit (${big?esc(big.n):'—'})`,f(per)],['Those hits to down you',per>0?Math.ceil(nowHP/per):'—'],['Effective HP vs them',per>0&&big?f(Y.st.hp*(big.dmg/per),0):'—'],['Their build kills you in',f(sim.ttk,1)+' s']].map(([k,x],i)=>`<div class="stat ${i===2||i===11?'big':''}"><span class="k">${k}</span><span class="v">${x}</span></div>`).join('')};
+ ['hc','hp','ha','hm','hb','hv'].forEach(id=>$('#'+id).oninput=draw);bindUnit(draw);draw()};
+
+/* ---------- SPEED ---------- */
+V.speed=()=>`<section class="stack" style="gap:8px"><h1>Speed calculator</h1><p class="muted" style="margin:0;max-width:72ch">Your build's speeds and stamina, then a chase: can you catch them, or get away?</p></section>
+ <div class="panel controls"><label class="f">Your creature<select id="sp">${cOpts(store.get('sp','Allosaurus'))}</select></label><label class="f">Other creature<select id="sr">${cOpts(store.get('sr','Stegosaurus'))}</select></label>
+  <label class="f">You are<select id="srole"><option value="chase">Chasing them</option><option value="flee">Running from them</option></select></label>
+  <label class="f">Starting gap (m)<input id="sg" type="number" value="40" min="0" step="5"></label><label class="f">Ground<select id="sm"><option value="land">Land</option><option value="water">Water</option></select></label></div>
+ <h2>Your build</h2><div class="statgrid" id="ssheet"></div>
+ <h2>Chase</h2><div class="result" id="sres"></div><div class="panel"><div class="eyebrow" style="margin-bottom:6px">Gap over time</div><svg id="sch" viewBox="0 0 640 200" style="width:100%;height:auto;display:block" role="img" aria-label="Gap over time"></svg></div>
+ <p class="note" style="margin:0">Flat ground, full stamina, no regen during the chase, no Dash, Charge or Lunge. Stamina recovery is read as points per second out of 100 <span class="unv">unconfirmed</span>.</p>`;
+A.speed=function(){const draw=()=>{store.set('sp',$('#sp').value);store.set('sr',$('#sr').value);const Y=B0(byName($('#sp').value)),O=B0(byName($('#sr').value));const w=$('#sm').value==='water',gap0=+$('#sg').value||0,flee=$('#srole').value==='flee';
+  const ss=Y.st.sprintcost?100/Y.st.sprintcost:Infinity;const dist=ss*(Y.st.sprint/3.6);
+  const cell=(k,v,sub)=>`<div class="stat"><span class="k">${k}</span><span class="v">${v}<small>${sub||''}</small></span></div>`;
+  $('#ssheet').innerHTML=cell('Sprint',f(Y.st.sprint),'km/h · '+f(mph(Y.st.sprint))+' mph')+cell('Trot',f(Y.st.trot),'km/h · '+f(mph(Y.st.trot))+' mph')+cell('Walk',f(Y.st.walk),'km/h')+cell('Swim',f(Y.st.swim),'km/h')+cell('Swim sprint',f(Y.st.swimsprint),'km/h')+(Y.st.fly?cell('Flight',f(Y.st.fly),'km/h'):'')
+    +cell('Sprint per bar',isFinite(ss)?f(ss,0)+' s':'no cost','')+cell('Distance per bar',isFinite(dist)?f(dist,0)+' m':'—','')+cell('Stamina refill',Y.st.stam?mmss(100/Y.st.stam):'—',' empty to full')+cell('Back to sprinting',Y.st.stam?f(10/Y.st.stam,0)+' s':'—',' exhausted to 10%')+cell('Turn radius',f(Y.c.stats.turn_radius,2),'m');
+  const P=flee?O:Y,R=flee?Y:O;const sp=B=>w?[B.st.swimsprint,B.st.swim,B.c.stats.sprint_swim_cost]:[B.st.sprint,B.st.trot,B.st.sprintcost];const [ps,pt,pc]=sp(P),[rs,rt,rc]=sp(R);
+  if(ps==null||rs==null){$('#sres').innerHTML='<div class="stat"><span class="v">Missing speed data for this pair</span></div>';$('#sch').innerHTML='';return}
+  let gap=gap0,t=0,stP=100,stR=100,caught=null,pts=[[0,gap]];const dt=.1;
+  while(t<180){const vp=(stP>0?ps:(pt||ps*.5))/3.6,vr=(stR>0?rs:(rt||rs*.5))/3.6;if(stP>0)stP-=(pc||0)*dt;if(stR>0)stR-=(rc||0)*dt;gap+=(vr-vp)*dt;t+=dt;if(Math.round(t*10)%10===0)pts.push([t,gap]);if(gap<=0){caught=t;pts.push([t,0]);break}}
+  const res=caught!=null?(flee?`They catch you at ${f(caught,1)} s`:`You catch them at ${f(caught,1)} s`):(flee?'You get away':'They get away');
+  $('#sres').innerHTML=[['Result',res],['Chaser sprint',`${f(ps)} km/h`],['Runner sprint',`${f(rs)} km/h`],['Chaser sprint time',pc?f(100/pc,0)+' s':'no cost'],['Runner sprint time',rc?f(100/rc,0)+' s':'no cost'],['Gap at end',f(Math.max(gap,0),0)+' m']].map(([k,x],i)=>`<div class="stat ${i?'':'big'}"><span class="k">${k}</span><span class="v" style="${i?'':'font-size:1.05rem'}">${x}</span></div>`).join('');
+  const T=Math.max(10,pts[pts.length-1][0]),G=Math.max(gap0,...pts.map(x=>x[1]),10);const X=x=>44+x/T*576,Yy=y=>170-Math.max(0,y)/G*150;
+  $('#sch').innerHTML=`<g stroke="var(--line)">${[0,.5,1].map(k=>`<line x1="44" x2="620" y1="${Yy(k*G)}" y2="${Yy(k*G)}"/>`).join('')}</g><g fill="var(--muted)" font-size="12" font-family="IBM Plex Mono,monospace">${[0,.5,1].map(k=>`<text x="38" y="${Yy(k*G)+4}" text-anchor="end">${f(k*G,0)}m</text>`).join('')}${[0,.25,.5,.75,1].map(k=>`<text x="${X(k*T)}" y="192" text-anchor="middle">${f(k*T,0)}s</text>`).join('')}</g><polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${pts.map(([x,y])=>X(x)+','+Yy(y)).join(' ')}"/>${caught!=null?`<circle cx="${X(caught)}" cy="${Yy(0)}" r="5" fill="var(--bleed)"/>`:''}`};
+ ['sp','sr','srole','sg','sm'].forEach(id=>$('#'+id).oninput=draw);draw()};
+
+/* ---------- TTK ---------- */
+V.ttk=()=>`<section class="stack" style="gap:8px"><h1>Time to kill</h1><p class="muted" style="margin:0;max-width:75ch">Seconds for the row creature's build to kill the column creature from full HP: body hits, one attack per second at most, no regen. Green is fast, red is slow. A guide to which fights to take, not a fight result.</p></section>
+ <div class="controls"><label class="f">Include<select id="tki"><option value="1">Hits + bleed/venom</option><option value="0">Hits only</option></select></label><label class="f">Builds<select id="tkb"><option value="1">Your saved builds</option><option value="0">Recommended builds</option></select></label><label class="f">Sort rows<select id="tks"><option value="cw">By weight</option><option value="tier">By tier</option></select></label>${unitSeg()}</div>
+ <div class="tw" style="max-height:75vh"><table class="ttk" id="tkt"></table></div>`;
+A.ttk=function(){const draw=()=>{const inc=$('#tki').value==='1',sv=$('#tkb').value==='1';const cs=[...D].sort((a,b)=>$('#tks').value==='tier'?TORD[a.build.tier]-TORD[b.build.tier]||b.stats.cw-a.stats.cw:b.stats.cw-a.stats.cw);
+  const col=t=>{if(!isFinite(t))return 'var(--surface2)';const k=Math.max(0,Math.min(1,Math.log(t/8)/Math.log(240/8)));return `color-mix(in srgb, var(--good) ${Math.round((1-k)*100)}%, var(--bleed))`};
+  $('#tkt').innerHTML=`<thead><tr><th class="rowh">Attacker ↓ · target →</th>${cs.map(c=>`<th class="rot">${esc(c.name)}</th>`).join('')}</tr></thead><tbody>${cs.map(a=>{const A1=B0(a,sv);return `<tr><td class="rowh"><a href="#c-${slug(a.name)}">${esc(a.name)}</a></td>${cs.map(v=>{const t=simulate(A1,B0(v,sv),{status:inc,cap:400}).ttk;return `<td style="background:${col(t)};color:${isFinite(t)?'#fff':'var(--dim)'}" title="${esc(a.name)} kills ${esc(v.name)} in ${f(t,0)} s">${isFinite(t)?f(t,0):'—'}</td>`}).join('')}</tr>`}).join('')}</tbody>`};
+ ['tki','tkb','tks'].forEach(id=>$('#'+id).oninput=draw);bindUnit(draw);draw()};
+
+/* ---------- TABLES ---------- */
+const TCOLS=[['Creature','name',c=>c.name],['Slots','gs',c=>+c.meta.group_slots,0],['HP','hp',c=>c.stats.hp,0],['CW','cw',c=>c.stats.cw,0],['Armor','armor',c=>c.stats.armor,2],['Eff. HP','ehp',c=>c.stats.hp*c.stats.armor,0],
+ ['Regen','hr',c=>c.stats.heal_rate,2],['Stam rec','sr',c=>c.stats.stamina_recovery,3],['Sprint cost','sc',c=>c.stats.sprint_cost,2],['Sprint s','ss',c=>100/c.stats.sprint_cost,0],
+ ['Sprint km/h','sk',c=>c.stats.sprint_kmh,1],['Sprint mph','sm',c=>mph(c.stats.sprint_kmh),1],['Trot km/h','tk',c=>c.stats.trot_kmh,1],['Swim sprint','sw',c=>c.stats.swim_sprint_kmh,1],['Fly km/h','fl',c=>c.stats.fly_kmh,1],
+ ['Turn m','tr',c=>c.stats.turn_radius,2],['O₂ drain','ox',c=>c.stats.oxygen_drain,2],['Food min','fd',c=>c.stats.food_min,1],['Bleed heal','bh',c=>c.stats.bleed_heal,3],['Raw DPS','dps',c=>rawDPS(B0(c,false)),1]];
+let tsort=['cw',-1];
+V.tables=()=>`<section class="stack" style="gap:8px"><h1>Roster tables</h1><p class="muted" style="margin:0">Every live base stat for all 39 creatures. Tap a column to sort; swipe sideways on a phone.</p></section><div class="tw"><table id="tt"></table></div>`;
+A.tables=function(){const draw=()=>{const col=TCOLS.find(x=>x[1]===tsort[0]);const rows=[...D].sort((a,b)=>{const x=col[2](a)??-1,y=col[2](b)??-1;return (x>y?1:x<y?-1:0)*tsort[1]});
+ $('#tt').innerHTML=`<thead><tr>${TCOLS.map(c=>`<th class="s ${c[3]!=null?'n':''} ${tsort[0]===c[1]?(tsort[1]>0?'asc':'desc'):''}" data-k="${c[1]}">${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(c=>`<tr>${TCOLS.map((k,i)=>i?`<td class="n">${f(k[2](c),k[3])}</td>`:`<td><a href="#c-${slug(c.name)}">${esc(c.name)}</a></td>`).join('')}</tr>`).join('')}</tbody>`;
+ $$('#tt th').forEach(th=>th.onclick=()=>{tsort=[th.dataset.k,tsort[0]===th.dataset.k?-tsort[1]:(th.dataset.k==='name'?1:-1)];draw()})};draw()};
+
+/* ---------- MECHANICS ---------- */
+V.mechanics=()=>`<section class="prose"><h1>Mechanics</h1>
+ <h2>Damage</h2><div class="formula">damage = base × build damage × (attacker CW ÷ target CW) × buffs ÷ target armor × hit zone × stance</div>
+ <ul class="clean"><li><b>Combat weight</b> scales every hit. A 5500 CW Rex biting a 2200 CW Achillobator does 2.5× its listed damage.</li>
+ <li><b>Hit zones:</b> head 1.2, body 1.0, tail 0.25. Albertaceratops, Eotriceratops and Styracosaurus take 1.0 to the head.</li>
+ <li><b>Stance:</b> sitting targets take 2×, sleeping 4×.</li><li><b>Armor-piercing</b> damage ignores armor.</li></ul>
+ <p class="note">Confirmed by the Path of Titans wiki (pathoftitans.wiki and the Fandom wiki agree): the weight ratio, head 1.2, tail 0.25, ceratopsian heads, sitting 2× and sleeping 4×. Not confirmed: the exact armor math. The wiki only says armor "directly reduces" damage as a multiplier; dividing by it is the community calculator's method. Also unproven: any weight-ratio cap or leg-hit multiplier.</p>
+ <h2>Bleed and venom</h2><p>Each hit adds its bleed (or venom) amount, scaled by the same weight ratio as damage (attacker CW ÷ target CW). Bleed ignores armor. The total drains health every second and heals off at the creature's bleed-heal rate. Trotting halves that healing and sprinting quarters it. Bleed blocks health regen until it's gone.</p>
+ <p class="note">Not confirmed: whether the amount is % of max HP per second or flat HP per second. The calculators let you switch; % of max HP is the default because flat HP makes bleed nearly harmless, which doesn't match play.</p>
+ <h2>Stacking build bonuses</h2><p>The Build lab adds percent bonuses to the same stat together, then applies them to the base. Conditional bonuses (night, wet, low HP, active call) only count when you tick them.</p><p class="note">Not confirmed by Alderon. Path of Titans runs on Unreal Engine, whose ability system adds same-type percent bonuses together by default (two +50% = +100%, not +125%), which is what this book does. Alderon hasn't published which setting its abilities use, so treat stacked totals as close, not exact. Bark and Tyrant Roar are the only buffs the wiki says stack with themselves (up to 10 and 4).</p>
+ <h2>Stamina</h2><ul class="clean"><li>Sprint time on a full bar = 100 ÷ sprint cost. Rex at 2.2 gives 45 s.</li><li>Empty the bar and you're exhausted: no sprint until stamina is back to 10%.</li></ul>
+ <h2>Groups</h2><p>Group cap is 12 slots. Apexes take 5.</p>
+ <h2>Fight model</h2><p>The fight simulation uses each equipped attack whenever it's off cooldown, at most one attack per second, picking the hardest-hitting one available. Ramping attacks use their first-hit damage. No regen, no misses, no movement.</p>
+</section>`;
+
+/* ---------- STATUS ---------- */
+const STAT_KEYS=[['Bleed','bleed','bleed_heal','Health drain from cuts. Base heal 0.032/s on most creatures.'],['Venom','venom','venom_heal','Health drain. Base heal 0.016/s.'],['Toxin','toxin','toxin_heal','Health drain. Base heal 0.010/s, slowest to clear.'],['Poison','poison','poison_heal','Mostly from bad food and Putrid Scales. Base heal 0.016/s.'],['Paralysis','paralysis','paralysis_heal','Miragaia spikes. Base heal 0.010/s.'],['Fracture','fracture','fracture_heal','Builds toward a bone break, which slows you hard. Base heal 1/s.']];
+V.status=()=>`<section class="stack" style="gap:8px"><h1>Status effects</h1><p class="muted" style="margin:0;max-width:72ch">Who applies each status, from the live ability data, and who heals it faster than base.</p></section>${STAT_KEYS.map(([nm,key,hk,desc])=>{const re=new RegExp(key,'i');const ap=[];D.forEach(c=>c.attacks.forEach(a=>{if(re.test(a.x)||re.test(a.n))ap.push(`<a href="#c-${slug(c.name)}">${esc(c.name)}</a> ${esc(a.n)}`)}));
+ const cnt={};D.forEach(c=>{const v=c.stats[hk];if(v!=null)cnt[v]=(cnt[v]||0)+1});const base=+(Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0]||[0])[0];const best=D.filter(c=>c.stats[hk]>base).sort((a,b)=>b.stats[hk]-a.stats[hk]).map(c=>`${esc(c.name)} ${f(c.stats[hk],3)}`);
+ return `<section class="panel stack"><h2>${nm}</h2><p style="margin:0">${desc}</p><div><div class="eyebrow">Applied by (${ap.length})</div><p class="small" style="margin:4px 0 0">${ap.join(' · ')||'—'}</p></div>${best.length?`<div><div class="eyebrow">Heals it faster than base</div><p class="small" style="margin:4px 0 0">${best.join(' · ')}</p></div>`:''}</section>`}).join('')}`;
+
+/* ---------- SURVIVAL ---------- */
+V.survival=()=>`<section class="prose"><h1>Survival</h1>
+ <h2>Food, water and oxygen</h2>
+ <div class="tw"><table><thead><tr><th>Creature</th><th class="n">Food min</th><th class="n">O₂ drain /s</th><th class="n">Corpse food</th></tr></thead><tbody>${[...D].sort((a,b)=>(b.stats.food_min||0)-(a.stats.food_min||0)).map(c=>`<tr><td><a href="#c-${slug(c.name)}">${esc(c.name)}</a></td><td class="n">${f(c.stats.food_min)}</td><td class="n">${f(c.stats.oxygen_drain,2)}</td><td class="n">${f(c.stats.corpse_food,0)}</td></tr>`).join('')}</tbody></table></div>
+ <p class="note">"Food min" reads the live food value as minutes from full to empty. That reading is mine, not an official label.</p>
+ <h2>Where fights happen</h2><ul class="clean"><li><b>Busy:</b> Grand Plains, Salt Flats, Cedrus.</li><li><b>Quiet:</b> Big Tree Overlook, Stillwater Bog.</li></ul><p class="note">From your Drive notes, not re-checked.</p>
+ <h2>Solo habits</h2><ul class="clean"><li>Never run the bar to zero in hostile ground.</li><li>Rest out of sight: sitting takes 2× damage, sleeping 4×.</li><li>Check the Speed calculator before you commit to a chase.</li></ul>
+</section>`;
+
+/* ---------- CHANGES ---------- */
+V.changes=()=>{const ch=D.filter(c=>c.changes.length),hf=D.filter(c=>hotfix(c));return `<section class="stack" style="gap:8px"><h1>What changed</h1><p class="muted" style="margin:0">Newest first. Checked ${PATCH.checked} against the previous read from Nov 24.</p></section>
+ ${[['Nov 29','Nov 29 hotfix'],['Nov 24','Nov 24 changes'],['Older, now fixed','Older changes this book had missed']].map(([k,title])=>{const rows=D.filter(c=>c.upd).flatMap(c=>c.upd.rows.filter(()=>c.upd.date===k).map(r=>[...r,c.name]));return rows.length?`<section class="panel stack"><h2>${title}</h2>${updTable(rows,true)}</section>`:''}).join('')}
+ <section class="panel stack"><h2>Also worth knowing</h2><ul class="clean small"><li>Microraptor was hotfixed Nov 29 (climbing jump speed, climbing and latch stamina costs, sprint multiplier). No number shown in this book moved.</li><li>Anodontosaurus Adrenaline Rush: tooltip says up to 75%, the live value reads like 25%. Unconfirmed.</li><li>Several Build lab modifiers did not match the live numbers and were corrected.</li><li>Solo tiers were not re-ranked for this update.</li></ul></section>
+ <section class="panel stack"><h2>Older: numbers that differ from v4.8</h2><div class="tw"><table><tbody>${ch.map(c=>c.changes.map(x=>`<tr><td><a href="#c-${slug(c.name)}">${esc(c.name)}</a></td><td>${esc(x)}</td></tr>`).join('')).join('')}</tbody></table></div></section>
+ <section class="panel stack"><h2>Latest live hotfix per creature</h2><div class="tw"><table><thead><tr><th>Creature</th><th>Date</th><th>What moved</th></tr></thead><tbody>${hf.sort((a,b)=>hotfix(b)>hotfix(a)?1:-1).map(c=>{const h=hotfix(c);return `<tr><td><a href="#c-${slug(c.name)}">${esc(c.name)}</a></td><td class="mono small" style="white-space:nowrap">${date(h)}</td><td class="small">${esc((h.match(/\((.*)\)/)||[,'balance values'])[1])}</td></tr>`}).join('')}</tbody></table></div></section>`};
+
+/* ---------- SOURCES ---------- */
+V.sources=()=>{const imgs=D.filter(c=>c.imgsrc);const none=D.filter(c=>!c.img);return `<section class="prose"><h1>Sources</h1>
+ <h2>Numbers</h2><ul class="clean"><li><b>Live game data:</b> potservers.net per-creature game-data reads for all 39 creatures, checked ${PATCH.checked}.</li><li><b>Tooltips and ability numbers:</b> the same potservers.net reads (public API). <b>Slot layout:</b> your v4.8 stat book.</li><li><b>Update comparison:</b> the Nov 24 snapshot kept by potdinos.com (github.com/danieldlrios/potdinos).</li><li><b>Builds, tiers, modifiers and calculators:</b> mine, from the numbers above.</li></ul>
+ <h2>Mechanics</h2><ul class="clean"><li><b>Damage, zones, stance, status weight scaling, bleed ignores armor:</b> Path of Titans wiki, pathoftitans.wiki game-mechanics pages (stats, status effects, combat) and the Fandom wiki Dinosaur Stats page, read Nov 27, 2026.</li><li><b>Engine stacking rule:</b> Unreal Engine gameplay ability system modifier formula, documented for UE 5.7 (gas-reference.pages.dev), read Nov 27, 2026.</li></ul>
+ <h2>Pictures</h2>${imgs.length?`<p>Current-model pictures from the Path of Titans community wiki (path-of-titans.fandom.com) and Alderon Games' official Path of Titans blog (pathoftitans.com). Remodelled creatures use an image dated after their latest TLC. Path of Titans art belongs to Alderon Games.</p><div class="tw"><table><thead><tr><th>Creature</th><th>Source</th></tr></thead><tbody>${imgs.map(c=>`<tr><td>${esc(c.name)}</td><td class="tiny mono" style="overflow-wrap:anywhere;white-space:normal">${esc(c.imgsrc)}${c.imgnote?` <span class="muted">(${esc(c.imgnote)})</span>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No creature pictures are loaded yet.</p>'}
+ ${none.length?`<p class="note">No current in-game picture: ${none.map(c=>esc(c.name)).join(', ')}.</p>`:''}
+ <h2>Not confirmed</h2><ul class="clean"><li>The exact armor math (the book divides by armor); any weight-ratio cap; any leg-hit multiplier.</li><li>Bleed/venom unit (% of max HP or flat HP per second) and linear heal-off.</li><li>Build bonuses stacking additively (Unreal's default, not confirmed by Alderon); health regen as HP per second; stamina recovery as points per second.</li>
+<li>Kit entries marked "no live number" or "v4.8" use v4.8 values.</li></ul>
+</section>`};
+
+
+/* ---------- LOOK ---------- */
+const SKINS=[['blood','Bloodline','Oswald + Inter',['#0b0a0a','#171313','#e0412f','#e6b34c'],'Oswald','Inter'],
+ ['jungle','Jungle','Barlow Condensed',['#0c130f','#142019','#a3d65f','#dcc47c'],'Barlow Condensed','Barlow'],
+ ['clean','Clean','Inter, light',['#f5f6f7','#ffffff','#1f6feb','#14181c'],'Inter','Inter'],
+ ['field','Original','the old look',['#0e1316','#172026','#e9a93a','#5fb6c9'],'Chakra Petch','IBM Plex Sans']];
+V.look=()=>`<section class="stack" style="gap:8px"><h1>Theme</h1><p class="muted" style="margin:0">Tap one. It changes the whole book and sticks on this browser.</p></section>
+ <div class="skins">${SKINS.map(([k,n,d,sw,fd,fb])=>`<button class="skin ${document.documentElement.dataset.skin===k?'on':''}" data-skin="${k}"><div class="pv" style="background:${sw[0]};color:${k==='clean'?'#14181c':'#eee'}"><b style="font-family:'${fd}';color:${sw[2]}">Tyrannotitan</b><i style="font-family:'${fb}'">5,500 CW · 32 km/h sprint</i><div class="sw">${sw.map(c=>`<span style="background:${c}"></span>`).join('')}</div></div><span class="nm"><span>${n}</span><span class="muted">${d}</span></span></button>`).join('')}</div>`;
+A.look=function(){$$('.skin').forEach(b=>b.onclick=()=>{document.documentElement.dataset.skin=b.dataset.skin;store.set('skin',b.dataset.skin);$$('.skin').forEach(x=>x.classList.toggle('on',x===b))})};
+/* ---------- SEARCH ---------- */
+(function(){const q=$('#q'),r=$('#qres');let sel=0,list=[];
+ const show=()=>{const v=q.value.trim().toLowerCase();if(!v||!D.length){r.hidden=true;return}list=D.filter(c=>c.name.toLowerCase().includes(v)).slice(0,8);sel=0;
+  r.innerHTML=list.map((c,i)=>`<a href="#c-${slug(c.name)}" class="${i===sel?'sel':''}"><span style="width:44px;height:28px;flex:0 0 auto;display:block">${pic(c).replace('class="pic ','style="width:44px;height:28px" class="pic ')}</span><span style="flex:1">${esc(c.name)}</span><span class="tier t${c.build.tier}" style="height:20px;min-width:20px;font-size:.72rem">${c.build.tier}</span></a>`).join('')||'<a>No match</a>';r.hidden=false};
+ q.addEventListener('input',show);q.addEventListener('keydown',e=>{if(e.key==='Enter'&&list[sel]){location.hash='c-'+slug(list[sel].name);q.value='';r.hidden=true;q.blur()}if(e.key==='Escape'){q.value='';r.hidden=true}});
+ r.addEventListener('click',()=>{q.value='';r.hidden=true});document.addEventListener('click',e=>{if(!e.target.closest('.search'))r.hidden=true})})();
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
