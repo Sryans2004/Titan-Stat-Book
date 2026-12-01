@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Titan Stat Book (Claude Edition)</title>
 <meta name="description" content="Path of Titans official-server stat book, solo builds and calculators. Claude Edition.">
-<link rel="manifest" href="titan-claude.webmanifest">
+<link rel="manifest" href="pot-stat-book.webmanifest">
 <meta name="theme-color" content="#111111">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -721,6 +721,6 @@ A.look=function(){$$('.skin').forEach(b=>b.onclick=()=>{document.documentElement
  q.addEventListener('input',show);q.addEventListener('keydown',e=>{if(e.key==='Enter'&&list[sel]){location.hash='c-'+slug(list[sel].name);q.value='';r.hidden=true;q.blur()}if(e.key==='Escape'){q.value='';r.hidden=true}});
  r.addEventListener('click',()=>{q.value='';r.hidden=true});document.addEventListener('click',e=>{if(!e.target.closest('.search'))r.hidden=true})})();
 </script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}))</script>
 </body>
 </html>
