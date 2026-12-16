@@ -47,6 +47,24 @@
  --display:"Inter",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--cut:0px;color-scheme:light}
 :root[data-skin="clean"] h1,:root[data-skin="clean"] h2{letter-spacing:-.01em}
 :root[data-skin="blood"] .tier,:root[data-skin="clean"] .tier{color:#fff}
+:root[data-skin="night"]{--bg:#080c14;--bg2:#0c1220;--surface:#101829;--surface2:#172137;--raise:#1f2c47;--line:#223050;--line2:#36497a;--fg:#e6edfb;--muted:#94a3c4;--dim:#647296;
+ --accent:#7fb2ff;--accent2:#b9d5ff;--accent-ink:#06101f;--bleed:#ff6b6b;--venom:#b79cf5;--good:#6fd6a0;--cool:#f2c14e;--tS:#f2c14e;--tA:#7fb2ff;--tB:#8e9cba;--tC:#66728e;--tD:#475069;
+ --display:"Chakra Petch","Segoe UI",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--cut:10px;color-scheme:dark}
+:root[data-skin="deep"]{--bg:#061012;--bg2:#0a181b;--surface:#0e2024;--surface2:#142b30;--raise:#1b383e;--line:#1d3c43;--line2:#2f5d67;--fg:#e3f3f2;--muted:#8fb1b3;--dim:#5f8386;
+ --accent:#3fd0c9;--accent2:#8cebe5;--accent-ink:#04201f;--bleed:#ff7a66;--venom:#b494ea;--good:#7ddc9a;--cool:#f0b45a;--tS:#3fd0c9;--tA:#f0b45a;--tB:#86a6a8;--tC:#5f7c7f;--tD:#44595b;
+ --display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"Barlow",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--cut:10px;color-scheme:dark}
+:root[data-skin="venom"]{--bg:#0d0a12;--bg2:#130f1a;--surface:#181322;--surface2:#221b30;--raise:#2c233e;--line:#30264a;--line2:#4a3b6e;--fg:#efeaf7;--muted:#a79dbb;--dim:#746a8a;
+ --accent:#b07cff;--accent2:#d4b8ff;--accent-ink:#14091f;--bleed:#ff6b57;--venom:#b07cff;--good:#7fe0a0;--cool:#62d6b4;--tS:#b07cff;--tA:#62d6b4;--tB:#9a8fb0;--tC:#6f6585;--tD:#4c4560;
+ --display:"Oswald","Arial Narrow",sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--cut:6px;color-scheme:dark}
+:root[data-skin="bone"]{--bg:#11100d;--bg2:#181611;--surface:#1d1a14;--surface2:#27231b;--raise:#322d22;--line:#383226;--line2:#57503d;--fg:#f1ecdf;--muted:#ada592;--dim:#7d7665;
+ --accent:#e2d2a6;--accent2:#f5ecd0;--accent-ink:#1c170c;--bleed:#e5604e;--venom:#a98be0;--good:#9cc77e;--cool:#d98b4a;--tS:#e2d2a6;--tA:#d98b4a;--tB:#a39a86;--tC:#746d5e;--tD:#504b40;
+ --display:"Oswald","Arial Narrow",sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--cut:4px;color-scheme:dark}
+:root[data-skin="ash"]{--bg:#100e0d;--bg2:#171413;--surface:#1c1917;--surface2:#26211e;--raise:#312a26;--line:#362f2a;--line2:#564a42;--fg:#f2ece8;--muted:#ada29b;--dim:#7c716a;
+ --accent:#ff7a3d;--accent2:#ffb08a;--accent-ink:#1f0c02;--bleed:#ff5a4d;--venom:#b494ea;--good:#8fd18a;--cool:#e9c46a;--tS:#ff7a3d;--tA:#e9c46a;--tB:#a39890;--tC:#746a63;--tD:#514943;
+ --display:"Chakra Petch","Segoe UI",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--cut:8px;color-scheme:dark}
+:root[data-skin="black"]{--bg:#000000;--bg2:#060606;--surface:#0c0c0c;--surface2:#141414;--raise:#1d1d1d;--line:#222222;--line2:#3a3a3a;--fg:#f2f2f2;--muted:#a3a3a3;--dim:#737373;
+ --accent:#8fd3ff;--accent2:#c7e9ff;--accent-ink:#00121f;--bleed:#ff5a4d;--venom:#b494ea;--good:#6fdc8c;--cool:#ffb454;--tS:#ffb454;--tA:#8fd3ff;--tB:#a3a3a3;--tC:#737373;--tD:#4d4d4d;
+ --display:"Oswald","Arial Narrow",sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--cut:0px;color-scheme:dark}
 .skinbtn{flex:0 0 auto;padding:7px 10px;font-size:.72rem}
 .skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
 .skin{border:2px solid var(--line);border-radius:10px;padding:0;overflow:hidden;cursor:pointer;text-align:left;background:none;display:flex;flex-direction:column;align-items:stretch;text-transform:none;letter-spacing:0;white-space:normal}
@@ -226,7 +244,54 @@ ul.clean{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
 .swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .note{font-size:.8rem;color:var(--muted);border-left:2px solid var(--accent);padding-left:10px}
 @media (prefers-reduced-motion:no-preference){.tile,.opt,.btn,button{transition:border-color .15s,background .15s}}
-.modtog b{color:var(--muted)}.modtog.on{border-color:#f59e0b;background:color-mix(in srgb,#f59e0b 22%,var(--surface2))}.modtog.on b{color:#fbbf24}.modtag{background:#f59e0b!important;color:#1a1004!important}.tier.modtier{background:#f59e0b;color:#1a1004;font-size:.7rem;min-width:40px}.credit{font-size:.75rem;color:var(--muted);padding:18px 16px 28px}.credit a{color:var(--accent)}.modwarn{border-left:3px solid #f59e0b}@media(max-width:520px){.modtog{padding:7px 8px}}.aic{width:28px;height:28px;border-radius:7px;vertical-align:middle;margin-right:6px;background:var(--surface2);object-fit:contain;display:inline-block;flex:0 0 auto}.aic.ph{display:inline-grid;place-items:center;font:700 8px var(--display);color:var(--muted);border:1px dashed var(--line);letter-spacing:.04em}.opt .top{display:flex;align-items:center;gap:4px;flex-wrap:wrap}</style>
+.modtog b{color:var(--muted)}.modtog.on{border-color:#f59e0b;background:color-mix(in srgb,#f59e0b 22%,var(--surface2))}.modtog.on b{color:#fbbf24}.modtag{background:#f59e0b!important;color:#1a1004!important}.tier.modtier{background:#f59e0b;color:#1a1004;font-size:.7rem;min-width:40px}.credit{font-size:.75rem;color:var(--muted);padding:18px 16px 28px}.credit a{color:var(--accent)}.modwarn{border-left:3px solid #f59e0b}@media(max-width:520px){.modtog{padding:7px 8px}}.aic{width:28px;height:28px;border-radius:7px;vertical-align:middle;margin-right:6px;background:var(--surface2);object-fit:contain;display:inline-block;flex:0 0 auto}.aic.ph{display:inline-grid;place-items:center;font:700 8px var(--display);color:var(--muted);border:1px dashed var(--line);letter-spacing:.04em}.opt .top{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+/* ---- Dec 16: faces, icon plans, matchups ---- */
+.face{border-radius:50%;object-fit:cover;display:block;flex:0 0 auto;background:radial-gradient(circle at 50% 40%,var(--raise),var(--bg2));border:2px solid var(--line2)}
+.tile .face{position:absolute;right:6px;bottom:26px;width:42px;height:42px;box-shadow:0 2px 8px #000a}
+.hname{display:flex;align-items:center;gap:12px;min-width:0}
+.hname .face{width:68px;height:68px;border-color:var(--accent);box-shadow:0 2px 12px #000a}
+.hname h1{min-width:0}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+.plan{display:flex;flex-direction:column;gap:6px}
+.plan .pr{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:center;padding:8px 10px;background:var(--surface2);border-left:4px solid var(--accent)}
+.plan .pr.leave{border-left-color:var(--cool)}
+.plan .pr.skip{border-left-color:var(--bleed)}
+.plan .pl{font:700 .8rem var(--display);letter-spacing:.04em;color:var(--fg)}
+.plan .pc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
+.plan .arrow{color:var(--dim);font-weight:700}
+.plan .pt{font-size:.9rem;color:var(--muted)}
+.ab{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;background:var(--surface);border:1px solid var(--line2);border-radius:999px;font:600 .82rem var(--body);color:var(--fg);white-space:nowrap}
+.ab .aic{margin:0;border-radius:50%}
+.ab.off{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--bleed)}
+.whyline{margin:0;font-size:.95rem;max-width:70ch}
+.fullplan{font-size:.92rem;color:var(--fg)}
+.fullplan>summary{font:600 .8rem var(--display);letter-spacing:.04em;padding:6px 0}
+.fullplan .steps{margin-top:8px}
+.v1{--v:var(--good)}.v2{--v:color-mix(in srgb,var(--good) 50%,var(--cool))}.v3{--v:var(--muted)}.v4{--v:#e08a3c}.v5{--v:var(--bleed)}.v6{--v:var(--dim)}
+.mband{display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--v)}
+.mband h2{margin:0;color:var(--v);flex-wrap:wrap}
+.mband h2 small{font:500 .8rem var(--body);color:var(--muted);text-transform:none;letter-spacing:0}
+.faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:12px 6px}
+.mf{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;border-radius:8px;padding:2px;cursor:pointer;color:var(--fg);text-transform:none;letter-spacing:0;font:500 .72rem var(--body);white-space:normal;text-align:center;position:relative;text-decoration:none;min-width:0}
+.mf .face{width:60px;height:60px;border:3px solid var(--v)}
+.mf.sel .face{outline:3px solid var(--fg);outline-offset:2px}
+.mf .mfn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mf .mfs{position:absolute;top:-2px;left:calc(50% + 14px);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:700;line-height:1;background:var(--bg);border:2px solid var(--line2);color:var(--muted)}
+.mf .mfs.up{color:var(--good);border-color:var(--good)}.mf .mfs.dn{color:var(--bleed);border-color:var(--bleed)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;border:3px solid var(--v);vertical-align:-3px;margin-right:5px}
+.legend b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:2px solid currentColor;font-size:.66rem;margin-right:5px;vertical-align:-3px}
+.mdet{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:var(--surface2);border-left:4px solid var(--v,var(--line2));min-height:64px}
+.mdet .face{width:52px;height:52px;border-color:var(--v,var(--line2))}
+.mdet .big{font:700 1.05rem var(--display);color:var(--v,var(--fg));text-transform:uppercase;letter-spacing:.04em}
+.mdet .nums{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:.86rem}
+.mdet .nums b{font-family:var(--mono)}
+.mstrip{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.mstrip{grid-template-columns:1fr}}
+.skin .pv .pvrow{display:flex;gap:10px;align-items:center}
+.skin .pv .pvbar{height:8px;border-radius:4px;overflow:hidden}.skin .pv .pvbar span{display:block;height:100%}
+.skin .pv .pvt{display:inline-grid;place-items:center;min-width:24px;height:24px;font-weight:700;font-size:.85rem;padding:0 5px;margin-left:auto}
+</style>
 <script>try{document.documentElement.dataset.skin=JSON.parse(localStorage.getItem('tsb_skin'))||'blood'}catch(e){document.documentElement.dataset.skin='blood'}</script>
 
 </head>
@@ -237,7 +302,7 @@ ul.clean{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
     <button class="btn skinbtn modtog" id="modtog" type="button" aria-pressed="false" title="Show modded creatures (community servers)">Mods <b>Off</b></button><a class="btn skinbtn" href="#look" aria-label="Change theme">Theme</a><div class="search"><input id="q" type="search" placeholder="Find a creature" aria-label="Find a creature" autocomplete="off"><div class="res" id="qres" hidden></div></div>
   </div>
   <nav class="tabs wrap" id="nav">
-    <a href="#" data-r="home">Roster</a><a href="#build" data-r="build">Build lab</a><a href="#compare" data-r="compare">Compare</a>
+    <a href="#" data-r="home">Roster</a><a href="#match" data-r="match">Matchups</a><a href="#build" data-r="build">Build lab</a><a href="#compare" data-r="compare">Compare</a>
     <a href="#calc" data-r="calc">Damage</a><a href="#ability" data-r="ability">Abilities</a><a href="#health" data-r="health">Health</a><a href="#speed" data-r="speed">Speed</a>
     <a href="#ttk" data-r="ttk">Time to kill</a><a href="#tables" data-r="tables">Tables</a><a href="#mechanics" data-r="mechanics">Mechanics</a>
     <a href="#status" data-r="status">Status</a><a href="#survival" data-r="survival">Survival</a><a href="#changes" data-r="changes">Changes</a><a href="#sources" data-r="sources">Sources</a>
@@ -247,7 +312,7 @@ ul.clean{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
 <footer class="wrap credit"><a href="https://potservers.net" target="_blank" rel="noopener">Data from Potservers</a> · modded creatures (Mods switch) use mod defaults from Potservers, fetched Dec 10, 2026; community servers can override them.</footer>
 
 <script>
-const PATCH={build:'0.0.0.53835 (Hotfix 22)',name:'Microraptor update',date:'Nov 12, 2026',hotfix:'Live hotfixes through Nov 29, 2026',checked:'Dec 15, 2026'};
+const PATCH={build:'0.0.0.53835 (Hotfix 22)',name:'Microraptor update',date:'Nov 12, 2026',hotfix:'Live hotfixes through Nov 29, 2026',checked:'Dec 16, 2026'};
 const TIER_NOTE='Solo, official servers, vanilla. Ranked by what each creature can kill and escape alone, weighted toward your style: aggressive, bleed, mobile, nothing that roots you.';
 const ARMORED_HEAD=['Albertaceratops','Eotriceratops','Styracosaurus'];
 let D=[],BY={},LBL={};
@@ -323,7 +388,7 @@ const hotfix=c=>{const h=c.meta.live_hotfix;return !h||h==='-'?null:h};
 const opt=(arr,sel)=>arr.map(n=>`<option ${n===sel?'selected':''}>${esc(n)}</option>`).join('');
 const cOpts=sel=>opt(D.map(c=>c.name).sort((a,b)=>a.localeCompare(b)),sel);
 const byName=n=>D.find(x=>x.name===n)||D[0];
-function pic(c,cls=''){if(c.imgsrc&&/_nobg/.test(c.imgsrc))cls+=' render';return `<div class="pic ${cls}"><span class="mono">${esc(c.name.slice(0,2).toUpperCase())}</span>${c.img?`<img src="${esc(c.img)}" alt="${esc(c.name)} in game" loading="lazy" onerror="this.remove()">`:''}</div>`}
+function pic(c,cls=''){return `<div class="pic ${cls}"><span class="mono">${esc(c.name.slice(0,2).toUpperCase())}</span>${c.img?`<img src="${esc(c.img)}" alt="${esc(c.name)} in game" loading="lazy"${c.imgpos?` style="object-position:${esc(c.imgpos)}"`:''} onerror="this.remove()">`:''}</div>`}
 const mmss=s=>{if(!isFinite(s))return 'n/a';const m=Math.floor(s/60),r=Math.round(s%60);return m?`${m}m ${String(r).padStart(2,'0')}s`:`${r}s`};
 
 /* ---------- ABILITY CARDS ---------- */
@@ -421,24 +486,26 @@ function route(){
 }
 
 /* ---------- HOME ---------- */
-function tile(c,badge=false){if(c.isMod)return modTile(c);return `<a class="tile" href="#c-${slug(c.name)}">${pic(c)}${badge?`<span class="tier tb t${c.build.tier}">${c.build.tier}</span>`:''}${favs.has(c.name)?'<span class="fav">★</span>':''}<div class="cap"><b>${esc(c.name)}</b><small>${f(c.stats.hp,0)} HP</small></div></a>`}
+function tile(c,badge=false){if(c.isMod)return modTile(c);return `<a class="tile" href="#c-${slug(c.name)}">${pic(c)}${face(c)}${badge?`<span class="tier tb t${c.build.tier}">${c.build.tier}</span>`:''}${favs.has(c.name)?'<span class="fav">★</span>':''}<div class="cap"><b>${esc(c.name)}</b><small>${f(c.stats.hp,0)} HP</small></div></a>`}
 function home(){
   const groups={S:[],A:[],B:[],C:[],D:[]};D.forEach(c=>groups[c.build.tier].push(c));const fav=D.filter(c=>favs.has(c.name));
   return `
   <section class="stack" style="gap:8px">
     <div class="eyebrow">Official servers · vanilla · adult stats</div>
     <h1>Titan Stat Book</h1><div class="eyebrow" style="color:#d97757">Claude Edition</div>
-    <p class="muted" style="max-width:68ch;margin:0">All 39 creatures on the current official build, each with a solo build. Tap a creature for its stat chart, or open the Build lab to make your own.${MODON&&M.length?' <b>Mods on:</b> '+M.length+' modded creatures added to the full roster (mod defaults, Potservers).':''}</p>
+    <p class="muted" style="max-width:68ch;margin:0">Solo kits for all 39 creatures on official servers. Tap a face.${MODON&&M.length?' <b>Mods on:</b> '+M.length+' modded creatures added to the full roster (mod defaults, Potservers).':''}</p>
+  </section>
+  
+  <div class="quick"><a class="btn pri" href="#match">Who can I fight?</a><a class="btn" href="#build">Build lab</a><a class="btn" href="#look">Themes</a></div>
+  ${fav.length?`<section class="stack"><h2>Favorites</h2><div class="tiles">${fav.map(c=>tile(c,true)).join('')}</div></section>`:''}
+  <section class="stack"><h2>Solo tier list</h2><p class="muted small" style="margin:0;max-width:75ch">${TIER_NOTE}</p>
+    <div class="tiers">${Object.entries(groups).map(([t,cs])=>`<div class="trow"><span class="tier t${t}">${t}</span><div class="tiles">${cs.sort((a,b)=>b.stats.cw-a.stats.cw).map(c=>tile(c)).join('')}</div></div>`).join('')}</div>
   </section>
   <section class="panel banner">
     <div><div class="k">Game build</div><div class="v">${PATCH.build}</div></div>
     <div><div class="k">Update</div><div class="v">${PATCH.name}, ${PATCH.date}</div></div>
     <div><div class="k">Balance hotfixes</div><div class="v">${PATCH.hotfix}</div></div>
     <div><div class="k">Data checked</div><div class="v">${PATCH.checked}</div></div>
-  </section>
-  ${fav.length?`<section class="stack"><h2>Favorites</h2><div class="tiles">${fav.map(c=>tile(c,true)).join('')}</div></section>`:''}
-  <section class="stack"><h2>Solo tier list</h2><p class="muted small" style="margin:0;max-width:75ch">${TIER_NOTE}</p>
-    <div class="tiers">${Object.entries(groups).map(([t,cs])=>`<div class="trow"><span class="tier t${t}">${t}</span><div class="tiles">${cs.sort((a,b)=>b.stats.cw-a.stats.cw).map(c=>tile(c)).join('')}</div></div>`).join('')}</div>
   </section>
   <section class="stack"><h2>Full roster</h2>
     <div class="controls">
@@ -454,7 +521,7 @@ A.home=function(){
   const mz=v=>v==null||isNaN(v)?Infinity:-v;const sorts={tier:c=>c.isMod?9e9:TORD[c.build.tier]*1e4-c.stats.cw,hp:c=>c.isMod?mz(c.stats.hp):-c.stats.hp,cw:c=>c.isMod?mz(c.stats.cw):-c.stats.cw,ehp:c=>c.isMod?mz(c.stats.hp==null||c.stats.armor==null?null:c.stats.hp*c.stats.armor):-c.stats.hp*c.stats.armor,spd:c=>c.isMod?mz(c.stats.sprint_kmh):-c.stats.sprint_kmh,ss:c=>c.isMod?(c.stats.sprint_cost==null?Infinity:-(100/c.stats.sprint_cost)):-(100/c.stats.sprint_cost),dps:c=>c.isMod?Infinity:-rawDPS(B0(c,false)),name:c=>c.name};
   const fsel=$('#fs');fsel.value=store.get('rsort','tier');
   const draw=()=>{const q=$('#flt').value.toLowerCase(),fd=$('#fd').value,fg=$('#fg').value,fe=$('#fe').value,k=fsel.value;store.set('rsort',k);
-    const rows=roster().filter(c=>(!q||c.name.toLowerCase().includes(q)||c.role.toLowerCase().includes(q))&&(!fd||c.diet===fd)&&(!fg||c.meta.group_slots==fg)&&(!fe||(fe==='aq'?c.meta.aquatic==='true':fe==='fly'?c.meta.flying==='true':c.meta.aquatic!=='true'&&c.meta.flying!=='true')));
+    const rows=roster().filter(c=>(!q||c.name.toLowerCase().includes(q)||c.role.toLowerCase().includes(q)||nickHit(c,q))&&(!fd||c.diet===fd)&&(!fg||c.meta.group_slots==fg)&&(!fe||(fe==='aq'?c.meta.aquatic==='true':fe==='fly'?c.meta.flying==='true':c.meta.aquatic!=='true'&&c.meta.flying!=='true')));
     rows.sort((a,b)=>{const x=sorts[k](a),y=sorts[k](b);return x>y?1:x<y?-1:0});
     $('#roster').innerHTML=rows.map(c=>tile(c,true)).join('')||'<p class="muted">No creature matches.</p>'};
   ['flt','fd','fg','fe','fs'].forEach(id=>$('#'+id).oninput=draw);draw()};
@@ -470,8 +537,8 @@ function creature(c){ICUR=c;
   return `
   <div class="cnav"><a href="#c-${slug(prev.name)}">‹ ${esc(prev.name)}</a><a href="#c-${slug(next.name)}">${esc(next.name)} ›</a></div>
   <section class="hero">${pic(c)}<div class="in"><div class="l">
-    <div class="eyebrow">${esc(c.diet)} · ${c.meta.aquatic==='true'?'Aquatic':c.meta.flying==='true'?'Flyer':'Land'} · ${c.meta.group_slots} group slot${c.meta.group_slots==1?'':'s'}</div>
-    <h1>${esc(c.name)} <button class="star ${favs.has(c.name)?'on':''}" data-fav="${esc(c.name)}" aria-label="Favorite">${favs.has(c.name)?'★':'☆'}</button></h1>
+    <div class="eyebrow">${esc(c.diet)} · ${c.env==='Terrestrial'?'Land':esc(c.env)} · ${c.meta.group_slots} group slot${c.meta.group_slots==1?'':'s'}</div>
+    <div class="hname">${face(c)}<h1>${esc(c.name)} <button class="star ${favs.has(c.name)?'on':''}" data-fav="${esc(c.name)}" aria-label="Favorite">${favs.has(c.name)?'★':'☆'}</button></h1></div>
     <div class="chips"><span class="chip">${esc(c.role)}</span><span class="chip">Stats changed ${date(c.meta.stats_changed_at)}</span>${hotfix(c)?`<span class="chip hot">Hotfix ${esc(date(hotfix(c)))}</span>`:''}${c.upd?'<span class="chip hot">Updated numbers</span>':''}${c.changes.length?'<span class="chip bleed">Changed since v4.8</span>':''}</div>
   </div><div class="tierbig"><span class="eyebrow">Solo tier</span><span class="tier t${b.tier}">${b.tier}</span></div></div></section>
 
@@ -480,9 +547,9 @@ function creature(c){ICUR=c;
   <div class="statgrid">
     ${st('Health',f(s.hp,0),'',s.hp/maxOf('hp',x=>x.stats.hp),true)}${st('Combat weight',f(s.cw,0),'',s.cw/maxOf('cw',x=>x.stats.cw),true)}${st('Armor',f(s.armor,2),'',s.armor/maxOf('ar',x=>x.stats.armor),true)}${st('Effective HP',f(s.hp*s.armor,0),'HP × armor',s.hp*s.armor/maxOf('ehp',x=>x.stats.hp*x.stats.armor))}
     ${st('Build DPS',f(rawDPS(B)),'raw',rawDPS(B)/maxOf('dps',x=>rawDPS(B0(x,false))))}${st('Health regen',f(s.heal_rate,2),'',s.heal_rate/maxOf('hr',x=>x.stats.heal_rate))}${st('Stamina recovery',f(s.stamina_recovery,3),'',s.stamina_recovery/maxOf('sr',x=>x.stats.stamina_recovery))}
-    ${st('Sprint',f(s.sprint_kmh),'km/h · '+f(mph(s.sprint_kmh))+' mph',s.sprint_kmh/maxOf('sp',x=>x.stats.sprint_kmh))}${st('Sprint time',f(ss,0),'s per bar',ss/maxOf('ss',x=>100/x.stats.sprint_cost))}${st('Sprint cost',f(s.sprint_cost,2),'/s')}
-    ${st('Trot',f(s.trot_kmh),'km/h · '+f(mph(s.trot_kmh))+' mph')}${st('Walk',f(s.walk_kmh),'km/h')}${st('Crouch',f(s.crouch_kmh),'km/h')}${st('Swim',f(s.swim_kmh),'km/h')}${st('Swim sprint',f(s.swim_sprint_kmh),'km/h')}${s.fly_kmh?st('Flight',f(s.fly_kmh),'km/h'):''}
-    ${st('Turn radius',f(s.turn_radius,2),'m')}${st('Oxygen drain',f(s.oxygen_drain,2),'/s')}${st('Food / water',f(s.food_min,1)+' / '+f(s.water_min,1),'min')}${st('Carry weight',f(s.carry_weight,0))}${st('Fall death',f(s.fall_death_kmh,0),'km/h')}
+    ${st('Sprint',f(mph(s.sprint_kmh)),'mph · '+f(s.sprint_kmh)+' km/h',s.sprint_kmh/maxOf('sp',x=>x.stats.sprint_kmh))}${st('Sprint time',f(ss,0),'s per bar',ss/maxOf('ss',x=>100/x.stats.sprint_cost))}${st('Sprint cost',f(s.sprint_cost,2),'/s')}
+    ${st('Trot',f(mph(s.trot_kmh)),'mph · '+f(s.trot_kmh)+' km/h')}${st('Walk',f(mph(s.walk_kmh)),'mph')}${st('Crouch',f(mph(s.crouch_kmh)),'mph')}${st('Swim',f(mph(s.swim_kmh)),'mph')}${st('Swim sprint',f(mph(s.swim_sprint_kmh)),'mph')}${s.fly_kmh?st('Flight',f(mph(s.fly_kmh)),'mph'):''}
+    ${st('Turn radius',f(s.turn_radius,2),'m')}${st('Oxygen drain',f(s.oxygen_drain,2),'/s')}${st('Food / water',f(s.food_min,1)+' / '+f(s.water_min,1),'min')}${st('Carry weight',f(s.carry_weight,0))}${st('Fall death',f(mph(s.fall_death_kmh),0),'mph')}
     ${st('Bleed heal',f(s.bleed_heal,3),'/s')}${st('Venom heal',f(s.venom_heal,3),'/s')}${st('Toxin heal',f(s.toxin_heal,3),'/s')}${st('Poison heal',f(s.poison_heal,3),'/s')}${st('Paralysis heal',f(s.paralysis_heal,3),'/s')}${st('Fracture heal',f(s.fracture_heal,2),'/s')}
   </div>
   ${s.walk_kmh==null?'<p class="note" style="margin:0">Dashes are fields the live read did not return for this creature.</p>':''}
@@ -490,12 +557,13 @@ function creature(c){ICUR=c;
 
   <section class="panel stack" style="gap:14px">
     <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2>Solo build</h2><a class="btn pri" href="#build-${slug(c.name)}">Open in Build lab</a></div>
-    <div class="steps"><div><b>Open</b>${esc(b.open)}</div><div><b>Rotation</b>${esc(b.rot)}</div><div class="skip"><b>Skip</b>${esc(b.skip)}</div>
-        <div><b>Why it works</b>${esc(b.why)}</div><div><b>Exit</b>${esc(b.exit)}</div><div><b>Alternate</b>${esc(b.alt)}</div></div>
+    ${planBlock(c)}<details class="how fullplan"><summary>Read the full plan</summary><div class="steps"><div><b>Open</b>${esc(b.open)}</div><div><b>Rotation</b>${esc(b.rot)}</div><div class="skip"><b>Skip</b>${esc(b.skip)}</div>
+        <div><b>Why it works</b>${esc(b.why)}</div><div><b>Exit</b>${esc(b.exit)}</div><div><b>Alternate</b>${esc(b.alt)}</div></div></details>
     <div class="eyebrow">Subspecies: <span style="color:var(--fg)">${esc(b.sub)}</span>${sub?' · '+esc(sub.e):''}</div>
     <div class="acards">${picks.map(p=>abilityCard(p.o,{slot:p.slot,eq:true})).join('')}</div>
     <p class="note" style="margin:0">${RAWNOTE}</p>
   </section>
+  ${matchStrip(c)}
 
   <section class="stack">
     <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:end"><h2>Attacks</h2>
@@ -542,7 +610,7 @@ A.build=function(){
       <div class="stack">
         <div class="statgrid">${row('Health',bs.hp,st.hp,0)}${row('Armor',bs.armor,st.armor,2)}${row('Effective HP',bs.hp*bs.armor,st.hp*st.armor,0)}${row('Attack damage',1,st.dmgMult,2,'×')}
           ${row('Cooldowns',1,st.cdMult,2,'×')}${row('Health regen',bs.heal,st.heal,2,'/s')}${row('Stamina recovery',bs.stam,st.stam,3,'/s')}${row('Sprint cost',bs.sprintcost,st.sprintcost,2,'/s')}
-          ${row('Sprint time',bs.sprintcost?100/bs.sprintcost:null,st.sprintcost?100/st.sprintcost:Infinity,0,'s')}${row('Sprint',bs.sprint,st.sprint,1,'km/h')}${row('Trot',bs.trot,st.trot,1,'km/h')}${st.swimsprint!=null?row('Swim sprint',bs.swimsprint,st.swimsprint,1,'km/h'):''}
+          ${row('Sprint time',bs.sprintcost?100/bs.sprintcost:null,st.sprintcost?100/st.sprintcost:Infinity,0,'s')}${row('Sprint',mph(bs.sprint),mph(st.sprint),1,'mph')}${row('Trot',mph(bs.trot),mph(st.trot),1,'mph')}${st.swimsprint!=null?row('Swim sprint',mph(bs.swimsprint),mph(st.swimsprint),1,'mph'):''}
           ${row('Status healing',1,st.statusMult,2,'×')}${row('Bleed you deal',1,st.bleedMult,2,'×')}${row('Damage taken',1,st.takenMult,2,'×')}${row('Raw DPS',null,rawDPS(B),1)}</div>
         <div class="panel stack"><h2>Modifiers</h2><div class="modlist">${B.mods.length?B.mods.map(m=>`<div class="mod">${m.c?`<label class="ck"><input type="checkbox" data-on="${esc(m.id)}" ${m.on?'checked':''}><span>${esc(LBL[m.k]||m.k)} <span class="muted">· ${esc(m.src)} · ${esc(m.c)}</span></span></label>`:`<span>${esc(LBL[m.k]||m.k)} <span class="muted">· ${esc(m.src)}</span></span>`}<span class="val ${m.on?'':'muted'}">${m.k==='hpflat'?'+'+f(m.v,0)+' HP':pct(m.v)}</span></div>`).join(''):'<p class="muted small" style="margin:0">No stat modifiers in this build.</p>'}</div>
           <p class="note" style="margin:0">Always-on modifiers are applied. Tick a conditional one to apply it (night, wet, low HP, call active and so on). Percent bonuses to the same stat are added together, then applied to the base <span class="unv">stacking unconfirmed</span>. Values are the live numbers where the live read lists them, otherwise the in-game tooltip.</p></div>
@@ -588,9 +656,9 @@ A.compare=function(){
     ['Bleed you deal bonus',B=>(B.st.bleedMult-1)*100,1,'%'],['Venom/toxin you deal bonus',B=>(B.st.venomMult-1)*100,1,'%'],
     ['Health regen',B=>B.st.heal,1],['Stamina',S('stamina'),1],['Stamina recovery',B=>B.st.stam,1],
     ['Bleed heal /s',B=>B.st.bleedHeal==null?null:B.st.bleedHeal*B.st.bvMult,1],['Venom heal /s',B=>B.st.venomHeal==null?null:B.st.venomHeal*B.st.bvMult,1],['Toxin heal /s',B=>B.st.toxinHeal==null?null:B.st.toxinHeal*B.st.statusMult,1],['Poison heal /s',S('poison_heal'),1],['Paralysis heal /s',S('paralysis_heal'),1],['Fracture heal /s',S('fracture_heal'),1],
-    ['Sprint km/h',B=>B.st.sprint,1],['Sprint seconds',B=>B.st.sprintcost?100/B.st.sprintcost:null,1],['Trot km/h',B=>B.st.trot,1],['Walk km/h',B=>B.st.walk,1],['Crouch km/h',S('crouch_kmh'),1],
-    ['Swim km/h',B=>B.st.swim,1],['Swim sprint km/h',B=>B.st.swimsprint,1],['Flight km/h',B=>B.st.fly,1],['Turn radius m',S('turn_radius'),-1],
-    ['Oxygen',S('oxygen'),1],['Oxygen drain',S('oxygen_drain'),-1],['Food (min to starve)',S('food_min'),1],['Water (min to dehydrate)',S('water_min'),1],['Carry weight',S('carry_weight'),1],['Corpse food',S('corpse_food'),1],['Fall death km/h',S('fall_death_kmh'),1]];
+    ['Sprint mph',B=>mph(B.st.sprint),1],['Sprint seconds',B=>B.st.sprintcost?100/B.st.sprintcost:null,1],['Trot mph',B=>mph(B.st.trot),1],['Walk mph',B=>mph(B.st.walk),1],['Crouch mph',B=>mph(S('crouch_kmh')(B)),1],
+    ['Swim mph',B=>mph(B.st.swim),1],['Swim sprint mph',B=>mph(B.st.swimsprint),1],['Flight mph',B=>mph(B.st.fly),1],['Turn radius m',S('turn_radius'),-1],
+    ['Oxygen',S('oxygen'),1],['Oxygen drain',S('oxygen_drain'),-1],['Food (min to starve)',S('food_min'),1],['Water (min to dehydrate)',S('water_min'),1],['Carry weight',S('carry_weight'),1],['Corpse food',S('corpse_food'),1],['Fall death mph',B=>mph(S('fall_death_kmh')(B)),1]];
   let mode=store.get('cmode','b');
   const cell=(v,best,n,u)=>`<td class="${typeof v==='number'?'n':''}" style="${best!=null&&v===best&&n>1?'color:var(--accent);font-weight:600':''}">${typeof v==='number'?f(v,Math.abs(v)<10?2:1)+(u||''):esc(v??'n/a')}</td>`;
   const draw=()=>{const names=[0,1,2,3].map(i=>$('#cp'+i).value);store.set('cmp4',names);const Bs=names.map((n,i)=>n?{B:B0(byName(n),true),i}:null).filter(Boolean);
@@ -687,14 +755,14 @@ V.speed=()=>`<section class="stack" style="gap:8px"><h1>Speed calculator</h1><p 
 A.speed=function(){const draw=()=>{store.set('sp',$('#sp').value);store.set('sr',$('#sr').value);const Y=B0(byName($('#sp').value)),O=B0(byName($('#sr').value));const w=$('#sm').value==='water',gap0=+$('#sg').value||0,flee=$('#srole').value==='flee';
   const ss=Y.st.sprintcost?100/Y.st.sprintcost:Infinity;const dist=ss*(Y.st.sprint/3.6);
   const cell=(k,v,sub)=>`<div class="stat"><span class="k">${k}</span><span class="v">${v}<small>${sub||''}</small></span></div>`;
-  $('#ssheet').innerHTML=cell('Sprint',f(Y.st.sprint),'km/h · '+f(mph(Y.st.sprint))+' mph')+cell('Trot',f(Y.st.trot),'km/h · '+f(mph(Y.st.trot))+' mph')+cell('Walk',f(Y.st.walk),'km/h')+cell('Swim',f(Y.st.swim),'km/h')+cell('Swim sprint',f(Y.st.swimsprint),'km/h')+(Y.st.fly?cell('Flight',f(Y.st.fly),'km/h'):'')
+  $('#ssheet').innerHTML=cell('Sprint',f(mph(Y.st.sprint)),'mph · '+f(Y.st.sprint)+' km/h')+cell('Trot',f(mph(Y.st.trot)),'mph · '+f(Y.st.trot)+' km/h')+cell('Walk',f(mph(Y.st.walk)),'mph')+cell('Swim',f(mph(Y.st.swim)),'mph')+cell('Swim sprint',f(mph(Y.st.swimsprint)),'mph')+(Y.st.fly?cell('Flight',f(mph(Y.st.fly)),'mph'):'')
     +cell('Sprint per bar',isFinite(ss)?f(ss,0)+' s':'no cost','')+cell('Distance per bar',isFinite(dist)?f(dist,0)+' m':'n/a','')+cell('Stamina refill',Y.st.stam?mmss(100/Y.st.stam):'n/a',' empty to full')+cell('Back to sprinting',Y.st.stam?f(10/Y.st.stam,0)+' s':'none',' exhausted to 10%')+cell('Turn radius',f(Y.c.stats.turn_radius,2),'m');
   const P=flee?O:Y,R=flee?Y:O;const sp=B=>w?[B.st.swimsprint,B.st.swim,B.c.stats.sprint_swim_cost]:[B.st.sprint,B.st.trot,B.st.sprintcost];const [ps,pt,pc]=sp(P),[rs,rt,rc]=sp(R);
   if(ps==null||rs==null){$('#sres').innerHTML='<div class="stat"><span class="v">Missing speed data for this pair</span></div>';$('#sch').innerHTML='';return}
   let gap=gap0,t=0,stP=100,stR=100,caught=null,pts=[[0,gap]];const dt=.1;
   while(t<180){const vp=(stP>0?ps:(pt||ps*.5))/3.6,vr=(stR>0?rs:(rt||rs*.5))/3.6;if(stP>0)stP-=(pc||0)*dt;if(stR>0)stR-=(rc||0)*dt;gap+=(vr-vp)*dt;t+=dt;if(Math.round(t*10)%10===0)pts.push([t,gap]);if(gap<=0){caught=t;pts.push([t,0]);break}}
   const res=caught!=null?(flee?`They catch you at ${f(caught,1)} s`:`You catch them at ${f(caught,1)} s`):(flee?'You get away':'They get away');
-  $('#sres').innerHTML=[['Result',res],['Chaser sprint',`${f(ps)} km/h`],['Runner sprint',`${f(rs)} km/h`],['Chaser sprint time',pc?f(100/pc,0)+' s':'no cost'],['Runner sprint time',rc?f(100/rc,0)+' s':'no cost'],['Gap at end',f(Math.max(gap,0),0)+' m']].map(([k,x],i)=>`<div class="stat ${i?'':'big'}"><span class="k">${k}</span><span class="v" style="${i?'':'font-size:1.05rem'}">${x}</span></div>`).join('');
+  $('#sres').innerHTML=[['Result',res],['Chaser sprint',`${f(mph(ps))} mph`],['Runner sprint',`${f(mph(rs))} mph`],['Chaser sprint time',pc?f(100/pc,0)+' s':'no cost'],['Runner sprint time',rc?f(100/rc,0)+' s':'no cost'],['Gap at end',f(Math.max(gap,0),0)+' m']].map(([k,x],i)=>`<div class="stat ${i?'':'big'}"><span class="k">${k}</span><span class="v" style="${i?'':'font-size:1.05rem'}">${x}</span></div>`).join('');
   const T=Math.max(10,pts[pts.length-1][0]),G=Math.max(gap0,...pts.map(x=>x[1]),10);const X=x=>44+x/T*576,Yy=y=>170-Math.max(0,y)/G*150;
   $('#sch').innerHTML=`<g stroke="var(--line)">${[0,.5,1].map(k=>`<line x1="44" x2="620" y1="${Yy(k*G)}" y2="${Yy(k*G)}"/>`).join('')}</g><g fill="var(--muted)" font-size="12" font-family="IBM Plex Mono,monospace">${[0,.5,1].map(k=>`<text x="38" y="${Yy(k*G)+4}" text-anchor="end">${f(k*G,0)}m</text>`).join('')}${[0,.25,.5,.75,1].map(k=>`<text x="${X(k*T)}" y="192" text-anchor="middle">${f(k*T,0)}s</text>`).join('')}</g><polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${pts.map(([x,y])=>X(x)+','+Yy(y)).join(' ')}"/>${caught!=null?`<circle cx="${X(caught)}" cy="${Yy(0)}" r="5" fill="var(--bleed)"/>`:''}`};
  ['sp','sr','srole','sg','sm'].forEach(id=>$('#'+id).oninput=draw);draw()};
@@ -711,7 +779,7 @@ A.ttk=function(){const draw=()=>{const inc=$('#tki').value==='1',sv=$('#tkb').va
 /* ---------- TABLES ---------- */
 const TCOLS=[['Creature','name',c=>c.name],['Slots','gs',c=>+c.meta.group_slots,0],['HP','hp',c=>c.stats.hp,0],['CW','cw',c=>c.stats.cw,0],['Armor','armor',c=>c.stats.armor,2],['Eff. HP','ehp',c=>c.stats.hp*c.stats.armor,0],
  ['Regen','hr',c=>c.stats.heal_rate,2],['Stam rec','sr',c=>c.stats.stamina_recovery,3],['Sprint cost','sc',c=>c.stats.sprint_cost,2],['Sprint s','ss',c=>c.isMod&&c.stats.sprint_cost==null?null:100/c.stats.sprint_cost,0],
- ['Sprint km/h','sk',c=>c.stats.sprint_kmh,1],['Sprint mph','sm',c=>mph(c.stats.sprint_kmh),1],['Trot km/h','tk',c=>c.stats.trot_kmh,1],['Swim sprint','sw',c=>c.stats.swim_sprint_kmh,1],['Fly km/h','fl',c=>c.stats.fly_kmh,1],
+ ['Sprint mph','sk',c=>mph(c.stats.sprint_kmh),1],['Sprint km/h','sm',c=>c.stats.sprint_kmh,1],['Trot mph','tk',c=>mph(c.stats.trot_kmh),1],['Swim sprint mph','sw',c=>mph(c.stats.swim_sprint_kmh),1],['Fly mph','fl',c=>mph(c.stats.fly_kmh),1],
  ['Turn m','tr',c=>c.stats.turn_radius,2],['O₂ drain','ox',c=>c.stats.oxygen_drain,2],['Food min','fd',c=>c.stats.food_min,1],['Bleed heal','bh',c=>c.stats.bleed_heal,3],['Raw DPS','dps',c=>c.isMod?null:rawDPS(B0(c,false)),1]];
 let tsort=['cw',-1];
 V.tables=()=>`<section class="stack" style="gap:8px"><h1>Roster tables</h1><p class="muted" style="margin:0">Every live base stat for all 39 creatures${MODON&&M.length?' + '+M.length+' modded (MOD = mod default from Potservers, community servers can override)':''}. Tap a column to sort; swipe sideways on a phone.</p></section><div class="tw"><table id="tt"></table></div>`;
@@ -726,7 +794,7 @@ V.mechanics=()=>`<section class="prose"><h1>Mechanics</h1>
  <li><b>Hit zones:</b> head 1.2, body 1.0, tail 0.25. Albertaceratops, Eotriceratops and Styracosaurus take 1.0 to the head.</li>
  <li><b>Stance:</b> sitting targets take 2×, sleeping 4×.</li><li><b>Armor-piercing</b> damage ignores armor. The extra piercing hit on Eotriceratops Headbutt and Head Slam and on Hatzegopteryx Stab also ignores combat weight (live data), so the calculators add it as a flat number, shown as AP.</li></ul>
  <p class="note">Confirmed by the Path of Titans wiki (pathoftitans.wiki and the Fandom wiki agree): the weight ratio, head 1.2, tail 0.25, ceratopsian heads, sitting 2× and sleeping 4×. Not confirmed: the exact armor math. The wiki only says armor "directly reduces" damage as a multiplier; dividing by it is the community calculator's method. Also unproven: any weight-ratio cap or leg-hit multiplier.</p>
- <h2>Bleed, venom and toxin</h2><p>Each hit adds its status amount, scaled by the same weight ratio as damage (attacker CW ÷ target CW). <b>Bleed</b> ignores armor, drains health every second and heals off at the creature's bleed-heal rate. Trotting halves that healing and sprinting quarters it; sitting doubles it. Bleed blocks health regen until it's gone.</p><p><b>Venom</b> does not drain health. It cuts stamina recovery, so a venomed creature cannot sprint or keep attacking for long. <b>Toxin</b> does not drain health either: it marks part of the health bar (up to 20% of max health on the Miragaia tooltip), and the creature dies when its health falls into that part. The calculators count only bleed as health damage.</p><h2>Fracture and bone break</h2><p>Bone-breaking attacks build Fracture, which slows the target more with each hit. At a threshold it becomes a full Bone Break: no sprinting, and leg abilities stop working. Alderon has not published the thresholds.</p>
+ <h2>Bleed, venom and toxin</h2><p>Each hit adds its status amount, scaled by the same weight ratio as damage (attacker CW ÷ target CW). <b>Bleed</b> ignores armor, drains health every second and heals off at the creature's bleed-heal rate. Trotting halves that healing and sprinting quarters it; sitting doubles it. Bleed blocks health regen until it's gone.</p><p><b>Venom</b> does not drain health. It cuts stamina recovery, so a venomed creature cannot sprint or keep attacking for long. <b>Toxin</b> does not drain health either: it marks part of the health bar (up to 20% of max health on the Miragaia tooltip), and the creature dies when its health falls into that part. The calculators count only bleed as health damage.</p><h2>Fracture and bone break</h2><p>Bone-breaking attacks build Fracture, which slows the target more with each hit. At a threshold it becomes a full Bone Break: no sprinting, and leg abilities stop working. Alderon has not published the thresholds.</p><h2>A setting that breaks abilities</h2><p><b>Ability Charging</b> (in the game's Settings): on <b>Hold and Release</b>, a channelled ability cancels the moment you let go of the key. Amargasaurus Leg Stomp went on full cooldown with no stomp. Set it to <b>Double Tap</b>: one tap runs the whole channel, a second tap ends it early. From your in-game test, Nov 27, 2026.</p>
  <p class="note">Not confirmed: whether the amount is % of max HP per second or flat HP per second. The calculators let you switch; % of max HP is the default because flat HP makes bleed nearly harmless, which doesn't match play.</p>
  <h2>Stacking build bonuses</h2><p>The Build lab adds percent bonuses to the same stat together, then applies them to the base. Conditional bonuses (night, wet, low HP, active call) only count when you tick them.</p><p class="note">Not confirmed by Alderon. Path of Titans runs on Unreal Engine, whose ability system adds same-type percent bonuses together by default (two +50% = +100%, not +125%), which is what this book does. Alderon hasn't published which setting its abilities use, so treat stacked totals as close, not exact. Bark and Tyrant Roar are the only buffs the wiki says stack with themselves (up to 10 and 4).</p>
  <h2>Stamina</h2><ul class="clean"><li>Sprint time on a full bar = 100 ÷ sprint cost. Rex at 2.2 gives 45 s.</li><li>Empty the bar and you're exhausted: no sprint until stamina is back to 10%.</li></ul>
@@ -751,6 +819,7 @@ V.survival=()=>`<section class="prose"><h1>Survival</h1>
 
 /* ---------- CHANGES ---------- */
 V.changes=()=>{const ch=D.filter(c=>c.changes.length),hf=D.filter(c=>hotfix(c));return `<section class="stack" style="gap:8px"><h1>What changed</h1><p class="muted" style="margin:0">Newest first. Live numbers last compared ${PATCH.checked}.</p></section>
+ <section class="panel stack"><h2>Dec 16 update</h2><ul class="clean small"><li><b>Faces:</b> every creature has its official headshot on cards, pages and matchups.</li><li><b>Pictures:</b> Hatzegopteryx has a new official TLC picture that shows its head. Camptosaurus lost its light bars. Every picture is now centred on the creature's face.</li><li><b>Matchups page:</b> pick your creature and see who you stomp, who is even and who to leave alone, with who is faster. Each creature page shows its biggest wins and worst fights.</li><li><b>Plans as icons:</b> each build shows Open, Fight, Leave and Skip as ability icons. The full text is one tap away.</li><li><b>Themes:</b> six more dark ones (Night hunt, Deep water, Venom, Bone, Ash, Blackout).</li><li><b>Speeds:</b> mph first everywhere.</li><li><b>Kits:</b> Barsboldia is now your starred build (Family Chorus, Tail Attack + Sweep). Lambeosaurus takes Family Chorus and Strong Legs. Deinocheirus takes Tail Attack. Daspletosaurus goes back to Heavy Bite, Carnage and Horneri.</li><li><b>From your in-game tests:</b> Rallying Call works solo; Suchomimus Shark Bite is 3 bites per use; Amargasaurus Leg Stomp needs Ability Charging on Double Tap.</li><li><b>Fixes:</b> Family Chorus works solo (+10% stamina recovery), it is not group only. Daspletosaurus Rampage starts at half health and lasts 30 s.</li><li><b>Search:</b> nicknames work (Duck, TT, Dasp, Rex, Eo, Bars).</li></ul></section>
  <section class="panel stack"><h2>Dec 15 solo review</h2><ul class="clean small"><li><b>Builds reworked for solo play on officials:</b> Eotriceratops, Tyrannotitan, Anodontosaurus, Spinosaurus, Iguanodon, Albertaceratops, Daspletosaurus, Hatzegopteryx, Alioramus, Pachycephalosaurus and Thalassodromeus, plus single-slot fixes on Amargasaurus, Ceratosaurus, Kentrosaurus, Achillobator, Latenivenatrix, Rhamphorhynchus, Microraptor and Deinocheirus. Each creature page gives the reason.</li><li><b>Dead picks removed:</b> abilities that did nothing in the old builds, such as Honed Edge without Sharpen Horns, Regenerative Spines without Puncture, Hardheaded without its two headbutts, Aerobatic without Dodge, and group-only buffs (Razorback, War Cry, Bloodthirsty Hunters).</li><li><b>Not in the live game:</b> Kentrosaurus Shoulder Check (and its Front Limb slot) and Ceratosaurus Sturdy were removed. Concavenator Slicer is flagged.</li><li><b>Venom and toxin:</b> the calculators counted both as health drain. Venom cuts stamina recovery and toxin sets a kill line on the health bar, so kill times now count bleed only.</li><li><b>Armor-piercing hits:</b> Eotriceratops Headbutt and Head Slam and Hatzegopteryx Stab now include their flat piercing half, which ignores armor and combat weight.</li><li><b>Armor:</b> the 10% from Ironclad is already inside the 1.1 base armor on the six apexes that have it, so the Build lab no longer adds it twice (probable: every creature with the passive reads exactly 1.1 in the live curve). The Anodontosaurus passive is status healing, not armor.</li><li><b>Other fixes:</b> water and land versions of one attack were counted as extra attacks in kill times; Feast now cuts Heavy Bite to 65 and Kickboxer only boosts Kick and Charge; Counterattack and Backlash are no longer counted as attacks you choose; Frilled Bond, Lone Hunter and Clubbed Fortress are always on when solo; Struthiomimus Kick has no bleed; Hatzegopteryx Clamp carries 2,100, not 100; the daze and 10% recoil on Pycnonemosaurus Head Slam land on the user, not the target.</li><li><b>Tiers:</b> Tylosaurus A to S, Hatzegopteryx B to A. The rest were not re-ranked.</li></ul></section>
  ${[['Nov 29','Nov 29 hotfix'],['Nov 24','Nov 24 changes'],['Older, now fixed','Older changes this book had missed']].map(([k,title])=>{const rows=D.filter(c=>c.upd).flatMap(c=>c.upd.rows.filter(()=>c.upd.date===k).map(r=>[...r,c.name]));return rows.length?`<section class="panel stack"><h2>${title}</h2>${updTable(rows,true)}</section>`:''}).join('')}
  <section class="panel stack"><h2>Also worth knowing</h2><ul class="clean small"><li>Microraptor was hotfixed Nov 29 (climbing jump speed, climbing and latch stamina costs, sprint multiplier). No number shown in this book moved.</li><li>Anodontosaurus Adrenaline Rush: tooltip says up to 75%, the live value reads like 25%. Unconfirmed.</li><li>Several Build lab modifiers did not match the live numbers and were corrected.</li><li>Solo tiers were not re-ranked for the Nov 29 update.</li></ul></section>
@@ -760,25 +829,94 @@ V.changes=()=>{const ch=D.filter(c=>c.changes.length),hf=D.filter(c=>hotfix(c));
 /* ---------- SOURCES ---------- */
 V.sources=()=>{const imgs=D.filter(c=>c.imgsrc);const none=D.filter(c=>!c.img);return `<section class="prose"><h1>Sources</h1>
  <h2>Numbers</h2><ul class="clean"><li><b>Live game data:</b> potservers.net per-creature game-data reads for all 39 creatures, checked ${PATCH.checked}.</li><li><b>Tooltips and ability numbers:</b> the same potservers.net reads (public API). <b>Slot layout:</b> your v4.8 stat book.</li><li><b>Update comparison:</b> the Nov 24 snapshot kept by potdinos.com (github.com/danieldlrios/potdinos).</li><li><b>Builds, tiers, modifiers and calculators:</b> mine, from the numbers above.</li></ul>
- <h2>Mechanics</h2><ul class="clean"><li><b>Damage, zones, stance, status weight scaling, bleed ignores armor:</b> Path of Titans wiki, pathoftitans.wiki game-mechanics pages (stats, status effects, combat) and the Fandom wiki Dinosaur Stats page, read Nov 27, 2026.</li><li><b>Venom, toxin, fracture and solo play (Dec 15, 2026 review):</b> pathoftitans.wiki status effects page, in-game tooltips from the live data, Alderon dev blogs and TLC posts on pathoftitans.com (through the Nov 13, 2026 Microraptor post), the Fandom wiki, and community threads for how builds play on officials.</li><li><b>Engine stacking rule:</b> Unreal Engine gameplay ability system modifier formula, documented for UE 5.7 (gas-reference.pages.dev), read Nov 27, 2026.</li></ul>
+ <h2>Mechanics</h2><ul class="clean"><li><b>Damage, zones, stance, status weight scaling, bleed ignores armor:</b> Path of Titans wiki, pathoftitans.wiki game-mechanics pages (stats, status effects, combat) and the Fandom wiki Dinosaur Stats page, read Nov 27, 2026.</li><li><b>Your in-game tests:</b> Rallying Call buffs you solo (Barsboldia, Oct 22, 2026); Suchomimus Shark Bite lands 3 bites per use (clip, Nov 30, 2026); Leg Stomp and the Ability Charging setting (Nov 27, 2026). These beat any wiki.</li><li><b>Creature headshots:</b> the game's own character headshots, served by potservers.net. The Hatzegopteryx picture is from the official Hatzegopteryx TLC post on pathoftitans.com. Game art belongs to Alderon Games.</li><li><b>Venom, toxin, fracture and solo play (Dec 15, 2026 review):</b> pathoftitans.wiki status effects page, in-game tooltips from the live data, Alderon dev blogs and TLC posts on pathoftitans.com (through the Nov 13, 2026 Microraptor post), the Fandom wiki, and community threads for how builds play on officials.</li><li><b>Engine stacking rule:</b> Unreal Engine gameplay ability system modifier formula, documented for UE 5.7 (gas-reference.pages.dev), read Nov 27, 2026.</li></ul>
  <h2>Pictures</h2>${imgs.length?`<p>Current-model pictures from the Path of Titans community wiki (path-of-titans.fandom.com) and Alderon Games' official Path of Titans blog (pathoftitans.com). Remodelled creatures use an image dated after their latest TLC. Path of Titans art belongs to Alderon Games.</p><div class="tw"><table><thead><tr><th>Creature</th><th>Source</th></tr></thead><tbody>${imgs.map(c=>`<tr><td>${esc(c.name)}</td><td class="tiny mono" style="overflow-wrap:anywhere;white-space:normal">${esc(c.imgsrc)}${c.imgnote?` <span class="muted">(${esc(c.imgnote)})</span>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No creature pictures are loaded yet.</p>'}
  ${none.length?`<p class="note">No current in-game picture: ${none.map(c=>esc(c.name)).join(', ')}.</p>`:''}
- <h2>Not confirmed</h2><ul class="clean"><li>The exact armor math (the book divides by armor); any weight-ratio cap; any leg-hit multiplier.</li><li>Bleed unit (% of max HP or flat HP per second) and linear heal-off. Venom and toxin are not modelled as damage.</li><li>Whether damage buffs or hit zones change the flat armor-piercing hits (the book adds them unchanged).</li><li>Whether group-worded calls such as Rallying Call and Trailing Growl buff the caller when solo.</li><li>Ironclad being part of the 1.1 base armor (every creature with the passive reads exactly 1.1 in the live curve).</li><li>Build bonuses stacking additively (Unreal's default, not confirmed by Alderon); health regen as HP per second; stamina recovery as points per second.</li>
+ <h2>Not confirmed</h2><ul class="clean"><li>The exact armor math (the book divides by armor); any weight-ratio cap; any leg-hit multiplier.</li><li>Bleed unit (% of max HP or flat HP per second) and linear heal-off. Venom and toxin are not modelled as damage.</li><li>Whether damage buffs or hit zones change the flat armor-piercing hits (the book adds them unchanged).</li><li>Whether group-worded calls other than Rallying Call (confirmed solo by your test) buff the caller when solo, for example Trailing Growl and Tyrant Roar.</li><li>The Matchups verdicts are a paper trade from the fight model, not footage.</li><li>Ironclad being part of the 1.1 base armor (every creature with the passive reads exactly 1.1 in the live curve).</li><li>Build bonuses stacking additively (Unreal's default, not confirmed by Alderon); health regen as HP per second; stamina recovery as points per second.</li>
 <li>Kit entries marked "no live number" or "v4.8" use v4.8 values.</li></ul>
 </section>`};
 
 
 /* ---------- LOOK ---------- */
-const SKINS=[['blood','Bloodline','Oswald + Inter',['#0b0a0a','#171313','#e0412f','#e6b34c'],'Oswald','Inter'],
- ['jungle','Jungle','Barlow Condensed',['#0c130f','#142019','#a3d65f','#dcc47c'],'Barlow Condensed','Barlow'],
- ['clean','Clean','Inter, light',['#f5f6f7','#ffffff','#1f6feb','#14181c'],'Inter','Inter'],
- ['field','Original','the old look',['#0e1316','#172026','#e9a93a','#5fb6c9'],'Chakra Petch','IBM Plex Sans']];
-V.look=()=>`<section class="stack" style="gap:8px"><h1>Theme</h1><p class="muted" style="margin:0">Tap one. It changes the whole book and sticks on this browser.</p></section>
- <div class="skins">${SKINS.map(([k,n,d,sw,fd,fb])=>`<button class="skin ${document.documentElement.dataset.skin===k?'on':''}" data-skin="${k}"><div class="pv" style="background:${sw[0]};color:${k==='clean'?'#14181c':'#eee'}"><b style="font-family:'${fd}';color:${sw[2]}">Tyrannotitan</b><i style="font-family:'${fb}'">5,500 CW · 32 km/h sprint</i><div class="sw">${sw.map(c=>`<span style="background:${c}"></span>`).join('')}</div></div><span class="nm"><span>${n}</span><span class="muted">${d}</span></span></button>`).join('')}</div>`;
+const SKINS=[['blood','Bloodline','dark red',['#0b0a0a','#171313','#e0412f','#e6b34c'],'Oswald','Inter'],
+ ['night','Night hunt','moonlit navy',['#080c14','#101829','#7fb2ff','#f2c14e'],'Chakra Petch','IBM Plex Sans'],
+ ['deep','Deep water','sea teal',['#061012','#0e2024','#3fd0c9','#f0b45a'],'Barlow Condensed','Barlow'],
+ ['venom','Venom','violet',['#0d0a12','#181322','#b07cff','#62d6b4'],'Oswald','Inter'],
+ ['bone','Bone','warm umber',['#11100d','#1d1a14','#e2d2a6','#d98b4a'],'Oswald','IBM Plex Sans'],
+ ['ash','Ash','ember orange',['#100e0d','#1c1917','#ff7a3d','#e9c46a'],'Chakra Petch','Inter'],
+ ['black','Blackout','true black',['#000000','#0c0c0c','#8fd3ff','#ffb454'],'Oswald','Inter'],
+ ['jungle','Jungle','deep green',['#0c130f','#142019','#a3d65f','#dcc47c'],'Barlow Condensed','Barlow'],
+ ['field','Original','slate and amber',['#0e1316','#172026','#e9a93a','#5fb6c9'],'Chakra Petch','IBM Plex Sans'],
+ ['clean','Clean','the light one',['#f5f6f7','#ffffff','#1f6feb','#14181c'],'Inter','Inter']];
+V.look=()=>`<section class="stack" style="gap:8px"><h1>Themes</h1><p class="muted" style="margin:0">Tap one. It changes the whole book and sticks on this browser.</p></section>
+ <div class="skins">${SKINS.map(([k,n,d,sw,fd,fb])=>`<button class="skin ${document.documentElement.dataset.skin===k?'on':''}" data-skin="${k}"><div class="pv" style="background:${sw[0]};color:${k==='clean'?'#14181c':'#eee'}"><div class="pvrow"><img class="face" src="img/head/barsboldia.webp" alt="" style="width:46px;height:46px;border-color:${sw[2]};background:${sw[1]}"><div style="min-width:0"><b style="font-family:'${fd}';color:${sw[2]};display:block">Barsboldia</b><i style="font-family:'${fb}'">950 HP · 19 mph sprint</i></div><span class="pvt" style="background:${sw[3]};color:${sw[0]};font-family:'${fd}'">A</span></div><div class="pvbar" style="background:${sw[1]}"><span style="width:72%;background:${sw[2]}"></span></div><div class="sw">${sw.map(c=>`<span style="background:${c};border:1px solid #8884"></span>`).join('')}</div></div><span class="nm"><span>${n}</span><span class="muted">${d}</span></span></button>`).join('')}</div>`;
 A.look=function(){$$('.skin').forEach(b=>b.onclick=()=>{document.documentElement.dataset.skin=b.dataset.skin;store.set('skin',b.dataset.skin);$$('.skin').forEach(x=>x.classList.toggle('on',x===b))})};
+/* ---------- FACES, ICON PLANS, MATCHUPS (Dec 16, 2026) ---------- */
+const NICK={Deinocheirus:'duck goose',Tyrannotitan:'tt titan',Tyrannosaurus:'rex trex t-rex',Eotriceratops:'eo trike',Iguanodon:'iggy',Daspletosaurus:'dasp',Barsboldia:'bars',Hatzegopteryx:'hatz',Lambeosaurus:'lambeo',Anodontosaurus:'ano anky',Pachycephalosaurus:'pachy',Albertaceratops:'alberta',Megalania:'meg',Concavenator:'conc',Latenivenatrix:'lat',Rhamphorhynchus:'rhamp',Styracosaurus:'styrac'};
+const nickHit=(c,v)=>(NICK[c.name]||'').split(' ').some(n=>n&&n.startsWith(v));
+const face=(c,cls='')=>c&&c.head?`<img class="face ${cls}" src="${esc(c.head)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:'';
+
+/* Icon plan: reads the ability names out of the written plan, in the order they are mentioned. */
+function kitIndex(c){const ix=[];c.slots.forEach(s=>{if(s.slot==='LIVE ONLY')return;s.opts.forEach(o=>{const eq=!!(s.fixed||o.eq);ix.push({n:o.n,o,slot:s.slot,eq});(o.sa||[]).forEach(a=>ix.push({n:a.n,o:o,slot:s.slot,eq}))})});return ix}
+function planFind(c,text,wantEq){const ix=kitIndex(c);if(!ix.length||!text)return [];
+  const names=[...new Set(ix.map(x=>x.n))].filter(n=>n.length>2).sort((a,b)=>b.length-a.length);
+  const re=new RegExp('(^|[^A-Za-z])('+names.map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![A-Za-z])','g');
+  const out=[],seen=new Set();let m;
+  while((m=re.exec(text))){const hit=ix.find(x=>x.n===m[2]&&x.eq===wantEq);if(hit&&!seen.has(hit.n)){seen.add(hit.n);out.push(hit)}}
+  return out}
+const abChip=(x,off)=>`<span class="ab ${off?'off':''}">${aicT(x.o,x.slot)}${esc(x.n)}</span>`;
+const firstSent=s=>{const m=String(s||'').match(/^.*?[.!?](?=\s|$)/);return m?m[0]:String(s||'')};
+function planBlock(c){const b=c.build;
+  const row=(cls,label,list,text)=>`<div class="pr ${cls}"><span class="pl">${label}</span><div class="pc">${list.length?list.map(x=>abChip(x,cls==='skip')).join(cls==='skip'?'':'<span class="arrow">›</span>'):`<span class="pt">${esc(firstSent(text))}</span>`}</div></div>`;
+  const open=planFind(c,b.open,true),fight=planFind(c,b.rot,true),leave=planFind(c,b.exit,true),skip=planFind(c,b.skip,false);
+  return `<div class="plan">${row('open','Open',open,b.open)}${row('fight','Fight',fight,b.rot)}${row('leave','Leave',leave,b.exit)}${skip.length?row('skip','Skip',skip,b.skip):''}</div><p class="whyline">${esc(firstSent(b.why))}</p>`}
+
+/* Matchups: a straight trade both ways with the book's fight model, plus who is faster. */
+const VERD=[['Stomp','You win a straight trade easily.'],['Favoured','You should win a straight trade.'],['Even','Could go either way.'],['Underdog','You lose a straight trade.'],['Do not fight','You lose badly. Leave.'],['Different ground','One of you lives in water. You only meet at the shore.']];
+const topKmh=(c,B)=>c.env==='Aquatic'?(B.st.swimsprint||B.st.swim||0):c.env==='Flyer'?Math.max(B.st.fly||0,B.st.sprint||0):(B.st.sprint||0);
+function verdict(me,them,sv){const A1=B0(me,sv),B1=B0(them,sv);
+  const tk=simulate(A1,B1,{cap:900}).ttk,td=simulate(B1,A1,{cap:900}).ttk;
+  const r=!isFinite(tk)&&!isFinite(td)?1:!isFinite(tk)?0:!isFinite(td)?99:td/tk;
+  const aq=x=>x.env==='Aquatic';
+  const v=aq(me)!==aq(them)?5:r>=2?0:r>=1.3?1:r>=0.77?2:r>=0.5?3:4;
+  const ms=mph(topKmh(me,A1)),ts=mph(topKmh(them,B1));
+  return {them,v,r,tk,td,ms,ts,sp:ms-ts>0.5?1:ts-ms>0.5?-1:0}}
+const mface=(m,btn)=>{const t=`${m.them.name}: ${VERD[m.v][0]}`;const inner=`${face(m.them)}${m.sp?`<span class="mfs ${m.sp>0?'up':'dn'}" aria-hidden="true">${m.sp>0?'▲':'▼'}</span>`:''}<span class="mfn">${esc(m.them.name)}</span>`;
+  return btn?`<button type="button" class="mf v${m.v+1}" data-n="${esc(m.them.name)}" title="${esc(t)}">${inner}</button>`:`<a class="mf v${m.v+1}" href="#c-${slug(m.them.name)}" title="${esc(t)}">${inner}</a>`};
+function matchStrip(c){const rows=D.filter(x=>x!==c).map(x=>verdict(c,x,false)).filter(m=>m.v!==5);
+  const wins=rows.filter(m=>m.v<=1).sort((a,b)=>b.them.stats.cw-a.them.stats.cw).slice(0,6);
+  const bad=rows.filter(m=>m.v>=3).sort((a,b)=>a.r-b.r).slice(0,6);
+  const none='<p class="muted small" style="margin:0">None on paper.</p>';
+  return `<section class="panel stack" style="gap:12px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2>Matchups</h2><a class="btn" href="#match" onclick="store.set('mme','${esc(c.name)}')">All matchups</a></div>
+    <div class="mstrip"><div class="stack"><div class="eyebrow" style="color:var(--good)">Biggest things you beat</div>${wins.length?`<div class="faces">${wins.map(m=>mface(m,false)).join('')}</div>`:none}</div>
+    <div class="stack"><div class="eyebrow" style="color:var(--bleed)">Stay away from</div>${bad.length?`<div class="faces">${bad.map(m=>mface(m,false)).join('')}</div>`:none}</div></div>
+    <p class="note" style="margin:0">Straight trade on paper with the recommended builds. ▲ you are faster, ▼ it is faster.</p></section>`}
+V.match=()=>{const me=byName(store.get('mme',(D.find(c=>favs.has(c.name))||byName('Barsboldia')).name));
+  return `<section class="stack" style="gap:8px"><h1>Who can I fight?</h1><p class="muted" style="margin:0;max-width:60ch">Pick your creature. Every face is sorted by how a straight trade goes. Tap a face for the numbers.</p></section>
+  <section class="panel stack" style="gap:12px">
+    <div class="controls"><label class="f">You are<select id="mme">${cOpts(me.name)}</select></label><label class="f">Builds<select id="msv"><option value="0">Recommended</option><option value="1">My saved builds</option></select></label></div>
+    <div class="legend">${VERD.slice(0,5).map((x,i)=>`<span class="v${i+1}"><i></i>${x[0]}</span>`).join('')}<span style="color:var(--good)"><b>▲</b>you are faster</span><span style="color:var(--bleed)"><b>▼</b>it is faster</span></div>
+    <div id="mdet" class="mdet"></div>
+  </section>
+  <div id="mbands" class="stack"></div>
+  <p class="note">Paper trade: both sides use every equipped attack on cooldown and nobody dodges. Bleed is counted. It does not know about packs, terrain, stamina or skill, so treat Even and Underdog as a coin you can tip.</p>`};
+A.match=function(){
+  const draw=()=>{const me=byName($('#mme').value),sv=$('#msv').value==='1';store.set('mme',me.name);
+    const rows=D.filter(x=>x!==me).map(x=>verdict(me,x,sv));
+    const det=m=>{const d=$('#mdet');if(!m){d.className='mdet';d.innerHTML=`${face(me)}<div class="stack" style="gap:2px"><span class="big" style="color:var(--fg)">${esc(me.name)}</span><span class="muted small">Top speed ${f(mph(topKmh(me,B0(me,sv))))} mph. Tap a face below.</span></div>`;return}
+      d.className='mdet v'+(m.v+1);
+      d.innerHTML=`${face(me)}<span class="muted">vs</span>${face(m.them)}<div class="stack" style="gap:4px;flex:1 1 220px;min-width:0"><span class="big">${VERD[m.v][0]}: ${esc(m.them.name)}</span><span class="muted small">${VERD[m.v][1]}</span>
+        <div class="nums"><span>You kill it in <b>${isFinite(m.tk)?mmss(m.tk):'never'}</b></span><span>It kills you in <b>${isFinite(m.td)?mmss(m.td):'never'}</b></span><span>You <b>${f(m.ms)}</b> mph</span><span>It <b>${f(m.ts)}</b> mph</span></div></div>
+        <a class="btn" href="#c-${slug(m.them.name)}">Open ${esc(m.them.name)}</a>`};
+    $('#mbands').innerHTML=VERD.map((x,i)=>{const list=rows.filter(m=>m.v===i).sort((a,b)=>b.r-a.r||b.them.stats.cw-a.them.stats.cw);
+      return list.length?`<section class="mband v${i+1}"><h2>${x[0]} <small>${list.length} · ${x[1]}</small></h2><div class="faces">${list.map(m=>mface(m,true)).join('')}</div></section>`:''}).join('');
+    $$('#mbands .mf').forEach(b=>b.onclick=()=>{$$('#mbands .mf').forEach(x=>x.classList.toggle('sel',x===b));det(rows.find(m=>m.them.name===b.dataset.n));$('#mdet').scrollIntoView({block:'nearest',behavior:'smooth'})});
+    det(null)};
+  $('#mme').oninput=draw;$('#msv').oninput=draw;draw()};
+
 /* ---------- SEARCH ---------- */
 (function(){const q=$('#q'),r=$('#qres');let sel=0,list=[];
- const show=()=>{const v=q.value.trim().toLowerCase();if(!v||!D.length){r.hidden=true;return}list=roster().filter(c=>(c.name+' '+(c.mod||'')).toLowerCase().includes(v)).slice(0,8);sel=0;
+ const show=()=>{const v=q.value.trim().toLowerCase();if(!v||!D.length){r.hidden=true;return}list=roster().filter(c=>(c.name+' '+(c.mod||'')).toLowerCase().includes(v)||nickHit(c,v)).slice(0,8);sel=0;
   r.innerHTML=list.map((c,i)=>`<a href="${c.isMod?'#m-'+c.pid:'#c-'+slug(c.name)}" class="${i===sel?'sel':''}"><span style="width:44px;height:28px;flex:0 0 auto;display:block">${pic(c).replace('class="pic ','style="width:44px;height:28px" class="pic ')}</span><span style="flex:1">${esc(c.name)}</span>${c.isMod?'<span class="tag modtag">MOD</span>':`<span class="tier t${c.build.tier}" style="height:20px;min-width:20px;font-size:.72rem">${c.build.tier}</span>`}</a>`).join('')||'<a>No match</a>';r.hidden=false};
  q.addEventListener('input',show);q.addEventListener('keydown',e=>{if(e.key==='Enter'&&list[sel]){location.hash=list[sel].isMod?'m-'+list[sel].pid:'c-'+slug(list[sel].name);q.value='';r.hidden=true;q.blur()}if(e.key==='Escape'){q.value='';r.hidden=true}});
  r.addEventListener('click',()=>{q.value='';r.hidden=true});document.addEventListener('click',e=>{if(!e.target.closest('.search'))r.hidden=true})})();
