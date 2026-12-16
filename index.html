@@ -291,6 +291,84 @@ ul.clean{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
 .skin .pv .pvrow{display:flex;gap:10px;align-items:center}
 .skin .pv .pvbar{height:8px;border-radius:4px;overflow:hidden}.skin .pv .pvbar span{display:block;height:100%}
 .skin .pv .pvt{display:inline-grid;place-items:center;min-width:24px;height:24px;font-weight:700;font-size:.85rem;padding:0 5px;margin-left:auto}
+/* Dec 16 (evening): rankings, duel, group fight, stamina, mods in the fight model */
+.mt{font-size:.56rem;padding:0 5px;margin-left:6px;vertical-align:middle}
+.mf .mfm{position:absolute;top:-4px;right:calc(50% + 12px);font-size:.5rem;padding:0 4px;border-radius:4px;background:#f59e0b;color:#1a1004;font-family:var(--display);letter-spacing:.06em}
+.mf .mfk{font-size:.66rem;color:var(--v)}
+.rks{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.rk{display:flex;flex-direction:column;gap:1px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--rc);text-decoration:none;color:var(--fg);min-width:0}
+.rk b{font:700 1.35rem var(--display);color:var(--rc);line-height:1.1}
+.rk span{font:600 .7rem var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rk small{font-size:.74rem;color:var(--dim)}
+.rk.hi{--rc:var(--good)}.rk.mid{--rc:var(--muted)}.rk.lo{--rc:var(--bleed)}
+.rchips{display:flex;flex-wrap:wrap;gap:6px}
+.rchips button{border-radius:999px;padding:7px 12px}
+.rchips.sm button{padding:4px 10px;font-size:.7rem}
+.rchips button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.rlist{display:flex;flex-direction:column;gap:4px}
+.rrow{display:grid;grid-template-columns:30px 40px minmax(0,1.1fr) minmax(40px,1.4fr) auto;gap:10px;align-items:center;padding:5px 10px 5px 6px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--fg)}
+.rrow.fav{border-color:var(--accent)}
+.rrow .face{width:40px;height:40px}
+.rrow .rn{font:700 .95rem var(--display);color:var(--muted);text-align:right}
+.rrow:nth-child(-n+3) .rn{color:var(--accent)}
+.rrow .rname{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.rrow .rbar{height:10px;background:var(--bg);border-radius:5px;overflow:hidden}
+.rrow .rbar i{display:block;height:100%;background:var(--accent);border-radius:5px}
+.rrow .rv{font:700 .95rem var(--display);white-space:nowrap;text-align:right;min-width:56px}
+@media (max-width:480px){.rrow{grid-template-columns:22px 34px minmax(0,1fr) 54px auto;gap:7px}.rrow .face{width:34px;height:34px}}
+.duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:start}
+.dside{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;text-align:center}
+.dside .dface .face{width:96px;height:96px;border-width:3px;border-color:var(--accent)}
+.dside .dface .pic{width:96px;height:96px;border-radius:50%;overflow:hidden}
+.dside.dead .dface{filter:grayscale(1) brightness(.6)}
+.dside .dname{font:700 .95rem var(--display);letter-spacing:.04em;text-transform:uppercase;max-width:100%;overflow-wrap:anywhere}
+.hpbar{width:100%;height:18px;background:var(--bg);border:1px solid var(--line2);border-radius:9px;overflow:hidden}
+.hpbar i{display:block;height:100%;width:100%;background:var(--good);border-radius:9px}
+.hpbar.warn i{background:#e0a23c}.hpbar.bad i{background:var(--bleed)}
+.dhp b{font:700 1.5rem var(--display)}.dhp small{color:var(--muted)}
+.dmid{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:18px}
+.dclock{font:700 1.6rem var(--display);font-variant-numeric:tabular-nums}
+.dmid button{min-width:76px;justify-content:center}
+#dscrub,#stin,#stout{width:100%;accent-color:var(--accent)}
+.dfeed{display:flex;flex-direction:column;gap:4px}
+.dfr{display:flex;align-items:center;gap:8px;padding:4px 8px;background:var(--surface2);border-left:4px solid var(--accent);font-size:.88rem;min-width:0}
+.dfr.r{border-left:0;border-right:4px solid var(--cool);flex-direction:row-reverse;text-align:right}
+.dfr .dt{color:var(--dim);font-variant-numeric:tabular-nums;font-size:.78rem;min-width:34px}
+.dfr .dd{font:700 .95rem var(--display);margin-left:auto}.dfr.r .dd{margin-left:0;margin-right:auto}
+.dfr small{color:var(--muted);font-weight:500}
+@media (max-width:480px){.duel{gap:6px}.dside .dface .face,.dside .dface .pic{width:72px;height:72px}.dhp b{font-size:1.2rem}.dmid button{min-width:60px;padding:8px 6px}.dclock{font-size:1.25rem}}
+.pkrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.stepper button{border:0;border-radius:0;padding:8px 12px;font-size:1rem}
+.stepper b{min-width:30px;text-align:center;font:700 1rem var(--display)}
+.pkhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pkhead .face{width:64px;height:64px;border-color:var(--v)}
+.pkchart{width:100%;height:90px;background:var(--bg);border:1px solid var(--line)}
+.pkline{fill:none;stroke:var(--v);stroke-width:2;vector-effect:non-scaling-stroke}
+.pkk{stroke:var(--good);stroke-width:2;vector-effect:non-scaling-stroke;opacity:.8}
+.pk35{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
+.pkaxis{display:flex;justify-content:space-between;gap:8px;font-size:.72rem;color:var(--muted)}
+.stbar{display:flex;height:26px;background:var(--bg);border:1px solid var(--line2);border-radius:13px;overflow:hidden}
+.stbar i{display:block;height:100%}
+.sin{background:var(--dim)}.sfi{background:var(--good)}.sout{background:var(--cool)}
+.lsq{border-radius:3px!important;border:0!important}
+.plan .pr .pl{overflow:hidden;text-overflow:ellipsis}
+.ab small{color:var(--bleed);font-weight:500}
+.panel>.nums,.mband>.nums,.pkhead .nums{display:flex;flex-direction:column;gap:4px;font-size:.9rem}
+.panel>.nums b,.mband .nums b{font-family:var(--mono)}
+@media (max-width:560px){
+  .duel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 10px}
+  .dmid{grid-column:1/-1;grid-row:2;flex-direction:row;flex-wrap:wrap;justify-content:center;padding-top:0}
+  .dside .dname{font-size:.76rem;letter-spacing:0}
+}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.vid{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px;align-items:center;padding:6px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--fg)}
+.vid .vth{position:relative;display:block;aspect-ratio:16/9;background:var(--bg);overflow:hidden;border-radius:6px}
+.vid .vth img{width:100%;height:100%;object-fit:cover;display:block}
+.vid .vth i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:1.3rem;color:#fff;text-shadow:0 1px 6px #000;background:linear-gradient(#0000,#0006)}
+.vid .vtx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.vid .vtx b{font:600 .86rem var(--body);line-height:1.3}
+.vid .vtx small{color:var(--muted);font-size:.74rem}
 </style>
 <script>try{document.documentElement.dataset.skin=JSON.parse(localStorage.getItem('tsb_skin'))||'blood'}catch(e){document.documentElement.dataset.skin='blood'}</script>
 
@@ -302,9 +380,9 @@ ul.clean{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
     <button class="btn skinbtn modtog" id="modtog" type="button" aria-pressed="false" title="Show modded creatures (community servers)">Mods <b>Off</b></button><a class="btn skinbtn" href="#look" aria-label="Change theme">Theme</a><div class="search"><input id="q" type="search" placeholder="Find a creature" aria-label="Find a creature" autocomplete="off"><div class="res" id="qres" hidden></div></div>
   </div>
   <nav class="tabs wrap" id="nav">
-    <a href="#" data-r="home">Roster</a><a href="#match" data-r="match">Matchups</a><a href="#build" data-r="build">Build lab</a><a href="#compare" data-r="compare">Compare</a>
-    <a href="#calc" data-r="calc">Damage</a><a href="#ability" data-r="ability">Abilities</a><a href="#health" data-r="health">Health</a><a href="#speed" data-r="speed">Speed</a>
-    <a href="#ttk" data-r="ttk">Time to kill</a><a href="#tables" data-r="tables">Tables</a><a href="#mechanics" data-r="mechanics">Mechanics</a>
+    <a href="#" data-r="home">Roster</a><a href="#match" data-r="match">Matchups</a><a href="#duel" data-r="duel">Duel</a><a href="#pack" data-r="pack">Group fight</a><a href="#build" data-r="build">Build lab</a><a href="#compare" data-r="compare">Compare</a>
+    <a href="#calc" data-r="calc">Damage</a><a href="#ability" data-r="ability">Abilities</a><a href="#health" data-r="health">Health</a><a href="#speed" data-r="speed">Speed</a><a href="#stam" data-r="stam">Stamina</a>
+    <a href="#ttk" data-r="ttk">Time to kill</a><a href="#rank" data-r="rank">Rankings</a><a href="#tables" data-r="tables">Tables</a><a href="#mechanics" data-r="mechanics">Mechanics</a>
     <a href="#status" data-r="status">Status</a><a href="#survival" data-r="survival">Survival</a><a href="#changes" data-r="changes">Changes</a><a href="#sources" data-r="sources">Sources</a>
   </nav>
 </header>
@@ -329,11 +407,11 @@ let M=[],MBY={},MODON=false,MODMETA={};
 const NP='not published by mod';
 const roster=()=>MODON&&M.length?D.concat(M):D;
 function paintMod(){const b=$('#modtog');if(!b)return;b.classList.toggle('on',MODON);b.setAttribute('aria-pressed',String(MODON));b.innerHTML='Mods <b>'+(MODON?'On':'Off')+'</b>'}
-function loadMods(){if(M.length||!MODON)return Promise.resolve();return fetch('mods.json').then(r=>r.json()).then(d=>{MODMETA=d;M=d.mods;M.forEach(c=>{MBY[c.pid]=c})}).catch(()=>{})}
+function loadMods(){if(M.length||!MODON)return Promise.resolve();return fetch('mods.json').then(r=>r.json()).then(d=>{MODMETA=d;M=d.mods;M.forEach(c=>{MBY[c.pid]=c;modShape(c)})}).catch(()=>{})}
 function modBoot(){MODON=store.get('mods',false)===true;paintMod();return loadMods()}
 (function(){const b=$('#modtog');if(b)b.onclick=()=>{MODON=!MODON;store.set('mods',MODON);paintMod();loadMods().then(()=>{if(!MODON&&location.hash.startsWith('#m-'))location.hash='';else route()})}})();
-function modTile(c){return `<a class="tile" href="#m-${c.pid}">${pic(c)}<span class="tier tb modtier">MOD</span><div class="cap"><b>${esc(c.name)}</b><small>${c.stats.hp==null?'HP '+NP:f(c.stats.hp,0)+' HP'} · ${esc(c.mod)}</small></div></a>`}
-function modCell(c,k){const v=k[2](c);if(v==null){if(k[1]==='dps')return 'n/a for mods (fight model is official-only)';if(k[1]==='fl'&&c.meta.flying!=='true')return 'n/a (cannot fly)';return NP}if(!isFinite(v))return 'unlimited';return f(v,k[3])}
+function modTile(c){return `<a class="tile" href="#m-${c.pid}">${pic(c)}<span class="tier tb modtier">MOD</span><div class="cap"><b>${esc(c.name)}</b><small>${c.stats.hp==null?'HP '+NP:f(c.stats.hp,0)+' HP'} · ${esc(c.mod)}</small></div></a>`.replace('<span class="tier',face(c)+'<span class="tier')}
+function modCell(c,k){const v=k[2](c);if(v==null){if(k[1]==='dps')return canFight(c)&&eqAtk(B0(c,false)).length?f(rawDPS(B0(c,false)),1):NP;if(k[1]==='fl'&&c.meta.flying!=='true')return 'n/a (cannot fly)';return NP}if(!isFinite(v))return 'unlimited';return f(v,k[3])}
 const SLOTK=s=>String(s||'').toLowerCase().replace(/[^a-z]/g,'');
 function modPage(c){
   if(!MODON)return '<section class="panel stack"><h1>Modded creature</h1><p>Mods are switched off. Tap <b>Mods</b> at the top to show modded creatures.</p></section>';
@@ -344,7 +422,8 @@ function modPage(c){
   const sp=(k,label,bar)=>{const v=s[k];if(v==null&&k==='fly_kmh'&&c.meta.flying!=='true')return '';return `<div class="stat"><span class="k">${label}</span><span class="v">${v==null?NP:f(mph(v))+' mph'}<small>${v==null?'':f(v)+' km/h'}</small></span>${bar&&v!=null?`<div class="bar"><i style="width:${Math.max(3,Math.min(100,v/mx(k)*100))}%"></i></div>`:''}</div>`};
   const ss=s.sprint_cost==null||s.stamina==null?null:(s.sprint_cost===0?Infinity:s.stamina/s.sprint_cost);
   const order=[],by={};c.abil.forEach(a=>{if(!by[a.slot]){by[a.slot]=[];order.push(a.slot)}by[a.slot].push(a)});const cnt={};c.slotsN.forEach(x=>cnt[SLOTK(x.slot)]=x.count);
-  const card=a=>`<div class="opt"><div class="top">${icoImgT('icons/abil/'+c.pid+'/'+a.i+'.webp',a.slot)}<span class="nm">${esc(a.n)}</span></div>${a.m.length?'':'<div class="nums2"><span class="nc"><i>Numbers</i><b>none listed by mod</b></span></div>'}${metricBlock(a.m,a.d||NP).replace('<b>none listed</b>','<b>not published by mod</b>')}</div>`;
+  const pickd=new Set();c.slots.forEach(s=>s.opts.forEach(o=>{if(o.eq&&!s.fixed&&s.count>0)pickd.add(s.slot+'|'+o.n)}));
+  const card=a=>`<div class="opt ${pickd.has(a.slot.toUpperCase()+'|'+a.n)?'eq':''}"><div class="top">${icoImgT('icons/abil/'+c.pid+'/'+a.i+'.webp',a.slot)}<span class="nm">${esc(a.n)}</span>${pickd.has(a.slot.toUpperCase()+'|'+a.n)?'<span class="tag">Pick</span>':''}</div>${a.m.length?'':'<div class="nums2"><span class="nc"><i>Numbers</i><b>none listed by mod</b></span></div>'}${metricBlock(a.m,a.d||NP).replace('<b>none listed</b>','<b>not published by mod</b>')}</div>`;
   return `
   <div class="cnav"><a href="#m-${prev.pid}">‹ ${esc(prev.name)}</a><a href="#m-${next.pid}">${esc(next.name)} ›</a></div>
   <section class="hero">${pic(c)}<div class="in"><div class="l">
@@ -352,7 +431,10 @@ function modPage(c){
     <h1>${esc(c.name)} <span class="tag modtag" style="font-size:.8rem;vertical-align:middle">MOD</span></h1>
     <div class="chips"><span class="chip">Mod: ${esc(c.mod)}</span><span class="chip">Creator: ${esc(c.author)}</span><span class="chip">Version ${esc(c.ver)}</span><span class="chip">Stats changed ${date(c.meta.stats_changed_at)}</span></div>
   </div><div class="tierbig"><span class="eyebrow">Type</span><span class="tier modtier">MOD</span></div></div></section>
-  <section class="panel modwarn"><b>Mod default (Potservers).</b> Not official. Community servers can change these numbers with their own settings. Build lab, Compare, Damage, Time to kill and the other fight tools stay official-only.</section>
+  <section class="panel modwarn"><b>Mod default (Potservers).</b> Not official. Community servers can change these numbers with their own settings. Matchups, Duel, Group fight, Stamina and Rankings include mods while Mods is on. Build lab, Compare, Damage and Time to kill stay official-only.</section>
+  ${modKit(c)}
+  ${canFight(c)?matchStrip(c):''}
+  ${rankStrip(c)}
   <section class="stack"><h2>Stat chart</h2><div class="statgrid">
     ${st('hp','Health',0,'',true,true)}${st('cw','Combat weight',0,'',true,true)}${st('armor','Armor',2,'',true,true)}
     <div class="stat"><span class="k">Effective HP</span><span class="v">${s.hp!=null&&s.armor!=null?f(s.hp*s.armor,0):NP}<small>${s.hp!=null&&s.armor!=null?'HP × armor':''}</small></span></div>
@@ -422,7 +504,7 @@ function updTable(rows,withName){return `<div class="tw"><table><thead><tr><th>W
 
 /* ---------- BUILD MODEL ---------- */
 function defaultBuild(c){const sel={};c.slots.forEach(s=>{if(s.slot==='LIVE ONLY')return;sel[s.slot]=s.opts.filter(o=>o.eq).map(o=>o.n).slice(0,s.count)});return {sub:c.build.sub,sel,on:{}}}
-function savedBuild(c){return store.get('builds',{})[c.name]||null}
+function savedBuild(c){return c.isMod?null:store.get('builds',{})[c.name]||null}
 function buildOf(c,useSaved=true){const b=useSaved&&savedBuild(c);const d=defaultBuild(c);if(!b)return d;return {sub:b.sub||d.sub,sel:Object.assign({},d.sel,b.sel||{}),on:Object.assign({},b.on||{})}}
 function saveBuild(c,b){const all=store.get('builds',{});all[c.name]=b;store.set('builds',all)}
 function clearBuild(c){const all=store.get('builds',{});delete all[c.name];store.set('builds',all)}
@@ -441,11 +523,12 @@ function calcBuild(c,b){
     bleedHeal:s.bleed_heal??null,venomHeal:s.venom_heal??null,toxinHeal:s.toxin_heal??null,fracture:s.fracture_heal};
   st.bvBase=s.bleed_heal==null;
   const atkNames=new Set(c.attacks.map(a=>a.n));
-  const atk=c.attacks.map(a=>{const bn=baseName(a.n);const eq=picked.has(a.n)||(picked.has(bn)&&!atkNames.has(bn));const k=am[a.n]||am[bn]||1;return {...a,eq,bdmg:a.dmg*k,dmg:a.dmg*k*st.dmgMult,pdmg:a.pierce||0,cd:a.cd?a.cd*st.cdMult:a.cd,status:a.status||{}}});
+  const atk=c.attacks.map(a=>{const bn=baseName(a.n);const eq=picked.has(a.n)||(picked.has(bn)&&!atkNames.has(bn));const k=am[a.n]||am[bn]||1;const use=a.sw?a.sw.reduce((p,q)=>p+q,0):a.dmg;const stt=a.status||{};const rp=a.rp?a.rp.map(x=>x*k*st.dmgMult):null;
+    return {...a,eq,first:a.dmg,nsw:a.sw?a.sw.length:1,bdmg:use*k,dmg:use*k*st.dmgMult,rp,avg:rp?(rp.reduce((p,q)=>p+q,0)+Math.max(0,10-rp.length)*rp[rp.length-1])/Math.max(10,rp.length):null,pdmg:a.pierce||0,cd:a.cd?a.cd*st.cdMult:a.cd,status:a.sw&&stt.bleed?{...stt,bleed:stt.bleed*a.sw.length}:stt}});
   return {b,c,mods,S,st,atk,sub}}
 function eqAtk(B){return B.atk.filter(a=>a.eq&&!a.auto&&a.cd>0&&(a.dmg+a.pdmg)>1)}
-function rawDPS(B){const at=eqAtk(B);let dps=0,rate=0;at.forEach(a=>{dps+=(a.dmg+a.pdmg)/a.cd;rate+=1/a.cd});return rate>1?dps/rate:dps}
-let BCACHE={};function B0(c,saved=true){const k=c.name+(saved?'|s':'|d');if(!BCACHE[k])BCACHE[k]=calcBuild(c,buildOf(c,saved));return BCACHE[k]}
+function rawDPS(B){const at=eqAtk(B);let dps=0,rate=0;at.forEach(a=>{const cy=a.cd+(a.ch||0);dps+=((a.avg||a.dmg)+a.pdmg)/cy;rate+=1/cy});return rate>1?dps/rate:dps}
+let BCACHE={};function B0(c,saved=true){const k=(c.pid||c.name)+(saved?'|s':'|d');if(!BCACHE[k])BCACHE[k]=calcBuild(c,buildOf(c,saved));return BCACHE[k]}
 /* hit and fight model */
 function hitDmg(base,A,V,{zone='body',stance=1,extra=0,armor=true}={}){
   const z=zone==='head'?(ARMORED_HEAD.includes(V.c.name)?1:1.2):zone==='tail'?.25:1;
@@ -454,19 +537,24 @@ function hitDmg(base,A,V,{zone='body',stance=1,extra=0,armor=true}={}){
 const UNIT={get v(){return store.get('bunit','pct')},set v(x){store.set('bunit',x)}};
 const statusTick=(rate,V,unit)=>unit==='pct'?rate/100*V.st.hp:rate;
 function simulate(A,V,o={}){
-  const opts=Object.assign({gcd:1,zone:'body',stance:1,extra:0,status:true,move:1,unit:UNIT.v,cap:600},o);
-  const at=eqAtk(A);if(!at.length)return {ttk:Infinity,direct:0,dot:0,hits:0};
-  const cds=at.map(()=>0);let t=0,lock=0,hp=V.st.hp,direct=0,dot=0,hits=0;const dt=.1;
+  const opts=Object.assign({gcd:1,swing:.5,zone:'body',stance:1,extra:0,status:true,move:1,unit:UNIT.v,cap:600},o);
+  const busy=a=>Math.max(opts.gcd,(a.nsw||1)*opts.swing); /* a barrage is assumed to take half a second a swing: swing times are not published */
+  const at=eqAtk(A);if(!at.length)return {ttk:Infinity,direct:0,dot:0,hits:0,left:V.st.hp,stam:0,t:0};
+  const cds=at.map(()=>0),cnt=at.map(()=>0);let t=0,lock=0,hp=V.st.hp,direct=0,dot=0,hits=0,cast=null,stam=0;const dt=.1,log=opts.log,trace=opts.trace;
   const rates={bleed:0};
   const heals={bleed:(V.st.bleedHeal??.032)*V.st.bvMult*opts.move*(1+A.st.ebleed/100)};
-  const per=at.map(a=>hitDmg(a.dmg,A,V,opts)+a.pdmg);
+  const hit=(a,i)=>hitDmg((a.rp?a.rp[Math.min(cnt[i],a.rp.length-1)]:a.dmg)*(a.vb&&rates.bleed>0?a.vb:1),A,V,opts)+a.pdmg;
+  const land=i=>{const a=at[i],d=hit(a,i);hp-=d;direct+=d;hits++;cnt[i]++;cds[i]=a.cd;lock=busy(a);stam+=a.st||0;
+    if(opts.status){const w=A.st.cw/V.st.cw;if(a.status.bleed)rates.bleed+=a.status.bleed*A.st.bleedMult*w}
+    if(log)log.push({t,n:a.n,d,nsw:a.nsw||1,hp:Math.max(0,hp)})};
   while(t<opts.cap&&hp>0){
-    if(lock<=0){let best=-1,bv=-1;at.forEach((a,i)=>{if(cds[i]<=0){const v=per[i]+(a.status.bleed||0)*20;if(v>bv){bv=v;best=i}}});
-      if(best>=0){const a=at[best];hp-=per[best];direct+=per[best];hits++;cds[best]=a.cd;lock=opts.gcd;
-        if(opts.status){const w=A.st.cw/V.st.cw;if(a.status.bleed)rates.bleed+=a.status.bleed*A.st.bleedMult*w}}}
+    if(cast){cast.t-=dt;if(cast.t<=0){land(cast.i);cast=null}}
+    else if(lock<=0){let best=-1,bv=-1;at.forEach((a,i)=>{if(cds[i]<=0){const v=(hit(a,i)+(a.status.bleed||0)*20)/(busy(a)+(a.ch||0));if(v>bv){bv=v;best=i}}});
+      if(best>=0){if(at[best].ch>0){cast={i:best,t:at[best].ch};if(log)log.push({t,n:at[best].n,cast:at[best].ch})}else land(best)}}
     if(opts.status)for(const k in rates){if(rates[k]>0){const dd=statusTick(rates[k],V,opts.unit)*dt;hp-=dd;dot+=dd;rates[k]=Math.max(0,rates[k]-heals[k]*dt)}}
+    if(trace)trace.push(Math.max(0,hp));
     for(let i=0;i<cds.length;i++)cds[i]-=dt;lock-=dt;t+=dt}
-  return {ttk:hp<=0?t:Infinity,direct,dot,hits,left:Math.max(0,hp)}}
+  return {ttk:hp<=0?t:Infinity,direct,dot,hits,left:Math.max(0,hp),stam,t}}
 function bleedTotal(amount,heal,V,unit){if(!(amount>0)||!(heal>0))return 0;return statusTick(amount*amount/(2*heal),V,unit)}
 
 /* ---------- ROUTER ---------- */
@@ -496,7 +584,7 @@ function home(){
     <p class="muted" style="max-width:68ch;margin:0">Solo kits for all 39 creatures on official servers. Tap a face.${MODON&&M.length?' <b>Mods on:</b> '+M.length+' modded creatures added to the full roster (mod defaults, Potservers).':''}</p>
   </section>
   
-  <div class="quick"><a class="btn pri" href="#match">Who can I fight?</a><a class="btn" href="#build">Build lab</a><a class="btn" href="#look">Themes</a></div>
+  <div class="quick"><a class="btn pri" href="#match">Who can I fight?</a><a class="btn pri" href="#duel">Duel</a><a class="btn pri" href="#pack">Group fight</a><a class="btn" href="#stam">Stamina</a><a class="btn" href="#rank">Rankings</a><a class="btn" href="#build">Build lab</a><a class="btn" href="#look">Themes</a></div>
   ${fav.length?`<section class="stack"><h2>Favorites</h2><div class="tiles">${fav.map(c=>tile(c,true)).join('')}</div></section>`:''}
   <section class="stack"><h2>Solo tier list</h2><p class="muted small" style="margin:0;max-width:75ch">${TIER_NOTE}</p>
     <div class="tiers">${Object.entries(groups).map(([t,cs])=>`<div class="trow"><span class="tier t${t}">${t}</span><div class="tiles">${cs.sort((a,b)=>b.stats.cw-a.stats.cw).map(c=>tile(c)).join('')}</div></div>`).join('')}</div>
@@ -564,6 +652,8 @@ function creature(c){ICUR=c;
     <p class="note" style="margin:0">${RAWNOTE}</p>
   </section>
   ${matchStrip(c)}
+  ${rankStrip(c)}
+  ${footStrip(c)}
 
   <section class="stack">
     <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:end"><h2>Attacks</h2>
@@ -789,6 +879,7 @@ A.tables=function(){const draw=()=>{const col=TCOLS.find(x=>x[1]===tsort[0]);con
 
 /* ---------- MECHANICS ---------- */
 V.mechanics=()=>`<section class="prose"><h1>Mechanics</h1>
+<section class="panel stack" style="gap:8px"><h2>How the fight tools count a fight</h2><ul class="clean small"><li><b>A hit:</b> damage × (attacker combat weight ÷ target combat weight) ÷ target armor.</li><li><b>Pace:</b> one action a second, best ready attack first. ASSUMED.</li><li><b>Barrage attacks:</b> every swing in one use counts (the live data lists each swing). Half a second a swing is ASSUMED, because swing times are not published. A bleeding barrage is counted as bleeding on every swing (PROBABLE).</li><li><b>Building bites</b> (Raptor Strikes, Rapid Strikes) grow hit by hit to their cap.</li><li><b>Charged attacks:</b> if the charge only adds fracture, the hit lands after the 1 s minimum hold. If the charge adds damage, the fight waits the full hold.</li><li><b>Bleed</b> stacks from every bleeding hit and heals at the target's rate.</li><li><b>Not counted:</b> misses, dodging, stamina, terrain, healing, venom, toxin, bone breaks, and any bonus with a condition unless you switch it on in Build lab.</li></ul></section>
  <h2>Damage</h2><div class="formula">damage = base × build damage × (attacker CW ÷ target CW) × buffs ÷ target armor × hit zone × stance</div>
  <ul class="clean"><li><b>Combat weight</b> scales every hit. A 5500 CW Rex biting a 2200 CW Achillobator does 2.5× its listed damage.</li>
  <li><b>Hit zones:</b> head 1.2, body 1.0, tail 0.25. Albertaceratops, Eotriceratops and Styracosaurus take 1.0 to the head.</li>
@@ -819,6 +910,7 @@ V.survival=()=>`<section class="prose"><h1>Survival</h1>
 
 /* ---------- CHANGES ---------- */
 V.changes=()=>{const ch=D.filter(c=>c.changes.length),hf=D.filter(c=>hotfix(c));return `<section class="stack" style="gap:8px"><h1>What changed</h1><p class="muted" style="margin:0">Newest first. Live numbers last compared ${PATCH.checked}.</p></section>
+ <section class="panel stack"><h2>Dec 16, evening update</h2><ul class="clean small"><li><b>Fight model fixed:</b> barrage attacks now count every swing in one use (live data lists each swing), Raptor Strikes and Rapid Strikes build hit by hit, Frenzied Tear gets +50% on bleeding targets, and charged attacks wait out their hold. Matchups, Time to kill and damage numbers moved with it.</li><li><b>12 official kits changed</b> after a slot-by-slot re-check against your other book and the live numbers: Tyrannotitan, Deinocheirus, Suchomimus, Albertaceratops, Amargasaurus, Spinosaurus, Iguanodon, Concavenator, Struthiomimus, Deinonychus, Eurhinosaurus, Rhamphorhynchus.</li><li><b>All 129 mods:</b> re-checked against Potservers on Dec 16 (no stat or ability changes since the Dec 10 dataset), 126 have faces, and every mod with attack numbers has a paper solo kit and joins Matchups, Duel, Group fight, Stamina and Rankings while Mods is on.</li><li><b>New tools:</b> Duel (watch a trade hit by hit), Group fight (you against a pack), Stamina (run, swing, exit) and Rankings (every stat, with faces). Each creature page shows where it ranks.</li></ul></section>
  <section class="panel stack"><h2>Dec 16 update</h2><ul class="clean small"><li><b>Faces:</b> every creature has its official headshot on cards, pages and matchups.</li><li><b>Pictures:</b> Hatzegopteryx has a new official TLC picture that shows its head. Camptosaurus lost its light bars. Every picture is now centred on the creature's face.</li><li><b>Matchups page:</b> pick your creature and see who you stomp, who is even and who to leave alone, with who is faster. Each creature page shows its biggest wins and worst fights.</li><li><b>Plans as icons:</b> each build shows Open, Fight, Leave and Skip as ability icons. The full text is one tap away.</li><li><b>Themes:</b> six more dark ones (Night hunt, Deep water, Venom, Bone, Ash, Blackout).</li><li><b>Speeds:</b> mph first everywhere.</li><li><b>Kits:</b> Barsboldia is now your starred build (Family Chorus, Tail Attack + Sweep). Lambeosaurus takes Family Chorus and Strong Legs. Deinocheirus takes Tail Attack. Daspletosaurus goes back to Heavy Bite, Carnage and Horneri.</li><li><b>From your in-game tests:</b> Rallying Call works solo; Suchomimus Shark Bite is 3 bites per use; Amargasaurus Leg Stomp needs Ability Charging on Double Tap.</li><li><b>Fixes:</b> Family Chorus works solo (+10% stamina recovery), it is not group only. Daspletosaurus Rampage starts at half health and lasts 30 s.</li><li><b>Search:</b> nicknames work (Duck, TT, Dasp, Rex, Eo, Bars).</li></ul></section>
  <section class="panel stack"><h2>Dec 15 solo review</h2><ul class="clean small"><li><b>Builds reworked for solo play on officials:</b> Eotriceratops, Tyrannotitan, Anodontosaurus, Spinosaurus, Iguanodon, Albertaceratops, Daspletosaurus, Hatzegopteryx, Alioramus, Pachycephalosaurus and Thalassodromeus, plus single-slot fixes on Amargasaurus, Ceratosaurus, Kentrosaurus, Achillobator, Latenivenatrix, Rhamphorhynchus, Microraptor and Deinocheirus. Each creature page gives the reason.</li><li><b>Dead picks removed:</b> abilities that did nothing in the old builds, such as Honed Edge without Sharpen Horns, Regenerative Spines without Puncture, Hardheaded without its two headbutts, Aerobatic without Dodge, and group-only buffs (Razorback, War Cry, Bloodthirsty Hunters).</li><li><b>Not in the live game:</b> Kentrosaurus Shoulder Check (and its Front Limb slot) and Ceratosaurus Sturdy were removed. Concavenator Slicer is flagged.</li><li><b>Venom and toxin:</b> the calculators counted both as health drain. Venom cuts stamina recovery and toxin sets a kill line on the health bar, so kill times now count bleed only.</li><li><b>Armor-piercing hits:</b> Eotriceratops Headbutt and Head Slam and Hatzegopteryx Stab now include their flat piercing half, which ignores armor and combat weight.</li><li><b>Armor:</b> the 10% from Ironclad is already inside the 1.1 base armor on the six apexes that have it, so the Build lab no longer adds it twice (probable: every creature with the passive reads exactly 1.1 in the live curve). The Anodontosaurus passive is status healing, not armor.</li><li><b>Other fixes:</b> water and land versions of one attack were counted as extra attacks in kill times; Feast now cuts Heavy Bite to 65 and Kickboxer only boosts Kick and Charge; Counterattack and Backlash are no longer counted as attacks you choose; Frilled Bond, Lone Hunter and Clubbed Fortress are always on when solo; Struthiomimus Kick has no bleed; Hatzegopteryx Clamp carries 2,100, not 100; the daze and 10% recoil on Pycnonemosaurus Head Slam land on the user, not the target.</li><li><b>Tiers:</b> Tylosaurus A to S, Hatzegopteryx B to A. The rest were not re-ranked.</li></ul></section>
  ${[['Nov 29','Nov 29 hotfix'],['Nov 24','Nov 24 changes'],['Older, now fixed','Older changes this book had missed']].map(([k,title])=>{const rows=D.filter(c=>c.upd).flatMap(c=>c.upd.rows.filter(()=>c.upd.date===k).map(r=>[...r,c.name]));return rows.length?`<section class="panel stack"><h2>${title}</h2>${updTable(rows,true)}</section>`:''}).join('')}
@@ -829,7 +921,7 @@ V.changes=()=>{const ch=D.filter(c=>c.changes.length),hf=D.filter(c=>hotfix(c));
 /* ---------- SOURCES ---------- */
 V.sources=()=>{const imgs=D.filter(c=>c.imgsrc);const none=D.filter(c=>!c.img);return `<section class="prose"><h1>Sources</h1>
  <h2>Numbers</h2><ul class="clean"><li><b>Live game data:</b> potservers.net per-creature game-data reads for all 39 creatures, checked ${PATCH.checked}.</li><li><b>Tooltips and ability numbers:</b> the same potservers.net reads (public API). <b>Slot layout:</b> your v4.8 stat book.</li><li><b>Update comparison:</b> the Nov 24 snapshot kept by potdinos.com (github.com/danieldlrios/potdinos).</li><li><b>Builds, tiers, modifiers and calculators:</b> mine, from the numbers above.</li></ul>
- <h2>Mechanics</h2><ul class="clean"><li><b>Damage, zones, stance, status weight scaling, bleed ignores armor:</b> Path of Titans wiki, pathoftitans.wiki game-mechanics pages (stats, status effects, combat) and the Fandom wiki Dinosaur Stats page, read Nov 27, 2026.</li><li><b>Your in-game tests:</b> Rallying Call buffs you solo (Barsboldia, Oct 22, 2026); Suchomimus Shark Bite lands 3 bites per use (clip, Nov 30, 2026); Leg Stomp and the Ability Charging setting (Nov 27, 2026). These beat any wiki.</li><li><b>Creature headshots:</b> the game's own character headshots, served by potservers.net. The Hatzegopteryx picture is from the official Hatzegopteryx TLC post on pathoftitans.com. Game art belongs to Alderon Games.</li><li><b>Venom, toxin, fracture and solo play (Dec 15, 2026 review):</b> pathoftitans.wiki status effects page, in-game tooltips from the live data, Alderon dev blogs and TLC posts on pathoftitans.com (through the Nov 13, 2026 Microraptor post), the Fandom wiki, and community threads for how builds play on officials.</li><li><b>Engine stacking rule:</b> Unreal Engine gameplay ability system modifier formula, documented for UE 5.7 (gas-reference.pages.dev), read Nov 27, 2026.</li></ul>
+ <h2>Mechanics</h2><ul class="clean"><li><b>Damage, zones, stance, status weight scaling, bleed ignores armor:</b> Path of Titans wiki, pathoftitans.wiki game-mechanics pages (stats, status effects, combat) and the Fandom wiki Dinosaur Stats page, read Nov 27, 2026.</li><li><b>Your in-game tests:</b> Rallying Call buffs you solo (Barsboldia, Oct 22, 2026); Suchomimus Shark Bite lands 3 bites per use (clip, Nov 30, 2026); Leg Stomp and the Ability Charging setting (Nov 27, 2026). These beat any wiki.</li><li><b>Barrage swings and charge times (Dec 16):</b> the Potservers live data lists the damage of each swing in one use, the hit-by-hit build of Raptor Strikes and Rapid Strikes, and what a charge adds. The fight tools now use those lists.</li><li><b>Mods (Dec 16):</b> all 129 mod pages re-pulled from Potservers and compared with this book: no differences in health, combat weight, armor, heal rate, stamina, stamina recovery, change dates or ability lists. Mod kits are picked by a fixed rule from those numbers, not from play.</li><li><b>Your v6.5 book:</b> its footage notes and your in-game findings were used as evidence for the Tyrannotitan, Albertaceratops and Deinocheirus kits. I did not re-watch the videos.</li><li><b>Creature headshots:</b> the game's own character headshots, served by potservers.net (39 official, 126 of 129 mods). The Hatzegopteryx picture is from the official Hatzegopteryx TLC post on pathoftitans.com. Game art belongs to Alderon Games.</li><li><b>Venom, toxin, fracture and solo play (Dec 15, 2026 review):</b> pathoftitans.wiki status effects page, in-game tooltips from the live data, Alderon dev blogs and TLC posts on pathoftitans.com (through the Nov 13, 2026 Microraptor post), the Fandom wiki, and community threads for how builds play on officials.</li><li><b>Engine stacking rule:</b> Unreal Engine gameplay ability system modifier formula, documented for UE 5.7 (gas-reference.pages.dev), read Nov 27, 2026.</li></ul>
  <h2>Pictures</h2>${imgs.length?`<p>Current-model pictures from the Path of Titans community wiki (path-of-titans.fandom.com) and Alderon Games' official Path of Titans blog (pathoftitans.com). Remodelled creatures use an image dated after their latest TLC. Path of Titans art belongs to Alderon Games.</p><div class="tw"><table><thead><tr><th>Creature</th><th>Source</th></tr></thead><tbody>${imgs.map(c=>`<tr><td>${esc(c.name)}</td><td class="tiny mono" style="overflow-wrap:anywhere;white-space:normal">${esc(c.imgsrc)}${c.imgnote?` <span class="muted">(${esc(c.imgnote)})</span>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No creature pictures are loaded yet.</p>'}
  ${none.length?`<p class="note">No current in-game picture: ${none.map(c=>esc(c.name)).join(', ')}.</p>`:''}
  <h2>Not confirmed</h2><ul class="clean"><li>The exact armor math (the book divides by armor); any weight-ratio cap; any leg-hit multiplier.</li><li>Bleed unit (% of max HP or flat HP per second) and linear heal-off. Venom and toxin are not modelled as damage.</li><li>Whether damage buffs or hit zones change the flat armor-piercing hits (the book adds them unchanged).</li><li>Whether group-worded calls other than Rallying Call (confirmed solo by your test) buff the caller when solo, for example Trailing Growl and Tyrant Roar.</li><li>The Matchups verdicts are a paper trade from the fight model, not footage.</li><li>Ironclad being part of the 1.1 base armor (every creature with the passive reads exactly 1.1 in the live curve).</li><li>Build bonuses stacking additively (Unreal's default, not confirmed by Alderon); health regen as HP per second; stamina recovery as points per second.</li>
@@ -854,7 +946,7 @@ A.look=function(){$$('.skin').forEach(b=>b.onclick=()=>{document.documentElement
 /* ---------- FACES, ICON PLANS, MATCHUPS (Dec 16, 2026) ---------- */
 const NICK={Deinocheirus:'duck goose',Tyrannotitan:'tt titan',Tyrannosaurus:'rex trex t-rex',Eotriceratops:'eo trike',Iguanodon:'iggy',Daspletosaurus:'dasp',Barsboldia:'bars',Hatzegopteryx:'hatz',Lambeosaurus:'lambeo',Anodontosaurus:'ano anky',Pachycephalosaurus:'pachy',Albertaceratops:'alberta',Megalania:'meg',Concavenator:'conc',Latenivenatrix:'lat',Rhamphorhynchus:'rhamp',Styracosaurus:'styrac'};
 const nickHit=(c,v)=>(NICK[c.name]||'').split(' ').some(n=>n&&n.startsWith(v));
-const face=(c,cls='')=>c&&c.head?`<img class="face ${cls}" src="${esc(c.head)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:'';
+const face=(c,cls='')=>c&&(c.head||c.isMod&&c.img)?`<img class="face ${cls}" src="${esc(c.head||c.img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:'';
 
 /* Icon plan: reads the ability names out of the written plan, in the order they are mentioned. */
 function kitIndex(c){const ix=[];c.slots.forEach(s=>{if(s.slot==='LIVE ONLY')return;s.opts.forEach(o=>{const eq=!!(s.fixed||o.eq);ix.push({n:o.n,o,slot:s.slot,eq});(o.sa||[]).forEach(a=>ix.push({n:a.n,o:o,slot:s.slot,eq}))})});return ix}
@@ -881,38 +973,229 @@ function verdict(me,them,sv){const A1=B0(me,sv),B1=B0(them,sv);
   const v=aq(me)!==aq(them)?5:r>=2?0:r>=1.3?1:r>=0.77?2:r>=0.5?3:4;
   const ms=mph(topKmh(me,A1)),ts=mph(topKmh(them,B1));
   return {them,v,r,tk,td,ms,ts,sp:ms-ts>0.5?1:ts-ms>0.5?-1:0}}
-const mface=(m,btn)=>{const t=`${m.them.name}: ${VERD[m.v][0]}`;const inner=`${face(m.them)}${m.sp?`<span class="mfs ${m.sp>0?'up':'dn'}" aria-hidden="true">${m.sp>0?'▲':'▼'}</span>`:''}<span class="mfn">${esc(m.them.name)}</span>`;
-  return btn?`<button type="button" class="mf v${m.v+1}" data-n="${esc(m.them.name)}" title="${esc(t)}">${inner}</button>`:`<a class="mf v${m.v+1}" href="#c-${slug(m.them.name)}" title="${esc(t)}">${inner}</a>`};
+const mface=(m,btn)=>{const t=`${m.them.name}: ${VERD[m.v][0]}`;const inner=`${face(m.them)}${m.them.isMod?'<span class="mfm">MOD</span>':''}${m.sp?`<span class="mfs ${m.sp>0?'up':'dn'}" aria-hidden="true">${m.sp>0?'▲':'▼'}</span>`:''}<span class="mfn">${esc(m.them.name)}</span>`;
+  return btn?`<button type="button" class="mf v${m.v+1}" data-n="${esc(cid(m.them))}" title="${esc(t)}">${inner}</button>`:`<a class="mf v${m.v+1}" href="${chref(m.them)}" title="${esc(t)}">${inner}</a>`};
 function matchStrip(c){const rows=D.filter(x=>x!==c).map(x=>verdict(c,x,false)).filter(m=>m.v!==5);
   const wins=rows.filter(m=>m.v<=1).sort((a,b)=>b.them.stats.cw-a.them.stats.cw).slice(0,6);
   const bad=rows.filter(m=>m.v>=3).sort((a,b)=>a.r-b.r).slice(0,6);
   const none='<p class="muted small" style="margin:0">None on paper.</p>';
-  return `<section class="panel stack" style="gap:12px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2>Matchups</h2><a class="btn" href="#match" onclick="store.set('mme','${esc(c.name)}')">All matchups</a></div>
+  return `<section class="panel stack" style="gap:12px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2>${c.isMod?'Against official creatures':'Matchups'}</h2><a class="btn" href="#match" onclick="store.set('mme','${esc(cid(c)).replace(/'/g,'')}')">All matchups</a></div>
     <div class="mstrip"><div class="stack"><div class="eyebrow" style="color:var(--good)">Biggest things you beat</div>${wins.length?`<div class="faces">${wins.map(m=>mface(m,false)).join('')}</div>`:none}</div>
     <div class="stack"><div class="eyebrow" style="color:var(--bleed)">Stay away from</div>${bad.length?`<div class="faces">${bad.map(m=>mface(m,false)).join('')}</div>`:none}</div></div>
     <p class="note" style="margin:0">Straight trade on paper with the recommended builds. ▲ you are faster, ▼ it is faster.</p></section>`}
-V.match=()=>{const me=byName(store.get('mme',(D.find(c=>favs.has(c.name))||byName('Barsboldia')).name));
-  return `<section class="stack" style="gap:8px"><h1>Who can I fight?</h1><p class="muted" style="margin:0;max-width:60ch">Pick your creature. Every face is sorted by how a straight trade goes. Tap a face for the numbers.</p></section>
+V.match=()=>{const me=byId(store.get('mme',(D.find(c=>favs.has(c.name))||byName('Barsboldia')).name));
+  return `<section class="stack" style="gap:8px"><h1>Who can I fight?</h1><p class="muted" style="margin:0;max-width:60ch">Pick your creature. Every face is sorted by how a straight trade goes. Tap a face for the numbers.${MODON&&M.length?' Mods are in the list (paper kits).':''}</p></section>
   <section class="panel stack" style="gap:12px">
-    <div class="controls"><label class="f">You are<select id="mme">${cOpts(me.name)}</select></label><label class="f">Builds<select id="msv"><option value="0">Recommended</option><option value="1">My saved builds</option></select></label></div>
+    <div class="controls"><label class="f">You are<select id="mme">${fOpts(cid(me))}</select></label><label class="f">Builds<select id="msv"><option value="0">Recommended</option><option value="1">My saved builds</option></select></label></div>
     <div class="legend">${VERD.slice(0,5).map((x,i)=>`<span class="v${i+1}"><i></i>${x[0]}</span>`).join('')}<span style="color:var(--good)"><b>▲</b>you are faster</span><span style="color:var(--bleed)"><b>▼</b>it is faster</span></div>
     <div id="mdet" class="mdet"></div>
   </section>
   <div id="mbands" class="stack"></div>
   <p class="note">Paper trade: both sides use every equipped attack on cooldown and nobody dodges. Bleed is counted. It does not know about packs, terrain, stamina or skill, so treat Even and Underdog as a coin you can tip.</p>`};
 A.match=function(){
-  const draw=()=>{const me=byName($('#mme').value),sv=$('#msv').value==='1';store.set('mme',me.name);
-    const rows=D.filter(x=>x!==me).map(x=>verdict(me,x,sv));
+  const draw=()=>{const me=byId($('#mme').value),sv=$('#msv').value==='1';store.set('mme',cid(me));
+    const rows=fighters().filter(x=>x!==me).map(x=>verdict(me,x,sv));
     const det=m=>{const d=$('#mdet');if(!m){d.className='mdet';d.innerHTML=`${face(me)}<div class="stack" style="gap:2px"><span class="big" style="color:var(--fg)">${esc(me.name)}</span><span class="muted small">Top speed ${f(mph(topKmh(me,B0(me,sv))))} mph. Tap a face below.</span></div>`;return}
       d.className='mdet v'+(m.v+1);
       d.innerHTML=`${face(me)}<span class="muted">vs</span>${face(m.them)}<div class="stack" style="gap:4px;flex:1 1 220px;min-width:0"><span class="big">${VERD[m.v][0]}: ${esc(m.them.name)}</span><span class="muted small">${VERD[m.v][1]}</span>
         <div class="nums"><span>You kill it in <b>${isFinite(m.tk)?mmss(m.tk):'never'}</b></span><span>It kills you in <b>${isFinite(m.td)?mmss(m.td):'never'}</b></span><span>You <b>${f(m.ms)}</b> mph</span><span>It <b>${f(m.ts)}</b> mph</span></div></div>
-        <a class="btn" href="#c-${slug(m.them.name)}">Open ${esc(m.them.name)}</a>`};
+        <a class="btn" href="#duel" onclick="store.set('dua',$('#mme').value);store.set('dub',this.dataset.id)" data-id="${esc(cid(m.them))}">Watch the duel</a><a class="btn" href="${chref(m.them)}">Open ${esc(m.them.name)}</a>`};
     $('#mbands').innerHTML=VERD.map((x,i)=>{const list=rows.filter(m=>m.v===i).sort((a,b)=>b.r-a.r||b.them.stats.cw-a.them.stats.cw);
       return list.length?`<section class="mband v${i+1}"><h2>${x[0]} <small>${list.length} · ${x[1]}</small></h2><div class="faces">${list.map(m=>mface(m,true)).join('')}</div></section>`:''}).join('');
-    $$('#mbands .mf').forEach(b=>b.onclick=()=>{$$('#mbands .mf').forEach(x=>x.classList.toggle('sel',x===b));det(rows.find(m=>m.them.name===b.dataset.n));$('#mdet').scrollIntoView({block:'nearest',behavior:'smooth'})});
+    $$('#mbands .mf').forEach(b=>b.onclick=()=>{$$('#mbands .mf').forEach(x=>x.classList.toggle('sel',x===b));det(rows.find(m=>cid(m.them)===b.dataset.n));$('#mdet').scrollIntoView({block:'nearest',behavior:'smooth'})});
     det(null)};
   $('#mme').oninput=draw;$('#msv').oninput=draw;draw()};
+
+/* ---------- SHARED: ids, faces and mods in the fight model (Dec 16) ---------- */
+const cid=c=>c.isMod?'m:'+c.pid:c.name;
+const byId=id=>id&&String(id).startsWith('m:')?(MBY[String(id).slice(2)]||D[0]):byName(id);
+const chref=c=>c.isMod?'#m-'+c.pid:'#c-'+slug(c.name);
+const canFight=c=>!c.isMod||c.attacks.some(a=>a.eq);
+const fighters=()=>roster().filter(canFight);
+const fOpts=sel=>fighters().slice().sort((a,b)=>a.name.localeCompare(b.name)||cid(a).localeCompare(cid(b))).map(c=>`<option value="${esc(cid(c))}" ${cid(c)===sel?'selected':''}>${esc(c.name)}${c.isMod?' · MOD · '+esc(c.mod):''}</option>`).join('');
+const modTag=c=>c.isMod?'<span class="tag modtag mt">MOD</span>':'';
+const MENV={water:'Aquatic',air:'Flyer',semi:'Semi-aquatic',land:'Terrestrial'};
+const MK={armor:'armor',dmg:'damage',stam:'stamina recovery',heal:'health recovery',taken:'damage taken',speed:'speed',bleeddmg:'bleed',sprintcost:'sprint cost',hp:'health'};
+function modShape(c){if(c.slots)return c;c.isMod=true;c.env=MENV[c.hab]||'Terrestrial';
+  const cnt={};(c.slotsN||[]).forEach(x=>cnt[SLOTK(x.slot)]=x.count);const kit=c.kit||{},by={},order=[];
+  c.abil.forEach(a=>{if(!by[a.slot]){by[a.slot]=[];order.push(a.slot)}by[a.slot].push(a)});
+  const g=(a,nm)=>{const r=a.m.find(r=>r[0]===nm&&typeof r[1]==='number'&&(nm!=='Stamina Cost'||r[2]===''));return r?r[1]:null};
+  const seen=new Set();c.attacks=[];
+  c.slots=order.map(sl=>{const key=SLOTK(sl),n=cnt[key]||0,list=by[sl],fixed=n>0&&n>=list.length;
+    return {slot:sl.toUpperCase(),key,count:n,fixed,opts:list.map(a=>{const eq=fixed||(kit[key]||[]).includes(a.n);const dmg=g(a,'Damage'),cd=g(a,'Cooldown'),st=g(a,'Stamina Cost'),bl=g(a,'Bleed');
+      if(n>0&&dmg>0&&cd>0&&!seen.has(a.n)){seen.add(a.n);c.attacks.push({n:a.n,slot:sl.toUpperCase(),dmg,cd,st:st||0,eq,status:bl>0?{bleed:bl}:{},sw:a.sw,rp:a.rp,ch:a.ch})}
+      return {n:a.n,e:a.d,dmg,cd,st,eq,m:eq?(a.pm||[]).filter(p=>!p.c):[],pm:a.pm||[],i:a.i,g:a.g,sw:a.sw,rp:a.rp,ch:a.ch}})}});
+  c.build={tier:'',sub:'',equip:{}};c.flags=c.flags||[];c.changes=[];return c}
+const aicFor=(c,n,slot)=>{if(c.isMod){const a=c.abil.find(x=>x.n===n);return a?icoImgT('icons/abil/'+c.pid+'/'+a.i+'.webp',slot||a.slot):icoPhT(slot)}const keep=ICUR;ICUR=c;const h=aicT({n},slot);ICUR=keep;return h};
+const atkSlot=(c,n)=>{const a=c.attacks.find(x=>x.n===n);return a?a.slot:''};
+
+/* ---------- MOD PAGE: paper solo kit ---------- */
+function modKit(c){
+  if(!canFight(c))return `<section class="panel stack" style="gap:8px"><h2>Solo kit</h2><p class="muted" style="margin:0">This mod does not publish attack numbers, so there is no paper kit or matchup for it.</p></section>`;
+  const B=B0(c,false),at=eqAtk(B);const cyc=a=>a.cd+(a.ch||0);
+  const main=at.slice().sort((a,b)=>(b.avg||b.dmg)/cyc(b)-(a.avg||a.dmg)/cyc(a))[0],big=at.slice().sort((a,b)=>b.dmg-a.dmg)[0];
+  const rows=c.slots.filter(s=>s.count>0&&!s.fixed).map(s=>{const eq=s.opts.filter(o=>o.eq);if(!eq.length)return '';
+    return `<div class="pr"><span class="pl">${esc(SLABI(s.slot))}</span><div class="pc">${eq.map(o=>`<span class="ab ${o.g?'off':''}">${icoImgT('icons/abil/'+c.pid+'/'+o.i+'.webp',s.slot)}${esc(o.n)}${o.g?' <small>group only</small>':''}</span>`).join('')}</div></div>`}).join('');
+  const counted=[];c.slots.forEach(s=>s.opts.forEach(o=>{if(o.eq)(o.m||[]).forEach(p=>counted.push(`${p.v>0?'+':''}${f(p.v)}% ${MK[p.k]||p.k} (${esc(o.n)})`))}));
+  const line=(k,a)=>a?`<span>${k} <b>${esc(a.n)}</b> ${f(a.dmg,0)}${a.nsw>1?' over '+a.nsw+' swings':''} every ${f(a.cd,1)} s${a.ch?' after a '+f(a.ch,1)+' s hold':''}${a.status.bleed?', bleed '+f(a.status.bleed,2):''}</span>`:'';
+  return `<section class="panel stack" style="gap:12px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2>Solo kit</h2><span class="chip">PROBABLE · picked by the numbers</span></div>
+    <div class="plan">${rows||'<p class="muted small" style="margin:0">Every slot fits everything this mod has. Nothing to choose.</p>'}</div>
+    <div class="nums">${line('Repeat hit',main)}${big&&big!==main?line('Big hit',big):''}<span>Paper damage <b>${f(rawDPS(B),1)}</b> a second</span></div>
+    ${counted.length?`<p class="muted small" style="margin:0">Counted in the fight model: ${counted.join(', ')}.</p>`:''}
+    <p class="note" style="margin:0">A fixed rule picked this from the mod's own numbers: best damage per second and bleed in attack slots, then armor, damage, stamina and speed. Group-only abilities are pushed down. Nobody play-tested it, and community servers can change every number.</p></section>`}
+
+/* ---------- RANKINGS ---------- */
+const WINS={};
+function paperWins(c){const k=cid(c);if(WINS[k]!=null)return WINS[k];if(!canFight(c))return WINS[k]=null;let n=0;D.forEach(x=>{if(x!==c&&verdict(c,x,false).v<=1)n++});return WINS[k]=n}
+const RSTATS=[
+  ['hp','Health',c=>c.stats.hp,0,1,''],['cw','Combat weight',c=>c.stats.cw,0,1,''],['armor','Armor',c=>c.stats.armor,2,1,''],['ehp','Effective HP',c=>c.stats.hp!=null&&c.stats.armor!=null?c.stats.hp*c.stats.armor:null,0,1,''],
+  ['spd','Top speed',c=>{const v=mph(topKmh(c,B0(c,false)));return v>0?v:null},1,1,' mph'],
+  ['run','Sprint time',c=>{const B=B0(c,false);return B.st.sprintcost==null||c.stats.stamina==null?null:B.st.sprintcost>0?c.stats.stamina/B.st.sprintcost:Infinity},0,1,' s'],
+  ['stam','Stamina recovery',c=>{const v=B0(c,false).st.stam;return isFinite(v)?v:null},2,1,'/s'],['heal','Health regen',c=>c.stats.heal_rate,2,1,'/s'],
+  ['dps','Paper damage',c=>canFight(c)&&eqAtk(B0(c,false)).length?rawDPS(B0(c,false)):null,1,1,'/s'],
+  ['hit','Biggest attack',c=>{const a=canFight(c)?eqAtk(B0(c,false)):[];return a.length?Math.max(...a.map(x=>x.dmg+x.pdmg)):null},0,1,''],
+  ['turn','Turn radius',c=>c.stats.turn_radius,1,-1,' m'],
+  ['wins','Paper wins',c=>paperWins(c),0,1,'']];
+const RSTRIP=['hp','cw','ehp','spd','run','dps','hit','turn'];
+function rankList(key,pool){const s=RSTATS.find(x=>x[0]===key);return pool.map(c=>({c,v:s[2](c)})).filter(x=>x.v!=null&&!isNaN(x.v)).sort((a,b)=>s[4]*(b.v-a.v)||a.c.name.localeCompare(b.c.name))}
+const rankVal=(s,v)=>!isFinite(v)?'unlimited':f(v,s[3])+s[5];
+function rankStrip(c){const pool=c.isMod?roster():D;
+  const chips=RSTRIP.map(k=>{const s=RSTATS.find(x=>x[0]===k),l=rankList(k,pool),i=l.findIndex(x=>x.c===c);if(i<0)return '';const tied=l.findIndex(x=>x.v===l[i].v);const top=tied/l.length;
+    return `<a class="rk ${top<1/3?'hi':top<2/3?'mid':'lo'}" href="#rank" onclick="store.set('rks','${k}')"><b>#${tied+1}</b><span>${s[1]}</span><small>${rankVal(s,l[i].v)}</small></a>`}).join('');
+  return `<section class="stack" style="gap:8px"><h2>Where it ranks <small class="muted" style="font:500 .8rem var(--body);text-transform:none;letter-spacing:0">of ${pool.length}${c.isMod?' with mods':' official'}</small></h2><div class="rks">${chips}</div></section>`}
+V.rank=()=>`<section class="stack" style="gap:8px"><h1>Rankings</h1><p class="muted" style="margin:0;max-width:60ch">Tap a stat. Everyone is ranked with the recommended solo kit.${MODON&&M.length?' Mods are in the list.':''}</p></section>
+  <section class="panel stack" style="gap:10px"><div class="rchips" id="rks">${RSTATS.map(s=>`<button type="button" data-k="${s[0]}">${s[1]}</button>`).join('')}</div>
+  <div class="rchips sm" id="rke">${[['all','All'],['land','Land'],['water','Water'],['air','Flyers']].map(x=>`<button type="button" data-e="${x[0]}">${x[1]}</button>`).join('')}</div></section>
+  <div id="rlist" class="rlist"></div>
+  <p class="note">Paper damage is every equipped attack on cooldown with nothing dodged. Paper wins is how many of the 39 official creatures it stomps or is favoured against in a straight trade (land against land, water against water).</p>`;
+A.rank=function(){
+  const draw=()=>{const key=store.get('rks','hp'),env=store.get('rke','all'),s=RSTATS.find(x=>x[0]===key)||RSTATS[0];
+    $$('#rks button').forEach(b=>b.classList.toggle('on',b.dataset.k===s[0]));$$('#rke button').forEach(b=>b.classList.toggle('on',b.dataset.e===env));
+    const pool=roster().filter(c=>env==='all'||(env==='water'?c.env==='Aquatic':env==='air'?c.env==='Flyer':c.env!=='Aquatic'&&c.env!=='Flyer'));
+    const out=()=>{const l=rankList(s[0],pool),fin=l.filter(x=>isFinite(x.v)).map(x=>x.v),mx=Math.max(...fin,1e-9),mn=Math.min(...fin,mx);
+      $('#rlist').innerHTML=l.length?l.map((x,i)=>{const w=!isFinite(x.v)?100:s[4]>0?x.v/mx*100:mn/Math.max(x.v,1e-9)*100;
+        return `<a class="rrow ${!x.c.isMod&&favs.has(x.c.name)?'fav':''}" href="${chref(x.c)}"><span class="rn">${i+1}</span>${face(x.c)}<span class="rname">${esc(x.c.name)}${modTag(x.c)}</span><span class="rbar"><i style="width:${Math.max(2,Math.min(100,w))}%"></i></span><b class="rv">${rankVal(s,x.v)}</b></a>`}).join(''):'<p class="muted">Nothing to rank here.</p>'};
+    if(s[0]==='wins'&&pool.some(c=>WINS[cid(c)]===undefined)){$('#rlist').innerHTML='<p class="muted">Running the trades…</p>';let i=0;const step=()=>{if(!$('#rlist'))return;const end=Math.min(pool.length,i+6);for(;i<end;i++)paperWins(pool[i]);if(i<pool.length)setTimeout(step,0);else out()};setTimeout(step,20)}else out()};
+  $$('#rks button').forEach(b=>b.onclick=()=>{store.set('rks',b.dataset.k);draw()});$$('#rke button').forEach(b=>b.onclick=()=>{store.set('rke',b.dataset.e);draw()});draw()};
+
+/* ---------- DUEL ---------- */
+V.duel=()=>{const a=byId(store.get('dua',store.get('mme','Barsboldia'))),b0=byId(store.get('dub','Tyrannosaurus')),b=b0===a?D.find(x=>x!==a):b0;
+  return `<section class="stack" style="gap:8px"><h1>Duel</h1><p class="muted" style="margin:0;max-width:60ch">Pick two and press Play. The trade runs hit by hit.</p></section>
+  <section class="panel stack" style="gap:14px">
+    <div class="controls"><label class="f">Left<select id="dua">${fOpts(cid(a))}</select></label><label class="f">Right<select id="dub">${fOpts(cid(b))}</select></label><label class="f">Builds<select id="dsv"><option value="0">Recommended</option><option value="1">My saved builds</option></select></label></div>
+    <div class="duel"><div class="dside" id="dl"></div>
+      <div class="dmid"><div class="dclock" id="dclk">0:00</div><button type="button" id="dplay" class="pri">Play</button><div class="seg" id="dspd"><button type="button" data-s="1">1×</button><button type="button" data-s="4">4×</button><button type="button" data-s="16">16×</button></div><button type="button" id="dswap">Swap</button></div>
+      <div class="dside" id="dr"></div></div>
+    <input type="range" id="dscrub" min="0" max="1000" value="0" aria-label="Fight time">
+    <div id="dres" class="mdet"></div>
+  </section>
+  <section class="panel stack" style="gap:8px"><h2>Hit by hit</h2><div id="dfeed" class="dfeed"></div></section>
+  <p class="note">Same paper model as Matchups: both sides use every equipped attack as soon as it is ready and nothing misses. Barrage attacks count every swing. Charged attacks wait out their hold. Bleed ticks between hits. No stamina, terrain or dodging.</p>`};
+A.duel=function(){let T=1,t=0,raf=0,playing=false,speed=store.get('dspd',4),last=0,X=null,shown=-1;
+  const side=(sel,c,B)=>{$(sel).innerHTML=`<a href="${chref(c)}" class="dface">${face(c)||pic(c)}</a><div class="dname">${esc(c.name)}${modTag(c)}</div><div class="hpbar"><i></i></div><div class="dhp"><b>${f(B.st.hp,0)}</b><small> of ${f(B.st.hp,0)} HP</small></div>`};
+  const hpAt=(tr,hp0,tt)=>{const i=Math.floor(tt/.1+1e-6)-1;return i<0?hp0:tr[Math.min(i,tr.length-1)]};
+  const setBar=(sel,hp,hp0)=>{const p=Math.max(0,hp/hp0*100),el=$(sel);el.querySelector('.hpbar i').style.width=p+'%';el.querySelector('.hpbar').className='hpbar '+(p>50?'ok':p>25?'warn':'bad');el.querySelector('.dhp b').textContent=f(Math.max(0,hp),0);el.classList.toggle('dead',hp<=0)};
+  const feed=()=>{const ev=X.ev,n=ev.filter(e=>e.t<=t+1e-6).length;if(n===shown)return;shown=n;
+    $('#dfeed').innerHTML=n?ev.slice(Math.max(0,n-16),n).reverse().map(e=>`<div class="dfr ${e.s}"><span class="dt">${mmss(e.t)}</span>${aicFor(e.c,e.n,atkSlot(e.c,e.n))}<b>${esc(e.n)}</b>${e.cast?`<span class="muted">holding ${f(e.cast,1)} s</span>`:`<span class="dd">${f(e.d,0)}${e.nsw>1?' <small>'+e.nsw+' swings</small>':''}</span>`}</div>`).join(''):'<p class="muted small" style="margin:0">Press Play.</p>'};
+  const paint=()=>{if(!$('#dclk'))return;$('#dclk').textContent=mmss(t);$('#dscrub').value=Math.round(t/T*1000);setBar('#dl',hpAt(X.ta,X.A1.st.hp,t),X.A1.st.hp);setBar('#dr',hpAt(X.tb,X.B1.st.hp,t),X.B1.st.hp);feed()};
+  const result=()=>{const d=$('#dres'),w=X.win,ra=X.ra,rb=X.rb;if(!w){d.className='mdet v3';d.innerHTML=`<div class="stack" style="gap:2px"><span class="big">No kill in 15 minutes</span><span class="muted small">Neither side out-damages the other's health on paper.</span></div>`;return}
+    const W=w==='a'?X.a:X.b,L=w==='a'?X.b:X.a,BW=w==='a'?X.A1:X.B1,left=hpAt(w==='a'?X.ta:X.tb,BW.st.hp,T),res=w==='a'?ra:rb,m=verdict(X.a,X.b,$('#dsv').value==='1');
+    const ws=mph(topKmh(W,BW)),ls=mph(topKmh(L,w==='a'?X.B1:X.A1));
+    d.className='mdet v'+(m.v+1);
+    d.innerHTML=`${face(W)}<div class="stack" style="gap:4px;flex:1 1 220px;min-width:0"><span class="big">${esc(W.name)} wins in ${mmss(T)}</span><span class="muted small">For ${esc(X.a.name)}: ${VERD[m.v][0]}. ${VERD[m.v][1]}</span>
+      <div class="nums"><span>Health left <b>${f(left,0)}</b> (${f(left/BW.st.hp*100,0)}%)</span><span>Bleed did <b>${f(res.dot/Math.max(1,res.dot+res.direct)*100,0)}%</b> of the damage</span><span>${ls-ws>0.5?`${esc(L.name)} is faster by <b>${f(ls-ws)}</b> mph and can leave`:ws-ls>0.5?`${esc(L.name)} cannot outrun it (<b>${f(ws-ls)}</b> mph slower)`:'Same top speed'}</span></div></div>`};
+  const btn=()=>{$('#dplay').textContent=playing?'Pause':t>=T?'Replay':'Play'};
+  const tick=now=>{if(!playing||!$('#dclk'))return;const dt=Math.min(.1,(now-last)/1000);last=now;t=Math.min(T,t+dt*speed);paint();if(t>=T){playing=false;btn()}else raf=requestAnimationFrame(tick)};
+  const setup=()=>{cancelAnimationFrame(raf);playing=false;shown=-1;const a=byId($('#dua').value),b=byId($('#dub').value),sv=$('#dsv').value==='1';store.set('dua',cid(a));store.set('dub',cid(b));
+    const A1=B0(a,sv),B1=B0(b,sv),la=[],lb=[],ta=[],tb=[];const ra=simulate(A1,B1,{cap:900,log:la,trace:tb}),rb=simulate(B1,A1,{cap:900,log:lb,trace:ta});
+    T=Math.max(.1,Math.min(isFinite(ra.ttk)?ra.ttk:900,isFinite(rb.ttk)?rb.ttk:900));
+    const ev=la.map(e=>({...e,s:'l',c:a})).concat(lb.map(e=>({...e,s:'r',c:b}))).filter(e=>e.t<=T+1e-6).sort((p,q)=>p.t-q.t);
+    X={a,b,A1,B1,ta,tb,ra,rb,ev,win:ra.ttk<rb.ttk?'a':rb.ttk<ra.ttk?'b':isFinite(ra.ttk)?'a':null};
+    side('#dl',a,A1);side('#dr',b,B1);t=0;paint();result();btn()};
+  $('#dplay').onclick=()=>{if(playing){playing=false;cancelAnimationFrame(raf)}else{if(t>=T)t=0;if(matchMedia('(prefers-reduced-motion: reduce)').matches){t=T;paint()}else{playing=true;last=performance.now();raf=requestAnimationFrame(tick)}}btn()};
+  $('#dswap').onclick=()=>{const x=$('#dua').value;$('#dua').value=$('#dub').value;$('#dub').value=x;setup()};
+  $('#dscrub').oninput=e=>{playing=false;cancelAnimationFrame(raf);t=e.target.value/1000*T;paint();btn()};
+  const sp=()=>$$('#dspd button').forEach(b=>b.classList.toggle('on',+b.dataset.s===speed));$$('#dspd button').forEach(b=>b.onclick=()=>{speed=+b.dataset.s;store.set('dspd',speed);sp()});sp();
+  $('#dua').oninput=setup;$('#dub').oninput=setup;$('#dsv').oninput=setup;setup()};
+
+/* ---------- GROUP FIGHT ---------- */
+const PVERD=[['Stomp','You kill all of them and keep most of your health.'],['Favoured','You kill all of them with health to spare.'],['Even','You kill all of them, barely.'],['Underdog','You take some with you, then drop.'],['Do not fight','They drop you before you do real damage.']];
+V.pack=()=>{const me=byId(store.get('pkme',store.get('mme','Barsboldia')));
+  return `<section class="stack" style="gap:8px"><h1>Group fight</h1><p class="muted" style="margin:0;max-width:60ch">You against a group. They all hit you at once. You kill them one at a time.</p></section>
+  <section class="panel stack" style="gap:12px">
+    <div class="controls"><label class="f">You are<select id="pkme">${fOpts(cid(me))}</select></label><label class="f">You kill first<select id="pkord"><option value="fast">The quickest kill</option><option value="threat">The hardest hitter</option></select></label></div>
+    <div class="stack" style="gap:8px"><div class="eyebrow">Them</div><div id="pkrows" class="stack" style="gap:8px"></div><div><button type="button" id="pkadd">Add another kind</button></div></div>
+  </section>
+  <div id="pkout" class="stack"></div>
+  <p class="note">Worst case on paper: every attacker reaches you at the start and hits on cooldown, and you never miss. It ignores stamina, terrain, healing and bleed left on you by something you already killed. Use it to decide whether to stand or leave, not to call a close fight.</p>`};
+A.pack=function(){
+  let rows=store.get('pkthem',[['Allosaurus',3]]);if(!Array.isArray(rows)||!rows.length)rows=[['Allosaurus',3]];
+  const save=()=>store.set('pkthem',rows);
+  const drawRows=()=>{$('#pkrows').innerHTML=rows.map((r,i)=>`<div class="pkrow"><select data-i="${i}" class="pksel" aria-label="Attacker">${fOpts(cid(byId(r[0])))}</select><div class="stepper"><button type="button" data-i="${i}" data-d="-1" aria-label="Fewer">−</button><b>${r[1]}</b><button type="button" data-i="${i}" data-d="1" aria-label="More">+</button></div>${rows.length>1?`<button type="button" class="pkdel" data-i="${i}" aria-label="Remove">✕</button>`:''}</div>`).join('');
+    $$('#pkrows .pksel').forEach(s=>s.oninput=()=>{rows[+s.dataset.i][0]=s.value;save();calc()});
+    $$('#pkrows .stepper button').forEach(b=>b.onclick=()=>{const r=rows[+b.dataset.i];r[1]=Math.max(1,Math.min(6,r[1]+ +b.dataset.d));save();drawRows();calc()});
+    $$('#pkrows .pkdel').forEach(b=>b.onclick=()=>{rows.splice(+b.dataset.i,1);save();drawRows();calc()});
+    $('#pkadd').hidden=rows.length>=4};
+  const calc=()=>{const me=byId($('#pkme').value);store.set('pkme',cid(me));const ord=$('#pkord').value,mB=B0(me,false),hp0=mB.st.hp;
+    const kinds=rows.map(r=>{const c=byId(r[0]),B=B0(c,false),tr=[];const kill=simulate(B,mB,{cap:600,trace:tr}).ttk,mine=simulate(mB,B,{cap:600}).ttk;
+      return {c,B,n:r[1],tr,kill,mine,first:hp0-(tr[Math.min(99,tr.length-1)]??hp0)}});
+    let units=[];kinds.forEach(k=>{for(let i=0;i<k.n;i++)units.push({k})});
+    units.sort((a,b)=>ord==='threat'?(b.k.first-a.k.first)||(a.k.mine-b.k.mine):(a.k.mine-b.k.mine)||(b.k.first-a.k.first));
+    let tt=0;units.forEach(u=>{tt+=u.k.mine;u.dead=tt});
+    const dmg=(u,t)=>{const i=Math.floor(Math.min(t,u.dead)/.1+1e-6)-1;return i<0?0:hp0-u.k.tr[Math.min(i,u.k.tr.length-1)]};
+    const lastDead=units[units.length-1].dead,end=isFinite(lastDead)?Math.min(600,lastDead):600;let death=null,leave=null;const curve=[];
+    for(let t=0;t<=end+1e-6;t+=.1){const left=hp0-units.reduce((s,u)=>s+dmg(u,t),0);curve.push(left);if(leave==null&&left<=hp0*.35)leave=t;if(left<=0){death=t;break}}
+    const tEnd=death!=null?death:end,killed=units.filter(u=>u.dead<=tEnd+1e-6).length,left=death!=null?0:Math.max(0,curve[curve.length-1]),all=killed===units.length&&death==null;
+    const v=all?(left/hp0>=.6?0:left/hp0>=.3?1:2):killed>=units.length/2?3:4;
+    const ms=mph(topKmh(me,mB));const fast=kinds.filter(k=>mph(topKmh(k.c,k.B))-ms>0.5),slow=kinds.filter(k=>ms-mph(topKmh(k.c,k.B))>0.5);
+    const W=300,H=70,pts=curve.map((y,i)=>`${(i*.1/Math.max(.1,tEnd)*W).toFixed(1)},${(H-Math.max(0,y)/hp0*H).toFixed(1)}`).join(' ');
+    const marks=units.filter(u=>u.dead<=tEnd+1e-6).map(u=>`<line x1="${(u.dead/tEnd*W).toFixed(1)}" x2="${(u.dead/tEnd*W).toFixed(1)}" y1="0" y2="${H}" class="pkk"/>`).join('');
+    $('#pkout').innerHTML=`<section class="mband v${v+1}"><h2>${PVERD[v][0]} <small>${PVERD[v][1]}</small></h2>
+      <div class="pkhead">${face(me)}<div class="stack" style="gap:4px;flex:1 1 220px;min-width:0"><span class="big" style="color:var(--fg)">${all?`You kill all ${units.length} in ${mmss(tEnd)}`:`You kill ${killed} of ${units.length}, then drop at ${mmss(tEnd)}`}</span>
+        <div class="nums">${all?`<span>Health left <b>${f(left,0)}</b> (${f(left/hp0*100,0)}%)</span>`:''}${leave!=null?`<span>You hit 35% health at <b>${mmss(leave)}</b></span>`:'<span>You never drop to 35% health</span>'}<span>${fast.length?`Faster than you: <b>${fast.map(k=>esc(k.c.name)).join(', ')}</b>`:slow.length===kinds.length?'You outrun all of them':'Nobody here is faster than you'}</span></div></div></div>
+      <svg class="pkchart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Your health over the fight"><line x1="0" x2="${W}" y1="${H*.65}" y2="${H*.65}" class="pk35"/>${marks}<polyline points="${pts}" class="pkline"/></svg>
+      <div class="pkaxis"><span>0:00</span><span>your health · dashed line is 35% · each bar is a kill</span><span>${mmss(tEnd)}</span></div>
+      <div class="faces">${units.map(u=>{const d=u.dead<=tEnd+1e-6;return `<a class="mf ${d?'v1':'v5'}" href="${chref(u.k.c)}">${face(u.k.c)}<span class="mfn">${esc(u.k.c.name)}</span><span class="mfk">${d?'dead '+mmss(u.dead):'alive'}</span></a>`}).join('')}</div>
+      <div class="nums">${kinds.map(k=>`<span>One ${esc(k.c.name)}: you kill it in <b>${isFinite(k.mine)?mmss(k.mine):'never'}</b>, it kills you in <b>${isFinite(k.kill)?mmss(k.kill):'never'}</b></span>`).join('')}</div>
+    </section>`};
+  $('#pkadd').onclick=()=>{if(rows.length<4){rows.push(['Concavenator',2]);save();drawRows();calc()}};
+  $('#pkme').oninput=calc;$('#pkord').oninput=calc;drawRows();calc()};
+
+/* ---------- STAMINA ---------- */
+V.stam=()=>{const me=byId(store.get('stme',store.get('mme','Barsboldia')));
+  return `<section class="stack" style="gap:8px"><h1>Stamina</h1><p class="muted" style="margin:0;max-width:60ch">How long you can run, how long you can swing, and what you must keep to get out.</p></section>
+  <section class="panel stack" style="gap:12px">
+    <div class="controls"><label class="f">You are<select id="stme">${fOpts(cid(me))}</select></label></div>
+    <label class="f">Seconds you sprint to reach the fight: <b id="stinv" style="color:var(--fg)"></b><input type="range" id="stin" min="0" max="120" value="${store.get('stin',10)}"></label>
+    <label class="f">Seconds of sprint you keep to get out: <b id="stoutv" style="color:var(--fg)"></b><input type="range" id="stout" min="0" max="60" value="${store.get('stout',15)}"></label>
+  </section><div id="stres" class="stack"></div>
+  <p class="note">Sprint cost, recovery and attack costs are live values with the recommended kit. PROBABLE: this assumes stamina keeps recovering at the normal rate while you swing; I have not confirmed that in game. Kit bonuses with a condition (night, wet, after a hit) are not counted.</p>`};
+A.stam=function(){
+  const draw=()=>{const me=byId($('#stme').value);store.set('stme',cid(me));const B=B0(me,false),S=me.stats.stamina,cost=B.st.sprintcost,rec=B.st.stam,tin=+$('#stin').value,tout=+$('#stout').value;store.set('stin',tin);store.set('stout',tout);
+    $('#stinv').textContent=tin+' s';$('#stoutv').textContent=tout+' s';
+    if(S==null||cost==null||!isFinite(rec)){$('#stres').innerHTML='<section class="panel"><p class="muted" style="margin:0">This creature has no stamina numbers published.</p></section>';return}
+    const run=cost>0?S/cost:Infinity,fill=rec>0?S/rec:Infinity;
+    let use=0,rows='';if(canFight(me)&&eqAtk(B).length){const r=simulate(B,{c:me,st:{...B.st,hp:1e9}},{cap:60,status:false});use=r.stam/60;
+      rows=eqAtk(B).filter(a=>a.st>0).sort((a,b)=>b.st/(b.cd+(b.ch||0))-a.st/(a.cd+(a.ch||0))).map(a=>`<tr><td>${aicFor(me,a.n,a.slot)} ${esc(a.n)}</td><td class="num">${f(a.st,1)}</td><td class="num">${f(a.cd,1)} s</td></tr>`).join('')}
+    const spentIn=Math.min(S,tin*cost),keep=Math.min(S-spentIn,tout*cost),budget=Math.max(0,S-spentIn-keep),net=use-rec;
+    const fight=budget<=0?0:net>0?budget/net:Infinity;
+    const p=x=>(x/S*100).toFixed(1)+'%';
+    $('#stres').innerHTML=`<section class="panel stack" style="gap:12px"><div class="hname">${face(me)}<h2 style="margin:0">${esc(me.name)}${modTag(me)}</h2></div>
+      <div class="statgrid"><div class="stat big"><span class="k">Full sprint</span><span class="v">${isFinite(run)?f(run,0):'∞'}<small>s</small></span></div><div class="stat big"><span class="k">Refill from empty</span><span class="v">${isFinite(fill)?mmss(fill):'n/a'}</span></div>
+        <div class="stat"><span class="k">Sprint cost</span><span class="v">${f(cost,2)}<small>/s</small></span></div><div class="stat"><span class="k">Recovery</span><span class="v">${f(rec,2)}<small>/s</small></span></div>
+        <div class="stat"><span class="k">Your attacks use</span><span class="v">${f(use,2)}<small>/s on cooldown</small></span></div><div class="stat"><span class="k">Net while fighting</span><span class="v" style="color:${net>0?'var(--bleed)':'var(--good)'}">${net>0?'−':'+'}${f(Math.abs(net),2)}<small>/s</small></span></div></div>
+      <div class="stbar" role="img" aria-label="Stamina split"><i class="sin" style="width:${p(spentIn)}"></i><i class="sfi" style="width:${p(budget)}"></i><i class="sout" style="width:${p(keep)}"></i></div>
+      <div class="legend"><span><i class="lsq sin"></i>Sprint in ${f(spentIn,0)}</span><span><i class="lsq sfi"></i>Fight ${f(budget,0)}</span><span><i class="lsq sout"></i>Exit ${f(keep,0)}</span></div>
+      <div class="mdet ${budget<=0?'v5':isFinite(fight)&&fight<30?'v4':'v1'}"><div class="stack" style="gap:2px"><span class="big">${budget<=0?'Nothing left to fight with':isFinite(fight)?`Swing for ${mmss(fight)}, then leave`:'You can swing all day'}</span>
+        <span class="muted small">${budget<=0?'The sprint in and the exit already use the whole bar. Walk in, or keep less for the exit.':isFinite(fight)?`Your attacks cost ${f(net,2)} a second more than you recover. After that you are into your exit stamina.`:'Your attacks cost less than you recover, so only sprinting drains you.'}</span></div></div>
+      ${rows?`<div class="tw"><table><thead><tr><th>Attack</th><th class="num">Stamina</th><th class="num">Cooldown</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="muted small" style="margin:0">None of the equipped attacks costs stamina.</p>'}
+    </section>`};
+  $('#stme').oninput=draw;$('#stin').oninput=draw;$('#stout').oninput=draw;draw()};
+
+/* ---------- FOOTAGE (notes carried over from the v6.5 book) ---------- */
+function footStrip(c){const f=c.foot||[];if(!f.length)return '';
+  return `<section class="stack" style="gap:8px"><h2>Watch it played</h2><div class="vids">${f.map(x=>`<a class="vid" href="https://www.youtube.com/watch?v=${esc(x.v)}" target="_blank" rel="noopener"><span class="vth"><img src="https://i.ytimg.com/vi/${esc(x.v)}/mqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><i aria-hidden="true">▶</i></span><span class="vtx"><b>${esc(x.k)}</b><small>${esc(x.c)} · ${date(x.d)}</small></span></a>`).join('')}</div>
+  <p class="note" style="margin:0">Video notes carried over from your v6.5 book. I did not re-watch them, and older clips can pre-date balance patches.</p></section>`}
 
 /* ---------- SEARCH ---------- */
 (function(){const q=$('#q'),r=$('#qres');let sel=0,list=[];
